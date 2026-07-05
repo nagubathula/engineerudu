@@ -36,7 +36,6 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
   const [lessonOverview, setLessonOverview] = useState<string>("");
   
   // Reading Mode Customization
-  const [readTheme] = useState<"light">("light");
   const [textSize, setTextSize] = useState<"sm" | "base" | "lg">("lg");
   
   // Lesson Completion Progress State
@@ -146,14 +145,14 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
     let parts = text.split(/(\*\*.*?\*\*|`.*?`|\[.*?\]\(.*?\))/g);
     return parts.map((part, index) => {
       if (part.startsWith("**") && part.endsWith("**")) {
-        return <strong key={index} className="font-bold text-zinc-900 dark:text-zinc-100 sepia-text-bold">{part.slice(2, -2)}</strong>;
+        return <strong key={index} className="font-bold text-zinc-900">{part.slice(2, -2)}</strong>;
       }
       if (part.startsWith("`") && part.endsWith("`")) {
         return (
           <code 
             key={index} 
-            className="bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-md font-mono text-[0.85em] font-medium border border-zinc-200 dark:border-zinc-700 text-brand-light"
-            style={{ color: readTheme === "sepia" ? "#4f3824" : "var(--color-brand)" }}
+            className="bg-zinc-100 px-2 py-0.5 rounded-md font-mono text-[0.85em] font-medium border border-zinc-200 text-brand-light"
+            style={{ color: "var(--color-brand)" }}
           >
             {part.slice(1, -1)}
           </code>
@@ -162,7 +161,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
       const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
       if (linkMatch) {
         return (
-          <a key={index} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-0.5">
+          <a key={index} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline inline-flex items-center gap-0.5">
             {linkMatch[1]} <ExternalLink className="w-3 h-3 inline" />
           </a>
         );
@@ -202,13 +201,6 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
   const isFirstLesson = currentIdx === 0;
   const isLastLesson = currentIdx === flatLessonsListForNav.length - 1;
 
-  // Theme styling definitions
-  const themeClasses = {
-    light: "bg-white border-zinc-200 text-zinc-900 shadow-sm",
-    sepia: "bg-[#fbf4e6] border-[#eadfcc] text-[#5c4a3b] shadow-sm",
-    dark: "bg-zinc-950/70 border-zinc-300 text-zinc-200 shadow-sm backdrop-blur-md"
-  };
-
   const textClasses = {
     sm: "text-sm leading-relaxed",
     base: "text-base leading-relaxed lg:text-[17px]",
@@ -223,18 +215,17 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
           body { background: white !important; color: black !important; }
           body > *:not(#print-wrapper), #print-wrapper > :not(#main-reading-content), .no-print { display: none !important; }
           #main-reading-content { position: absolute; left: 0; top: 0; width: 100%; background: white !important; color: black !important; padding: 2rem !important; margin: 0 !important; box-shadow: none !important; border: none !important; }
-          .sepia-text-bold { color: black !important; }
         }
       `}} />
 
       {/* Top Header & Breadcrumbs (no-print) */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-300 pb-6 no-print">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 pb-6 no-print">
         <div className="flex items-center gap-5">
           <Link 
             href="/courses" 
-            className="w-12 h-12 rounded-full bg-zinc-100 border border-zinc-300 hover:border-brand-light/40 hover:bg-brand/10 hover:text-brand-light flex items-center justify-center transition-all text-zinc-700 shadow-lg"
+            className="w-10 h-10 rounded-xl bg-white border border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 flex items-center justify-center transition-all text-zinc-500 hover:text-zinc-900 shadow-sm"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" />
           </Link>
           <div className="flex flex-col gap-1">
             <span className="text-[11px] font-bold uppercase tracking-widest text-brand-light/80">
@@ -249,16 +240,16 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
           <button
             onClick={() => navigateLesson("prev")}
             disabled={isFirstLesson}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 bg-zinc-100 text-sm font-semibold hover:border-brand-light/40 hover:text-brand-light hover:bg-brand/10 text-zinc-900 disabled:opacity-30 disabled:hover:bg-zinc-100 disabled:hover:border-zinc-300 disabled:hover:text-zinc-900 disabled:cursor-not-allowed transition-all shadow-md"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-semibold hover:bg-zinc-50 hover:border-zinc-300 text-zinc-700 disabled:opacity-40 disabled:hover:bg-white disabled:hover:border-zinc-200 disabled:cursor-not-allowed transition-all shadow-sm"
           >
-            <ChevronLeft className="w-4 h-4" /> Prev
+            <ChevronLeft className="w-3.5 h-3.5" /> Prev
           </button>
           <button
             onClick={() => navigateLesson("next")}
             disabled={isLastLesson}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-zinc-300 bg-zinc-100 text-sm font-semibold hover:border-brand-light/40 hover:text-brand-light hover:bg-brand/10 text-zinc-900 disabled:opacity-30 disabled:hover:bg-zinc-100 disabled:hover:border-zinc-300 disabled:hover:text-zinc-900 disabled:cursor-not-allowed transition-all shadow-md"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-semibold hover:bg-zinc-50 hover:border-zinc-300 text-zinc-700 disabled:opacity-40 disabled:hover:bg-white disabled:hover:border-zinc-200 disabled:cursor-not-allowed transition-all shadow-sm"
           >
-            Next <ChevronRight className="w-4 h-4" />
+            Next <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
@@ -270,10 +261,10 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
         <div className="lg:col-span-3 flex flex-col gap-6 w-full lg:sticky lg:top-32 no-print">
           
           {/* Module Curriculums Accordion */}
-          <div className="liquid-glass rounded-3xl p-5 flex flex-col gap-5 max-h-[65vh] overflow-y-auto custom-scrollbar border border-zinc-200 shadow-xl">
+          <div className="liquid-glass rounded-2xl p-5 flex flex-col gap-5 max-h-[65vh] overflow-y-auto custom-scrollbar border border-zinc-200/60 shadow-sm">
             <div className="flex items-center gap-2 mb-2 px-2">
-              <BookOpen className="w-4 h-4 text-brand" />
-              <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-800">Table of Contents</h3>
+              <BookOpen className="w-4 h-4 text-zinc-400" />
+              <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Table of Contents</h3>
             </div>
             
             <div className="flex flex-col gap-1.5">
@@ -289,10 +280,10 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
                           el.scrollIntoView({ behavior: "smooth", block: "start" });
                         }
                       }}
-                      className="flex items-start gap-3 text-left flex-grow"
+                      className="flex items-start gap-3 text-left flex-grow group"
                     >
-                      <div className="mt-0.5 opacity-50">
-                        <FileText className={`text-brand-light ${heading.level === 1 ? 'w-4 h-4' : 'w-3 h-3 mt-0.5'}`} />
+                      <div className="mt-0.5 opacity-40 group-hover:opacity-100 transition-opacity">
+                        <FileText className={`text-zinc-500 ${heading.level === 1 ? 'w-3.5 h-3.5' : 'w-3 h-3 mt-0.5'}`} />
                       </div>
                       <div className="flex flex-col">
                         <span className={`leading-tight transition-colors text-zinc-700 hover:text-zinc-900 ${
@@ -313,8 +304,8 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
 
           {/* Resources / References Section */}
           {activeLesson.resources.length > 0 && (
-            <div className="liquid-glass rounded-3xl p-6 flex flex-col gap-4 border border-zinc-200 shadow-xl">
-              <h3 className="text-[11px] font-bold uppercase tracking-widest text-zinc-500 flex items-center gap-2">
+            <div className="liquid-glass rounded-2xl p-5 flex flex-col gap-4 border border-zinc-200/60 shadow-sm">
+              <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 flex items-center gap-2">
                 <ExternalLink className="w-3.5 h-3.5" /> Resources
               </h3>
               <div className="flex flex-col gap-2">
@@ -341,7 +332,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
           
           {/* Cinematic Video Player (no-print) */}
           {activeLesson.videoUrl && (
-            <div className="w-full aspect-video rounded-3xl overflow-hidden shadow-2xl border border-zinc-300 relative group bg-black no-print">
+            <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-zinc-200 relative group bg-black no-print">
               <iframe
                 src={`https://www.youtube.com/embed/${activeLesson.videoUrl}?rel=0&modestbranding=1`}
                 title={activeLesson.title}
@@ -355,21 +346,16 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
           )}
 
           {/* Reading Canvas Container */}
-          <div className={`rounded-3xl p-8 md:p-12 border transition-all duration-500 shadow-2xl relative overflow-hidden ${themeClasses[readTheme]} ${textClasses[textSize]}`}>
-            
-            {/* Decorative background glow for Dark Theme */}
-            {readTheme === "dark" && (
-              <div className="absolute -top-40 -left-40 w-96 h-96 bg-brand/10 blur-[120px] rounded-full pointer-events-none" />
-            )}
+          <div className={`rounded-[2rem] p-8 md:p-14 border transition-all duration-500 shadow-sm relative overflow-hidden bg-white border-zinc-200 text-zinc-900 ${textClasses[textSize]}`}>
             
             {/* Document Header details */}
-            <div className="border-b border-current/10 pb-6 mb-10 flex items-center justify-between text-xs text-current/50 font-mono tracking-widest uppercase relative z-10">
-              <span className="font-bold">{course.title}</span>
+            <div className="border-b border-zinc-100 pb-6 mb-12 flex items-center justify-between text-[11px] text-zinc-400 font-mono tracking-widest uppercase relative z-10">
+              <span className="font-semibold">{course.title}</span>
               <span>EST. TIME: {activeLesson.duration}</span>
             </div>
 
             {/* Document Content Canvas */}
-            <div className="prose prose-neutral dark:prose-invert max-w-none text-current leading-relaxed flex flex-col gap-6 relative z-10">
+            <div className="prose prose-neutral max-w-none text-current leading-relaxed flex flex-col gap-6 relative z-10">
               {lessonOverview.split("\n\n").map((para, i) => {
                 const cleanPara = para.trim();
                 if (!cleanPara) return null;
@@ -441,8 +427,7 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
                 if (para.startsWith("```")) {
                   const lines = para.split("\n").filter(l => !l.startsWith("```"));
                   return (
-                    <pre key={i} className="bg-[#0d1117] border border-zinc-800 rounded-2xl p-5 md:p-6 font-mono text-[13px] md:text-sm text-gray-300 overflow-x-auto my-8 shadow-md leading-relaxed select-all relative group">
-                      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand to-transparent opacity-50" />
+                    <pre key={i} className="bg-zinc-50 border border-zinc-200 rounded-2xl p-6 font-mono text-[13px] md:text-sm text-zinc-800 overflow-x-auto my-8 shadow-sm leading-relaxed select-all relative group">
                       <code>{lines.join("\n")}</code>
                     </pre>
                   );
@@ -459,13 +444,13 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
             </div>
 
             {/* Read Completion Checkbox at bottom */}
-            <div className="mt-16 flex items-center justify-center border-t border-current/10 pt-10 no-print relative z-10">
+            <div className="mt-20 flex items-center justify-center border-t border-zinc-100 pt-12 no-print relative z-10">
               <button
                 onClick={() => toggleLessonCompleted(activeLesson.id)}
-                className={`flex items-center gap-3 px-8 py-4 rounded-full border text-base font-bold transition-all duration-300 active:scale-[0.97] shadow-lg ${
+                className={`flex items-center gap-3 px-8 py-3.5 rounded-full border text-sm font-semibold transition-all duration-300 active:scale-[0.98] shadow-sm ${
                   completedLessons[activeLesson.id]
-                    ? "bg-brand border-brand text-black shadow-[0_0_20px_rgba(var(--brand-color),0.4)] hover:shadow-[0_0_30px_rgba(var(--brand-color),0.6)]"
-                    : "border-current/20 hover:border-brand hover:text-brand hover:bg-brand/5 text-current/80"
+                    ? "bg-zinc-900 border-zinc-900 text-white"
+                    : "border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 text-zinc-600 bg-white"
                 }`}
               >
                 {completedLessons[activeLesson.id] ? (
@@ -520,9 +505,6 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
         }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover {
           background: rgba(255, 255, 255, 0.2);
-        }
-        .sepia-text-bold {
-          color: #2b1f13 !important;
         }
       `}</style>
     </main>
