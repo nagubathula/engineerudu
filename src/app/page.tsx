@@ -68,41 +68,55 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Features Section (Reference Style: Staggered, Airy, Big Numbers) */}
+        {/* Features Section (Reference Style: Rotated, Airy, Big Numbers) */}
         <section className="w-full py-24 flex flex-col items-center relative z-10">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-brand/10 blur-[100px] rounded-full pointer-events-none -z-10 opacity-60" />
+          
           <div className="text-center flex flex-col items-center mb-24">
-            <h2 className="text-5xl md:text-6xl font-medium text-zinc-900 tracking-tight mb-4" style={{ fontFamily: "var(--font-display), 'Instrument Serif', serif" }}>
+            <span className="text-sm italic text-zinc-500 mb-4" style={{ fontFamily: "var(--font-display), 'Instrument Serif', serif" }}>
+              / The Engineerudu Journey
+            </span>
+            <h2 className="text-5xl md:text-6xl font-medium text-zinc-900 tracking-tight mb-4">
               Here's how it works
             </h2>
           </div>
 
-          <div className="flex flex-col md:flex-row justify-center items-center md:items-stretch gap-8 w-full max-w-5xl">
+          <div className="flex flex-col md:flex-row justify-center items-center md:items-stretch gap-6 md:gap-8 w-full max-w-5xl px-4">
             
-            {/* Card 1 - Discover */}
-            <div className="liquid-glass rounded-[40px] p-12 flex flex-col items-start w-full md:w-1/3 md:translate-y-12 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
-              <span className="text-5xl font-light text-zinc-900 mb-20 tracking-tighter">01</span>
-              <h3 className="text-2xl font-bold text-zinc-900 mb-3 tracking-tight">Learn</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed font-medium">
-                Access high-quality engineering documentation and courses built specifically for modern standards.
-              </p>
+            {/* Card 1 - Learn */}
+            <div className="liquid-glass rounded-[40px] p-10 md:p-12 flex flex-col items-start w-full md:w-1/3 min-h-[380px] md:-rotate-3 transition-all duration-500 hover:rotate-0 hover:-translate-y-2 hover:shadow-xl">
+              <span className="text-4xl md:text-5xl font-light text-zinc-900 tracking-tighter">01</span>
+              
+              <div className="mt-auto">
+                <h3 className="text-2xl font-medium text-zinc-900 mb-3 tracking-tight">Learn</h3>
+                <p className="text-zinc-500 text-[13px] md:text-sm leading-relaxed font-medium">
+                  Access high-quality engineering documentation and courses built specifically for modern standards.
+                </p>
+              </div>
             </div>
 
-            {/* Card 2 - Design/Build */}
-            <div className="liquid-glass rounded-[40px] p-12 flex flex-col items-start w-full md:w-1/3 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl relative z-10 bg-white">
-              <span className="text-5xl font-light text-zinc-900 mb-20 tracking-tighter">02</span>
-              <h3 className="text-2xl font-bold text-zinc-900 mb-3 tracking-tight">Build</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed font-medium">
-                Collaborate on real-world open-source projects. Put your knowledge into practice immediately.
-              </p>
+            {/* Card 2 - Build */}
+            <div className="liquid-glass rounded-[40px] p-10 md:p-12 flex flex-col items-start w-full md:w-1/3 min-h-[380px] md:-translate-y-6 transition-all duration-500 hover:-translate-y-8 hover:shadow-xl relative z-10 bg-white">
+              <span className="text-4xl md:text-5xl font-light text-zinc-900 tracking-tighter">02</span>
+              
+              <div className="mt-auto">
+                <h3 className="text-2xl font-medium text-zinc-900 mb-3 tracking-tight">Build</h3>
+                <p className="text-zinc-500 text-[13px] md:text-sm leading-relaxed font-medium">
+                  Collaborate on real-world open-source projects. Put your knowledge into practice immediately.
+                </p>
+              </div>
             </div>
 
-            {/* Card 3 - Deliver/Grow */}
-            <div className="liquid-glass rounded-[40px] p-12 flex flex-col items-start w-full md:w-1/3 md:translate-y-24 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
-              <span className="text-5xl font-light text-zinc-900 mb-20 tracking-tighter">03</span>
-              <h3 className="text-2xl font-bold text-zinc-900 mb-3 tracking-tight">Grow</h3>
-              <p className="text-zinc-500 text-sm leading-relaxed font-medium">
-                Get your code reviewed, network with passionate engineers, and advance your career.
-              </p>
+            {/* Card 3 - Grow */}
+            <div className="liquid-glass rounded-[40px] p-10 md:p-12 flex flex-col items-start w-full md:w-1/3 min-h-[380px] md:rotate-3 transition-all duration-500 hover:rotate-0 hover:-translate-y-2 hover:shadow-xl">
+              <span className="text-4xl md:text-5xl font-light text-zinc-900 tracking-tighter">03</span>
+              
+              <div className="mt-auto">
+                <h3 className="text-2xl font-medium text-zinc-900 mb-3 tracking-tight">Grow</h3>
+                <p className="text-zinc-500 text-[13px] md:text-sm leading-relaxed font-medium">
+                  Get your code reviewed, network with passionate engineers, and advance your career.
+                </p>
+              </div>
             </div>
 
           </div>
