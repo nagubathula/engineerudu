@@ -1,4 +1,4 @@
-# 30 Days of SQL — Tenglish Learning Guide
+# 30 Days of SQL
 
 > **Namaskaram Students!**
 > Ee 30 days lo manam SQL ni **beginner nunchi advanced level** varaku nerchukuntam.
@@ -2968,4 +2968,3 @@ Ee 30 days lo manam nerchukunnavi:
 > Happy Querying! 
 
 
-*30 Days of SQL — Tenglish Learning Guide | Designed for Telugu-speaking SQL beginners*
