@@ -1367,7 +1367,7 @@ WHERE salary > (SELECT AVG(salary) FROM employees);
 **C. Subquery in FROM Clause (Inline View):**
 
 ```sql
-SELECT dept_name, total_students 
+SELECT department, total_students 
 FROM (
  SELECT department, COUNT(*) as total_students 
  FROM students 
@@ -1438,7 +1438,7 @@ WHERE e1.salary > (
 
 ```sql
 SELECT 
- dept_name,
+ department,
  total_emp,
  avg_salary
 FROM (

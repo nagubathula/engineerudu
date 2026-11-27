@@ -9,6 +9,10 @@ const sans = Google_Sans_Flex({
   variable: "--font-body",
   weight: "variable",
   subsets: ["latin"],
+  // Next.js has no metrics for Google Sans Flex, so it can't generate a size-matched fallback
+  // (it warns on every compile). Use a plain system stack instead.
+  adjustFontFallback: false,
+  fallback: ["system-ui", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"],
 });
 
 const jetbrainsMono = JetBrains_Mono({

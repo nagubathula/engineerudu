@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sql.js runtime, copied from node_modules by scripts/copy-sqljs.mjs
+/public/sql/
