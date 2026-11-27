@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Google_Sans_Flex, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import Dock from "@/components/Dock";
 
-const inter = Inter({
+const sans = Google_Sans_Flex({
   variable: "--font-body",
+  weight: "variable",
   subsets: ["latin"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-display",
-  weight: "400",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-code",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Engineerudu",
+  title: "Engineerudu — Telugu open source & engineering community",
   description: "Bridging the gap between academia and industry for engineering students.",
 };
 
@@ -28,9 +30,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`light ${inter.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${sans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body suppressHydrationWarning className="min-h-full flex flex-col relative bg-background overflow-x-hidden">
+      <body suppressHydrationWarning className="min-h-full flex flex-col bg-background overflow-x-hidden">
         {/* Prevent hydration mismatches caused by browser extensions (like Bitdefender/Buster) injecting bis_skin_checked */}
         <script
           dangerouslySetInnerHTML={{
@@ -62,13 +64,10 @@ export default function RootLayout({
           }}
         />
 
-        {/* Clean Global Background */}
-        <div className="fixed inset-0 bg-zinc-50 z-0 pointer-events-none"></div>
-
         <Navigation />
-        <div className="relative z-10 flex-grow pt-24 pb-12">
-          {children}
-        </div>
+        <div className="flex-grow pt-16">{children}</div>
+        <Footer />
+        <Dock />
       </body>
     </html>
   );

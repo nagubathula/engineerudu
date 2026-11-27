@@ -1,512 +1,534 @@
 "use client";
 
-import React, { useState, useEffect, use } from "react";
+import React, { use, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { 
-  ArrowLeft, 
-  CheckCircle, 
-  PlayCircle, 
-  FileText, 
-  Check, 
-  ExternalLink, 
-  Loader2,
-  Printer,
+import {
+  ArrowLeft,
+  Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  BookOpen,
-  Eye,
-  Type
+  ExternalLink,
+  ListTree,
+  Loader2,
+  Minus,
+  Plus,
+  Printer,
+  X,
 } from "lucide-react";
-import { coursesData, Course, Lesson } from "@/lib/coursesData";
+import { coursesData, Lesson } from "@/lib/coursesData";
+import { parseMarkdown, Block } from "@/lib/markdown";
+import { MarkdownBlocks } from "@/components/Markdown";
+
+type Heading = Extract<Block, { type: "heading" }>;
+type Group = { phase: Heading | null; days: Heading[] };
+
+const SIZES = ["text-[15px]", "text-[16.5px]", "text-[18px]"] as const;
+type DayInfo = { num: string; title: string };
+const DAY_RE = /^day\s*(\d+)\s*[—–:-]?\s*(.*)$/i;
+
+// A "day" is an H2 like "Day 3 — Topic", or the first H2 under an H1 that names a day
+// (e.g. "# FINAL DAY — Day 30: Capstone" followed by "## Capstone Project").
+function buildDayMap(headings: Heading[]) {
+  const map = new Map<string, DayInfo>();
+  let pendingNum: string | null = null;
+  for (const h of headings) {
+    const text = h.text.replace(/\*\*/g, "");
+    if (h.level === 1) {
+      const m = text.match(/day\s*(\d+)/i);
+      pendingNum = m ? m[1] : null;
+    } else if (h.level === 2) {
+      const m = text.match(DAY_RE);
+      if (m) map.set(h.id, { num: m[1], title: m[2] || text });
+      else if (pendingNum) map.set(h.id, { num: pendingNum, title: text });
+      pendingNum = null;
+    }
+  }
+  return map;
+}
 
 export default function CoursePlayerPage({ params }: { params: Promise<{ id: string }> }) {
-  const resolvedParams = use(params);
-  const router = useRouter();
-  const courseId = Number(resolvedParams.id);
-  
-  // Find current course
+  const { id } = use(params);
+  const courseId = Number(id);
   const course = coursesData.find((c) => c.id === courseId);
+  const lessons = useMemo(() => course?.modules.flatMap((m) => m.lessons) ?? [], [course]);
 
-  // Core Client Mounting Guard
-  const [isClient, setIsClient] = useState(false);
-  
-  // Active states
-  const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
-  const [lessonOverview, setLessonOverview] = useState<string>("");
-  
-  // Reading Mode Customization
-  const [textSize, setTextSize] = useState<"sm" | "base" | "lg">("lg");
-  
-  // Lesson Completion Progress State
-  const [completedLessons, setCompletedLessons] = useState<Record<string, boolean>>({});
-  
+  const [activeLesson, setActiveLesson] = useState<Lesson | null>(lessons[0] ?? null);
+  const [content, setContent] = useState<string | null>(null);
+  const [sizeIdx, setSizeIdx] = useState(1);
+  const [done, setDone] = useState<Record<string, boolean>>({});
+  const [activeId, setActiveId] = useState<string>("");
+  const [readPct, setReadPct] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const storageKey = `engineerudu:days:${courseId}`;
 
+  const selectLesson = (l: Lesson) => {
+    setContent(null);
+    setActiveLesson(l);
+    window.scrollTo({ top: 0 });
+  };
 
-  // Initialize client and states
-  useEffect(() => {
-    setIsClient(true);
-    
-    if (course && course.modules.length > 0 && course.modules[0].lessons.length > 0) {
-      setActiveLesson(course.modules[0].lessons[0]);
-    }
-    
-    // Load completion progress
-    const savedProgress = localStorage.getItem(`engineerudu:progress:${courseId}`);
-    if (savedProgress) {
-      try {
-        setCompletedLessons(JSON.parse(savedProgress));
-      } catch (e) {
-        console.error("Failed to parse progress", e);
-      }
-    }
-  }, [course, courseId]);
-
-  // Load lesson-specific data (Notes & Overview)
+  // Fetch lesson content, then restore saved progress + reading size (browser-only state)
   useEffect(() => {
     if (!activeLesson) return;
-    
-    // Load overview content (fetch from overviewUrl if present)
-    if (activeLesson.overviewUrl) {
-      setLessonOverview("Loading lesson content...");
-      fetch(activeLesson.overviewUrl)
-        .then((res) => {
-          if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-          return res.text();
-        })
-        .then((text) => {
-          setLessonOverview(text);
-        })
-        .catch((err) => {
-          console.error("Failed to load dynamic lesson content:", err);
-          setLessonOverview(activeLesson.overview); // fallback
-        });
-    } else {
-      setLessonOverview(activeLesson.overview);
-    }
+    let cancelled = false;
+    const load = activeLesson.overviewUrl
+      ? fetch(activeLesson.overviewUrl)
+          .then((r) => {
+            if (!r.ok) throw new Error(`HTTP ${r.status}`);
+            return r.text();
+          })
+          .catch(() => activeLesson.overview)
+      : Promise.resolve(activeLesson.overview);
 
-
-  }, [activeLesson, courseId]);
-
-
-  // Toggle checklist lessons
-  const toggleLessonCompleted = (lessonId: string, customVal?: boolean) => {
-    const newProgress = {
-      ...completedLessons,
-      [lessonId]: customVal !== undefined ? customVal : !completedLessons[lessonId]
+    load.then((text) => {
+      if (cancelled) return;
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) setDone(JSON.parse(saved));
+        const size = localStorage.getItem("engineerudu:textSize");
+        if (size) setSizeIdx(Math.min(2, Math.max(0, Number(size))));
+      } catch {
+        /* ignore corrupt storage */
+      }
+      setContent(text);
+    });
+    return () => {
+      cancelled = true;
     };
-    
-    setCompletedLessons(newProgress);
-    localStorage.setItem(`engineerudu:progress:${courseId}`, JSON.stringify(newProgress));
-  };
+  }, [activeLesson, storageKey]);
 
-  // Extract headings for dynamic TOC
-  const tocHeadings = React.useMemo(() => {
-    if (!lessonOverview) return [];
-    const headings: { id: string, title: string, level: number }[] = [];
-    lessonOverview.split("\n\n").forEach((para, i) => {
-      const cleanPara = para.trim();
-      const firstLine = cleanPara.split("\n")[0];
-      if (cleanPara.startsWith("### ")) {
-        headings.push({ id: `heading-${i}`, title: firstLine.replace("### ", ""), level: 3 });
-      } else if (cleanPara.startsWith("## ")) {
-        headings.push({ id: `heading-${i}`, title: firstLine.replace("## ", ""), level: 2 });
-      } else if (cleanPara.startsWith("# ")) {
-        headings.push({ id: `heading-${i}`, title: firstLine.replace("# ", ""), level: 1 });
+  const blocks = useMemo(() => (content ? parseMarkdown(content) : []), [content]);
+  const headings = useMemo(() => blocks.filter((b): b is Heading => b.type === "heading"), [blocks]);
+  const dayMap = useMemo(() => buildDayMap(headings), [headings]);
+
+  // Group days under phases (H1)
+  const groups = useMemo<Group[]>(() => {
+    const out: Group[] = [];
+    let cur: Group = { phase: null, days: [] };
+    headings.forEach((h, idx) => {
+      if (h.level === 1) {
+        if (idx === 0) return; // skip document title
+        if (cur.phase || cur.days.length) out.push(cur);
+        cur = { phase: h, days: [] };
+      } else if (h.level === 2) {
+        cur.days.push(h);
       }
     });
-    return headings;
-  }, [lessonOverview]);
+    if (cur.phase || cur.days.length) out.push(cur);
+    return out;
+  }, [headings]);
 
-  // Get flat list of lessons for Next/Prev navigation
-  const getFlatLessons = () => {
-    if (!course) return [];
-    return course.modules.flatMap(m => m.lessons);
-  };
+  const dayHeadings = useMemo(() => {
+    const d = headings.filter((h) => dayMap.has(h.id));
+    return d.length ? d : headings.filter((h) => h.level === 2);
+  }, [headings, dayMap]);
 
-  const navigateLesson = (direction: "next" | "prev") => {
-    const flat = getFlatLessons();
-    if (!activeLesson || flat.length === 0) return;
-    
-    const idx = flat.findIndex(l => l.id === activeLesson.id);
-    if (direction === "next" && idx < flat.length - 1) {
-      setActiveLesson(flat[idx + 1]);
-    } else if (direction === "prev" && idx > 0) {
-      setActiveLesson(flat[idx - 1]);
+  // Scroll spy + reading progress
+  const headingEls = useRef<HTMLElement[]>([]);
+  useEffect(() => {
+    if (!blocks.length) return;
+    headingEls.current = headings
+      .map((h) => document.getElementById(h.id))
+      .filter((el): el is HTMLElement => !!el);
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const els = headingEls.current;
+        let current = els[0]?.id ?? "";
+        for (const el of els) {
+          if (el.getBoundingClientRect().top < 130) current = el.id;
+          else break;
+        }
+        setActiveId(current);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setReadPct(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [blocks, headings]);
+
+  // Which day (H2) is the reader currently in, and its sub-sections (H3)
+  const { currentDay, subHeadings } = useMemo(() => {
+    const idx = headings.findIndex((h) => h.id === activeId);
+    let day: Heading | null = null;
+    for (let i = idx; i >= 0; i--) {
+      if (headings[i].level === 2) {
+        day = headings[i];
+        break;
+      }
+      if (headings[i].level === 1) break;
     }
-  };
+    const subs: Heading[] = [];
+    if (day) {
+      const start = headings.indexOf(day);
+      for (let i = start + 1; i < headings.length && headings[i].level > 2; i++)
+        if (headings[i].level === 3) subs.push(headings[i]);
+    }
+    return { currentDay: day, subHeadings: subs };
+  }, [headings, activeId]);
 
-  const handlePrint = () => {
-    window.print();
-  };
+  const toggleDone = useCallback(
+    (dayId: string) => {
+      setDone((prev) => {
+        const next = { ...prev, [dayId]: !prev[dayId] };
+        localStorage.setItem(storageKey, JSON.stringify(next));
+        return next;
+      });
+    },
+    [storageKey]
+  );
 
-  // Helper to parse simple markdown formatting (Bold, Code blocks, and Hyperlinks)
-  const renderFormattedText = (text: string) => {
-    let parts = text.split(/(\*\*.*?\*\*|`.*?`|\[.*?\]\(.*?\))/g);
-    return parts.map((part, index) => {
-      if (part.startsWith("**") && part.endsWith("**")) {
-        return <strong key={index} className="font-bold text-zinc-900">{part.slice(2, -2)}</strong>;
-      }
-      if (part.startsWith("`") && part.endsWith("`")) {
-        return (
-          <code 
-            key={index} 
-            className="bg-zinc-100 px-2 py-0.5 rounded-md font-mono text-[0.85em] font-medium border border-zinc-200 text-brand-light"
-            style={{ color: "var(--color-brand)" }}
-          >
-            {part.slice(1, -1)}
-          </code>
-        );
-      }
-      const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
-      if (linkMatch) {
-        return (
-          <a key={index} href={linkMatch[2]} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline inline-flex items-center gap-0.5">
-            {linkMatch[1]} <ExternalLink className="w-3 h-3 inline" />
-          </a>
-        );
-      }
-      return part;
+  const changeSize = (delta: number) => {
+    setSizeIdx((s) => {
+      const n = Math.min(2, Math.max(0, s + delta));
+      localStorage.setItem("engineerudu:textSize", String(n));
+      return n;
     });
+  };
+
+  const goTo = (hid: string) => {
+    setDrawerOpen(false);
+    document.getElementById(hid)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   if (!course) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center text-center">
-        <h2 className="text-3xl font-bold mb-4">Course Not Found</h2>
-        <Link href="/courses" className="liquid-glass px-6 py-2 rounded-full text-foreground">
-          Back to Courses
+      <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-5">
+        <h2 className="text-2xl font-semibold text-zinc-900">Course not found</h2>
+        <p className="mt-2 text-zinc-600">The course you&apos;re looking for doesn&apos;t exist.</p>
+        <Link href="/courses" className="mt-6 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white">
+          Back to courses
         </Link>
       </div>
     );
   }
 
-  // Calculate Course Progress
-  const flatLessonsList = course.modules.flatMap(m => m.lessons);
-  const totalLessons = flatLessonsList.length;
-  const completedCount = Object.keys(completedLessons).filter(id => completedLessons[id] && flatLessonsList.some(l => l.id === id)).length;
-  const progressPercent = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const completed = dayHeadings.filter((d) => done[d.id]).length;
+  const pct = dayHeadings.length ? Math.round((completed / dayHeadings.length) * 100) : 0;
+  const currentDayIdx = currentDay ? dayHeadings.findIndex((d) => d.id === currentDay.id) : -1;
+  const prevDay = currentDayIdx > 0 ? dayHeadings[currentDayIdx - 1] : null;
+  const nextDay =
+    currentDayIdx >= 0 && currentDayIdx < dayHeadings.length - 1
+      ? dayHeadings[currentDayIdx + 1]
+      : currentDayIdx === -1 && dayHeadings.length
+        ? dayHeadings[0]
+        : null;
+  const lessonIdx = activeLesson ? lessons.findIndex((l) => l.id === activeLesson.id) : -1;
 
-  if (!isClient || !activeLesson) {
-    return (
-      <div className="min-h-[80vh] flex items-center justify-center text-muted-foreground gap-3">
-        <Loader2 className="w-6 h-6 animate-spin text-foreground" />
-        <span>Loading your course player...</span>
-      </div>
-    );
-  }
-
-  const flatLessonsListForNav = getFlatLessons();
-  const currentIdx = flatLessonsListForNav.findIndex(l => l.id === activeLesson.id);
-  const isFirstLesson = currentIdx === 0;
-  const isLastLesson = currentIdx === flatLessonsListForNav.length - 1;
-
-  const textClasses = {
-    sm: "text-sm leading-relaxed",
-    base: "text-base leading-relaxed lg:text-[17px]",
-    lg: "text-lg leading-[1.8]"
-  };
-
-  return (
-    <main className="w-full max-w-[1600px] mx-auto px-4 md:px-8 pt-32 pb-10 flex flex-col gap-8 animate-fade-rise" id="print-wrapper">
-      {/* Print-only CSS overlay */}
-      <style dangerouslySetInnerHTML={{ __html: `
-        @media print {
-          body { background: white !important; color: black !important; }
-          body > *:not(#print-wrapper), #print-wrapper > :not(#main-reading-content), .no-print { display: none !important; }
-          #main-reading-content { position: absolute; left: 0; top: 0; width: 100%; background: white !important; color: black !important; padding: 2rem !important; margin: 0 !important; box-shadow: none !important; border: none !important; }
-        }
-      `}} />
-
-      {/* Top Header & Breadcrumbs (no-print) */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-200 pb-6 no-print">
-        <div className="flex items-center gap-5">
-          <Link 
-            href="/courses" 
-            className="w-10 h-10 rounded-xl bg-white border border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 flex items-center justify-center transition-all text-zinc-500 hover:text-zinc-900 shadow-sm"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </Link>
-          <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-bold uppercase tracking-widest text-brand-light/80">
-              {course.title}
-            </span>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-zinc-900 tracking-tight">{activeLesson.title}</h1>
-          </div>
+  const sidebar = (
+    <div className="flex flex-col gap-5">
+      {/* Progress */}
+      <div className="rounded-xl border border-border bg-white p-4">
+        <div className="flex items-center justify-between text-sm">
+          <span className="font-semibold text-zinc-900">Your progress</span>
+          <span className="font-mono text-xs text-zinc-500">
+            {completed}/{dayHeadings.length}
+          </span>
         </div>
-
-        {/* Dynamic Lesson Navigation */}
-        <div className="flex items-center gap-3">
-          <button
-            onClick={() => navigateLesson("prev")}
-            disabled={isFirstLesson}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-semibold hover:bg-zinc-50 hover:border-zinc-300 text-zinc-700 disabled:opacity-40 disabled:hover:bg-white disabled:hover:border-zinc-200 disabled:cursor-not-allowed transition-all shadow-sm"
-          >
-            <ChevronLeft className="w-3.5 h-3.5" /> Prev
-          </button>
-          <button
-            onClick={() => navigateLesson("next")}
-            disabled={isLastLesson}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-200 bg-white text-xs font-semibold hover:bg-zinc-50 hover:border-zinc-300 text-zinc-700 disabled:opacity-40 disabled:hover:bg-white disabled:hover:border-zinc-200 disabled:cursor-not-allowed transition-all shadow-sm"
-          >
-            Next <ChevronRight className="w-3.5 h-3.5" />
-          </button>
+        <div className="mt-3 h-2 rounded-full bg-zinc-100 overflow-hidden">
+          <div className="h-full rounded-full bg-brand-gradient transition-all duration-500" style={{ width: `${pct}%` }} />
         </div>
+        <p className="mt-2 text-xs text-zinc-500">{pct === 100 ? "Course complete — great work!" : `${pct}% complete`}</p>
       </div>
 
-      {/* Main App Grid - 3 Columns on Large Screens */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative">
-        
-        {/* Left Sidebar: Navigation & Progress (col 3) */}
-        <div className="lg:col-span-3 flex flex-col gap-6 w-full lg:sticky lg:top-32 no-print">
-          
-          {/* Module Curriculums Accordion */}
-          <div className="liquid-glass rounded-2xl p-5 flex flex-col gap-5 max-h-[65vh] overflow-y-auto custom-scrollbar border border-zinc-200/60 shadow-sm">
-            <div className="flex items-center gap-2 mb-2 px-2">
-              <BookOpen className="w-4 h-4 text-zinc-400" />
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">Table of Contents</h3>
-            </div>
-            
-            <div className="flex flex-col gap-1.5">
-              {tocHeadings.map((heading) => (
-                <div key={heading.id} className="flex flex-col gap-1">
-                  <div className={`flex items-center justify-between py-2 rounded-2xl transition-all duration-300 hover:bg-black/5 border border-transparent ${
-                    heading.level === 1 ? 'px-3 mt-1' : heading.level === 2 ? 'px-3 ml-4' : 'px-3 ml-8'
-                  }`}>
-                    <button
-                      onClick={() => {
-                        const el = document.getElementById(heading.id);
-                        if (el) {
-                          el.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }
-                      }}
-                      className="flex items-start gap-3 text-left flex-grow group"
-                    >
-                      <div className="mt-0.5 opacity-40 group-hover:opacity-100 transition-opacity">
-                        <FileText className={`text-zinc-500 ${heading.level === 1 ? 'w-3.5 h-3.5' : 'w-3 h-3 mt-0.5'}`} />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className={`leading-tight transition-colors text-zinc-700 hover:text-zinc-900 ${
-                          heading.level === 1 ? 'text-[13px] font-bold' : 'text-xs font-medium'
-                        }`}>
-                          {heading.title}
-                        </span>
-                      </div>
-                    </button>
-                  </div>
-                </div>
-              ))}
-              {tocHeadings.length === 0 && (
-                <span className="text-xs text-zinc-500 px-3 py-2">Loading contents...</span>
+      {lessons.length > 1 && (
+        <div className="flex flex-col gap-1">
+          <p className="px-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">Lessons</p>
+          {lessons.map((l) => (
+            <button
+              key={l.id}
+              onClick={() => selectLesson(l)}
+              className={`text-left rounded-lg px-3 py-2 text-sm ${
+                l.id === activeLesson?.id ? "bg-zinc-900 text-white" : "text-zinc-700 hover:bg-zinc-100"
+              }`}
+            >
+              {l.title}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Curriculum */}
+      <nav className="flex flex-col gap-3" aria-label="Course contents">
+        {groups.map((g, gi) => {
+          const key = g.phase?.id ?? `group-${gi}`;
+          const isCollapsed = collapsed[key];
+          const phaseDays = g.days.filter((d) => dayMap.has(d.id));
+          const phaseDone = phaseDays.filter((d) => done[d.id]).length;
+          return (
+            <div key={key}>
+              {g.phase && (
+                <button
+                  onClick={() => setCollapsed((c) => ({ ...c, [key]: !c[key] }))}
+                  className="w-full flex items-center justify-between gap-2 px-2 py-1.5 text-left"
+                >
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-zinc-500 leading-snug">
+                    {g.phase.text.replace(/\*\*/g, "")}
+                  </span>
+                  <span className="flex items-center gap-1.5 flex-shrink-0">
+                    {phaseDays.length > 0 && (
+                      <span className="font-mono text-[10px] text-zinc-400">
+                        {phaseDone}/{phaseDays.length}
+                      </span>
+                    )}
+                    <ChevronDown className={`w-3.5 h-3.5 text-zinc-400 transition-transform ${isCollapsed ? "-rotate-90" : ""}`} />
+                  </span>
+                </button>
+              )}
+              {!isCollapsed && (
+                <ul className="mt-1 flex flex-col gap-0.5">
+                  {g.days.map((d) => {
+                    const active = currentDay?.id === d.id;
+                    const info = dayMap.get(d.id);
+                    return (
+                      <li key={d.id}>
+                        <button
+                          onClick={() => goTo(d.id)}
+                          className={`w-full flex items-start gap-2.5 rounded-lg px-2 py-2 text-left text-[13.5px] transition-colors ${
+                            active ? "bg-brand-soft text-brand-dark" : "text-zinc-700 hover:bg-zinc-100"
+                          }`}
+                        >
+                          <span
+                            className={`mt-px grid place-items-center w-5 h-5 rounded-full flex-shrink-0 text-[10px] font-semibold border ${
+                              done[d.id]
+                                ? "bg-brand border-brand text-white"
+                                : active
+                                  ? "border-brand/50 text-brand-dark bg-white"
+                                  : "border-zinc-300 text-zinc-500 bg-white"
+                            }`}
+                          >
+                            {done[d.id] ? <Check className="w-3 h-3" strokeWidth={3} /> : info ? info.num : "•"}
+                          </span>
+                          <span className={`leading-snug ${active ? "font-semibold" : ""}`}>
+                            {info ? info.title : d.text.replace(/\*\*/g, "")}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               )}
             </div>
+          );
+        })}
+      </nav>
+
+      {activeLesson && activeLesson.resources.length > 0 && (
+        <div className="rounded-xl border border-border bg-white p-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">Practice resources</p>
+          <div className="mt-3 flex flex-col gap-1">
+            {activeLesson.resources.map((r) => (
+              <a
+                key={r.url}
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm text-zinc-700 hover:bg-zinc-50 hover:text-zinc-900"
+              >
+                <span className="line-clamp-1">{r.name}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-zinc-400 flex-shrink-0" />
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <main className="w-full">
+      {/* Reading progress */}
+      <div className="fixed top-16 inset-x-0 z-40 h-0.5 bg-transparent print:hidden">
+        <div className="h-full bg-brand transition-[width] duration-150" style={{ width: `${readPct}%` }} />
+      </div>
+
+      {/* Course header */}
+      <div className="border-b border-border bg-white print:hidden">
+        <div className="max-w-[1400px] mx-auto px-5 py-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0">
+            <Link
+              href="/courses"
+              aria-label="Back to courses"
+              className="grid place-items-center w-9 h-9 rounded-full border border-border text-zinc-500 hover:text-zinc-900 hover:border-zinc-300 transition-colors flex-shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-zinc-500 truncate">
+                <Link href="/courses" className="hover:text-zinc-900">Courses</Link> / {course.title}
+              </p>
+              <h1 className="text-lg md:text-xl font-semibold text-zinc-900 truncate">
+                {currentDay ? currentDay.text.replace(/\*\*/g, "") : activeLesson?.title}
+              </h1>
+            </div>
           </div>
 
-          {/* Resources / References Section */}
-          {activeLesson.resources.length > 0 && (
-            <div className="liquid-glass rounded-2xl p-5 flex flex-col gap-4 border border-zinc-200/60 shadow-sm">
-              <h3 className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 flex items-center gap-2">
-                <ExternalLink className="w-3.5 h-3.5" /> Resources
-              </h3>
-              <div className="flex flex-col gap-2">
-                {activeLesson.resources.map((res, idx) => (
-                  <a
-                    key={idx}
-                    href={res.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between p-3.5 rounded-xl border border-zinc-200 bg-black/20 hover:bg-brand/10 hover:border-brand/30 transition-all text-xs font-semibold group"
+          <div className="flex items-center gap-2">
+            <div className="flex items-center rounded-full border border-border bg-white">
+              <button
+                onClick={() => changeSize(-1)}
+                disabled={sizeIdx === 0}
+                aria-label="Smaller text"
+                className="grid place-items-center w-9 h-9 rounded-l-full text-zinc-600 hover:bg-zinc-50 disabled:opacity-40"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <span className="px-1 text-xs font-semibold text-zinc-600 select-none">Aa</span>
+              <button
+                onClick={() => changeSize(1)}
+                disabled={sizeIdx === 2}
+                aria-label="Larger text"
+                className="grid place-items-center w-9 h-9 rounded-r-full text-zinc-600 hover:bg-zinc-50 disabled:opacity-40"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <button
+              onClick={() => window.print()}
+              aria-label="Print"
+              className="hidden sm:grid place-items-center w-9 h-9 rounded-full border border-border text-zinc-600 hover:bg-zinc-50"
+            >
+              <Printer className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setDrawerOpen(true)}
+              className="lg:hidden inline-flex items-center gap-1.5 rounded-full bg-zinc-900 px-4 h-9 text-sm font-medium text-white"
+            >
+              <ListTree className="w-4 h-4" /> Contents
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-[1400px] mx-auto px-5 grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)_220px] gap-8 xl:gap-10">
+        {/* Left sidebar */}
+        <aside className="hidden lg:block print:hidden">
+          <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto thin-scrollbar py-6 pr-2">{sidebar}</div>
+        </aside>
+
+        {/* Article */}
+        <article className={`min-w-0 py-8 md:py-10 ${SIZES[sizeIdx]} leading-[1.75] text-zinc-700`}>
+          {content === null ? (
+            <div className="flex items-center justify-center gap-3 py-32 text-zinc-500">
+              <Loader2 className="w-5 h-5 animate-spin" /> Loading lesson…
+            </div>
+          ) : (
+            <div className="max-w-[760px] mx-auto">
+              <MarkdownBlocks
+                blocks={blocks}
+                renderHeadingExtra={(h) =>
+                  dayMap.has(h.id) ? (
+                    <button
+                      onClick={() => toggleDone(h.id)}
+                      className={`mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-colors print:hidden ${
+                        done[h.id]
+                          ? "border-brand bg-brand text-white"
+                          : "border-zinc-300 text-zinc-600 hover:border-brand hover:text-brand-dark"
+                      }`}
+                    >
+                      <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                      {done[h.id] ? "Completed" : "Mark as complete"}
+                    </button>
+                  ) : null
+                }
+              />
+
+              {/* Day pager */}
+              <div className="mt-16 pt-8 border-t border-zinc-200 grid grid-cols-2 gap-4 print:hidden">
+                {prevDay ? (
+                  <button
+                    onClick={() => goTo(prevDay.id)}
+                    className="group flex flex-col items-start gap-1 rounded-xl border border-border bg-white p-4 text-left hover:border-brand/40"
                   >
-                    <span className="text-zinc-800 group-hover:text-brand-light transition-colors line-clamp-1">{res.name}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-zinc-900/30 group-hover:text-brand-light transition-colors flex-shrink-0" />
-                  </a>
-                ))}
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500">
+                      <ChevronLeft className="w-3.5 h-3.5" /> Previous
+                    </span>
+                    <span className="text-sm font-semibold text-zinc-900 line-clamp-1">{prevDay.text}</span>
+                  </button>
+                ) : (
+                  <span />
+                )}
+                {nextDay ? (
+                  <button
+                    onClick={() => goTo(nextDay.id)}
+                    className="group flex flex-col items-end gap-1 rounded-xl border border-border bg-white p-4 text-right hover:border-brand/40"
+                  >
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500">
+                      Next <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-sm font-semibold text-zinc-900 line-clamp-1">{nextDay.text}</span>
+                  </button>
+                ) : lessonIdx >= 0 && lessonIdx < lessons.length - 1 ? (
+                  <button
+                    onClick={() => selectLesson(lessons[lessonIdx + 1])}
+                    className="flex flex-col items-end gap-1 rounded-xl bg-zinc-900 p-4 text-right text-white"
+                  >
+                    <span className="text-xs text-zinc-400">Next lesson</span>
+                    <span className="text-sm font-semibold line-clamp-1">{lessons[lessonIdx + 1].title}</span>
+                  </button>
+                ) : (
+                  <span />
+                )}
               </div>
             </div>
           )}
+        </article>
 
-        </div>
+        {/* Right rail: on this page */}
+        <aside className="hidden xl:block print:hidden">
+          <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto thin-scrollbar py-10">
+            {subHeadings.length > 0 && (
+              <>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">On this page</p>
+                <ul className="mt-3 flex flex-col border-l border-zinc-200">
+                  {subHeadings.map((h) => (
+                    <li key={h.id}>
+                      <button
+                        onClick={() => goTo(h.id)}
+                        className={`-ml-px block w-full border-l-2 py-1.5 pl-3 text-left text-[13px] leading-snug transition-colors ${
+                          activeId === h.id
+                            ? "border-brand text-zinc-900 font-medium"
+                            : "border-transparent text-zinc-500 hover:text-zinc-900"
+                        }`}
+                      >
+                        {h.text.replace(/\*\*/g, "")}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </aside>
+      </div>
 
-        {/* Center Main Canvas (col 9) */}
-        <div className="lg:col-span-9 flex flex-col gap-8 w-full" id="main-reading-content">
-          
-          {/* Cinematic Video Player (no-print) */}
-          {activeLesson.videoUrl && (
-            <div className="w-full aspect-video rounded-2xl overflow-hidden shadow-lg border border-zinc-200 relative group bg-black no-print">
-              <iframe
-                src={`https://www.youtube.com/embed/${activeLesson.videoUrl}?rel=0&modestbranding=1`}
-                title={activeLesson.title}
-                className="absolute inset-0 w-full h-full border-0 relative z-10"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-              {/* Inner Glow */}
-              <div className="absolute inset-0 pointer-events-none ring-1 ring-inset ring-white/10 rounded-3xl z-20"></div>
-            </div>
-          )}
-
-          {/* Reading Canvas Container */}
-          <div className={`rounded-[2rem] p-8 md:p-14 border transition-all duration-500 shadow-sm relative overflow-hidden bg-white border-zinc-200 text-zinc-900 ${textClasses[textSize]}`}>
-            
-            {/* Document Header details */}
-            <div className="border-b border-zinc-100 pb-6 mb-12 flex items-center justify-between text-[11px] text-zinc-400 font-mono tracking-widest uppercase relative z-10">
-              <span className="font-semibold">{course.title}</span>
-              <span>EST. TIME: {activeLesson.duration}</span>
-            </div>
-
-            {/* Document Content Canvas */}
-            <div className="prose prose-neutral max-w-none text-current leading-relaxed flex flex-col gap-6 relative z-10">
-              {lessonOverview.split("\n\n").map((para, i) => {
-                const cleanPara = para.trim();
-                if (!cleanPara) return null;
-
-                // Table Markdown Parser
-                if (cleanPara.includes("|") && cleanPara.split("\n")[1]?.includes("-")) {
-                  const rows = cleanPara.split("\n").filter(row => row.trim() && !row.includes("---") && !row.startsWith("|-") && !row.includes("| -"));
-                  if (rows.length > 0) {
-                    const headers = rows[0].split("|").map(h => h.trim()).filter(h => h);
-                    const bodyRows = rows.slice(1).map(row => row.split("|").map(col => col.trim()).filter(col => col));
-                    return (
-                      <div key={i} className="overflow-x-auto my-8 border border-current/15 rounded-2xl bg-current/[0.02] shadow-sm">
-                        <table className="w-full text-left text-sm border-collapse">
-                          <thead>
-                            <tr className="border-b border-current/15 bg-current/[0.04]">
-                              {headers.map((h, idx) => (
-                                <th key={idx} className="p-4 font-bold text-current uppercase tracking-wider text-xs">{h}</th>
-                              ))}
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {bodyRows.map((row, idx) => (
-                              <tr key={idx} className="border-b border-current/5 hover:bg-current/[0.03] transition-colors last:border-b-0">
-                                {row.map((col, cIdx) => (
-                                  <td key={cIdx} className="p-4 text-current/90">{renderFormattedText(col)}</td>
-                                ))}
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    );
-                  }
-                }
-
-                if (cleanPara.startsWith("###")) {
-                  return <h3 key={i} id={`heading-${i}`} className="text-xl font-bold text-current mt-8 mb-3 tracking-tight">{renderFormattedText(cleanPara.replace("### ", ""))}</h3>;
-                }
-                if (cleanPara.startsWith("##")) {
-                  return <h2 key={i} id={`heading-${i}`} className="text-2xl font-bold text-current mt-10 mb-4 tracking-tight">{renderFormattedText(cleanPara.replace("## ", ""))}</h2>;
-                }
-                if (cleanPara.startsWith("#")) {
-                  return <h1 key={i} id={`heading-${i}`} className="text-3xl lg:text-4xl font-extrabold mt-12 mb-6 tracking-tight leading-tight">{renderFormattedText(cleanPara.replace(/^#\s*/, ""))}</h1>;
-                }
-                if (cleanPara.startsWith("---")) {
-                  return <hr key={i} className="border-current/10 my-10" />;
-                }
-                if (cleanPara.startsWith("* ")) {
-                  return (
-                    <ul key={i} className="list-none flex flex-col gap-3 my-4">
-                      {para.split("\n").map((li, j) => (
-                        <li key={j} className="flex items-start gap-3">
-                          <span className="text-brand mt-1.5 flex-shrink-0"><div className="w-2 h-2 rounded-full bg-brand" /></span>
-                          <span className="text-current opacity-90">{renderFormattedText(li.replace("* ", ""))}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  );
-                }
-                if (cleanPara.match(/^\d+\.\s+/)) {
-                  return (
-                    <ol key={i} className="list-decimal pl-6 flex flex-col gap-3 my-4 text-current opacity-90 marker:text-brand marker:font-bold">
-                      {para.split("\n").map((li, j) => (
-                        <li key={j} className="pl-2">{renderFormattedText(li.replace(/^\d+\.\s+/, ""))}</li>
-                      ))}
-                    </ol>
-                  );
-                }
-                if (para.startsWith("```")) {
-                  const lines = para.split("\n").filter(l => !l.startsWith("```"));
-                  return (
-                    <pre key={i} className="bg-zinc-50 border border-zinc-200 rounded-2xl p-6 font-mono text-[13px] md:text-sm text-zinc-800 overflow-x-auto my-8 shadow-sm leading-relaxed select-all relative group">
-                      <code>{lines.join("\n")}</code>
-                    </pre>
-                  );
-                }
-                if (cleanPara.startsWith(">")) {
-                  return (
-                    <blockquote key={i} className="border-l-4 border-brand bg-brand/5 p-6 rounded-r-2xl my-8 text-current font-medium italic">
-                      {renderFormattedText(cleanPara.replace(/^>\s*/gm, ""))}
-                    </blockquote>
-                  );
-                }
-                return <p key={i} className="my-5 text-current opacity-95 leading-[1.8] tracking-wide">{renderFormattedText(cleanPara)}</p>;
-              })}
-            </div>
-
-            {/* Read Completion Checkbox at bottom */}
-            <div className="mt-20 flex items-center justify-center border-t border-zinc-100 pt-12 no-print relative z-10">
+      {/* Mobile drawer */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          <div className="absolute inset-0 bg-zinc-900/40 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-[86%] max-w-sm bg-zinc-50 shadow-2xl flex flex-col">
+            <div className="flex items-center justify-between px-5 h-14 border-b border-border bg-white">
+              <span className="font-semibold text-zinc-900">Course contents</span>
               <button
-                onClick={() => toggleLessonCompleted(activeLesson.id)}
-                className={`flex items-center gap-3 px-8 py-3.5 rounded-full border text-sm font-semibold transition-all duration-300 active:scale-[0.98] shadow-sm ${
-                  completedLessons[activeLesson.id]
-                    ? "bg-zinc-900 border-zinc-900 text-white"
-                    : "border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50 text-zinc-600 bg-white"
-                }`}
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close contents"
+                className="grid place-items-center w-9 h-9 rounded-full hover:bg-zinc-100"
               >
-                {completedLessons[activeLesson.id] ? (
-                  <>
-                    <CheckCircle className="w-5 h-5" /> Topic Completed!
-                  </>
-                ) : (
-                  "Mark Topic Completed"
-                )}
+                <X className="w-5 h-5" />
               </button>
             </div>
-
-            {/* Bottom Pagination Links (no-print) */}
-            <div className="grid grid-cols-2 gap-4 border-t border-current/10 pt-8 mt-10 no-print relative z-10">
-              {currentIdx > 0 ? (
-                <button
-                  onClick={() => navigateLesson("prev")}
-                  className="flex flex-col items-start justify-center gap-2 p-5 rounded-2xl border border-current/10 bg-current/[0.02] hover:border-brand/40 hover:bg-brand/5 transition-all text-left group"
-                >
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-current/50 group-hover:text-brand transition-colors">Previous</span>
-                  <span className="text-base font-bold text-current/90 group-hover:text-current transition-colors line-clamp-1">{flatLessonsListForNav[currentIdx - 1].title.replace(/^\d+\.\d+\s+/, "")}</span>
-                </button>
-              ) : <div />}
-
-              {currentIdx < flatLessonsListForNav.length - 1 ? (
-                <button
-                  onClick={() => navigateLesson("next")}
-                  className="flex flex-col items-end justify-center gap-2 p-5 rounded-2xl border border-current/10 bg-current/[0.02] hover:border-brand/40 hover:bg-brand/5 transition-all text-right group"
-                >
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-current/50 group-hover:text-brand transition-colors">Next Up</span>
-                  <span className="text-base font-bold text-current/90 group-hover:text-current transition-colors line-clamp-1">{flatLessonsListForNav[currentIdx + 1].title.replace(/^\d+\.\d+\s+/, "")}</span>
-                </button>
-              ) : <div />}
-            </div>
-
+            <div className="flex-1 overflow-y-auto p-4">{sidebar}</div>
           </div>
         </div>
-      </div>
-      {/* Custom styled scrollbars & utils */}
-      <style jsx global>{`
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 5px;
-          height: 5px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: rgba(255, 255, 255, 0.01);
-          border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 4px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: rgba(255, 255, 255, 0.2);
-        }
-      `}</style>
+      )}
     </main>
   );
 }

@@ -1,102 +1,93 @@
-import Link from 'next/link';
-import { Code2, ExternalLink, GitPullRequest, Star } from 'lucide-react';
+import Link from "next/link";
+import { ArrowRight, Clock3, FolderGit2 } from "lucide-react";
 
+// Planned open-source projects. None of these exist yet — add repo/live links here once they do.
 const projects = [
   {
     id: 1,
     name: "Engineerudu Portal",
-    description: "The core platform for Engineerudu. Help us build new features, improve the UI, and fix bugs in our Next.js and Tailwind CSS codebase.",
+    description:
+      "The platform you're on right now. It will open up for contributors to build features, improve the UI and fix bugs.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    stars: 120,
-    forks: 35,
-    repoLink: "https://github.com/engineerudu/portal",
-    liveLink: "https://engineerudu.org"
   },
   {
     id: 2,
     name: "Telugu Tech Dictionary",
-    description: "An open-source dictionary translating complex technical jargon into accessible Telugu terminology. Great for beginner contributors.",
+    description:
+      "An open dictionary that explains technical jargon in simple Telugu. Planned as the first beginner-friendly project.",
     techStack: ["React", "Node.js", "MongoDB"],
-    stars: 85,
-    forks: 42,
-    repoLink: "https://github.com/engineerudu/tech-dictionary",
-    liveLink: "https://dictionary.engineerudu.org"
   },
   {
     id: 3,
     name: "Student Portfolio Template",
-    description: "A customizable, open-source portfolio template designed specifically for engineering students to showcase their work.",
+    description: "A customizable portfolio template for engineering students to showcase their courses and work.",
     techStack: ["HTML", "CSS", "JavaScript", "Vite"],
-    stars: 210,
-    forks: 89,
-    repoLink: "https://github.com/engineerudu/portfolio-template",
-    liveLink: "https://portfolio.engineerudu.org"
-  }
+  },
 ];
 
 export default function ProjectsPage() {
   return (
-    <main className="w-full max-w-7xl mx-auto px-6 py-20 flex flex-col items-center">
-      <div className="w-full max-w-3xl text-center mb-20 animate-fade-rise">
-        <h1 
-          className="text-5xl md:text-7xl mb-6 tracking-tight text-foreground"
-          style={{ fontFamily: "var(--font-display), 'Instrument Serif', serif" }}
-        >
-          Open Source Projects
-        </h1>
-        <p className="text-muted-foreground text-lg leading-relaxed">
-          The best way to learn is by doing. Contribute to our open-source initiatives and build a strong portfolio that industry recruiters look for.
-        </p>
-      </div>
+    <main className="w-full">
+      <section className="relative overflow-hidden border-b border-border">
+        <div className="absolute inset-0 bg-grid pointer-events-none" />
+        <div className="relative max-w-6xl mx-auto px-5 pt-16 pb-14 md:pt-20 md:pb-16">
+          <p className="animate-fade-rise inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+            <Clock3 className="w-4 h-4" /> Coming soon
+          </p>
+          <h1 className="animate-fade-rise-delay mt-2 text-[44px] md:text-[60px] tracking-[-0.055em] text-ink max-w-3xl leading-[1.02]">
+            Learn by <span className="text-brand-gradient">building.</span>
+          </h1>
+          <p className="animate-fade-rise-delay-2 mt-4 text-lg text-zinc-600 max-w-2xl leading-relaxed">
+            Open-source projects you&apos;ll be able to contribute to and add to your portfolio. They&apos;re being set
+            up now — here&apos;s what&apos;s planned.
+          </p>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full animate-fade-rise-delay">
-        {projects.map((project) => (
-          <div key={project.id} className="liquid-glass rounded-3xl p-8 flex flex-col hover:bg-white/[0.03] transition-all hover:-translate-y-1">
-            <div className="flex items-center justify-between mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-brand/10 border border-brand/20 flex items-center justify-center">
-                <Code2 className="w-6 h-6 text-brand-light" />
-              </div>
-              <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1"><Star className="w-3.5 h-3.5" /> {project.stars}</span>
-                <span className="flex items-center gap-1"><GitPullRequest className="w-3.5 h-3.5" /> {project.forks}</span>
-              </div>
-            </div>
-            
-            <h3 className="text-xl font-medium mb-3 text-foreground">{project.name}</h3>
-            <p className="text-muted-foreground text-sm mb-6 flex-grow leading-relaxed">
-              {project.description}
-            </p>
-            
-            <div className="flex flex-wrap gap-2 mb-8">
-              {project.techStack.map(tech => (
-                <span key={tech} className="px-2.5 py-1 text-[11px] uppercase tracking-wider rounded-full bg-white/5 border border-white/10 text-muted-foreground">
-                  {tech}
+      <section className="max-w-6xl mx-auto px-5 py-14">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => (
+            <article key={p.id} className="card p-6 flex flex-col">
+              <div className="flex items-start justify-between gap-3">
+                <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand-soft text-brand-dark">
+                  <FolderGit2 className="w-5 h-5" />
                 </span>
-              ))}
-            </div>
-            
-            <div className="flex items-center gap-3 mt-auto">
-              <a 
-                href={project.repoLink} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex-1 py-3 rounded-xl bg-brand/10 border border-brand/30 hover:bg-brand/20 hover:border-brand-light/50 hover:text-brand-light text-foreground text-sm font-medium transition-colors text-center flex items-center justify-center gap-2"
-              >
-                Contribute <Code2 className="w-4 h-4" />
-              </a>
-              <a 
-                href={project.liveLink} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-12 h-[44px] rounded-xl border border-white/10 hover:border-brand-light/30 hover:text-brand-light flex items-center justify-center transition-colors text-muted-foreground"
-                title="View Live Demo"
-              >
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
+                <span className="rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold text-zinc-500">
+                  Planned
+                </span>
+              </div>
+
+              <h2 className="mt-5 text-lg font-semibold text-zinc-900">{p.name}</h2>
+              <p className="mt-2 text-sm text-zinc-600 leading-relaxed flex-grow">{p.description}</p>
+
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {p.techStack.map((t) => (
+                  <span key={t} className="rounded-md bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-700">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-5 pb-32">
+        <div className="card p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-zinc-900">Start with the basics meanwhile.</h2>
+            <p className="mt-2 text-zinc-600">
+              Every project here uses a database. The 30 Days of SQL course gets you ready to contribute.
+            </p>
           </div>
-        ))}
-      </div>
+          <Link
+            href="/courses"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-zinc-700 transition-colors"
+          >
+            Browse courses <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
