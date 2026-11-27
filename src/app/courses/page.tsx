@@ -28,9 +28,11 @@ export default function CoursesPage() {
               className="card card-hover group overflow-hidden flex flex-col"
             >
               <div className="relative h-36 bg-gradient-to-br from-brand-soft via-white to-lime-50 border-b border-border flex items-end p-6">
-                <span className="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-white/90 border border-border px-2.5 py-1 text-[11px] font-semibold text-brand-dark">
-                  <Sparkles className="w-3 h-3" /> New
-                </span>
+                {course.badge && (
+                  <span className="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-white/90 border border-border px-2.5 py-1 text-[11px] font-semibold text-brand-dark">
+                    <Sparkles className="w-3 h-3" /> {course.badge}
+                  </span>
+                )}
                 <span className="grid place-items-center w-14 h-14 rounded-2xl bg-white border border-border shadow-sm text-brand">
                   <Database className="w-7 h-7" />
                 </span>
@@ -48,7 +50,7 @@ export default function CoursesPage() {
                     <BarChart3 className="w-3.5 h-3.5" /> {course.level}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-1">
-                    <Layers className="w-3.5 h-3.5" /> 30 days
+                    <Layers className="w-3.5 h-3.5" /> {course.days} days
                   </span>
                 </div>
                 <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">

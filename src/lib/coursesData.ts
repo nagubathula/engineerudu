@@ -30,6 +30,8 @@ export interface Course {
   description: string;
   duration: string;
   level: string;
+  days: number;
+  badge?: string;
   modules: CourseModule[];
 }
 
@@ -40,6 +42,7 @@ export const coursesData: Course[] = [
     description: "Master SQL query writing, database schemas, filtering, and aggregations. Learn database concepts from scratch using interactive queries.",
     duration: "25 hours",
     level: "Beginner to Intermediate",
+    days: 30,
     modules: [
       {
         id: "sql-m1",
@@ -54,6 +57,37 @@ export const coursesData: Course[] = [
             resources: [
               { name: "DB Fiddle (Practice environment)", url: "https://www.db-fiddle.com" },
               { name: "SQLBolt Interactive", url: "https://sqlbolt.com/" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "Advanced SQL",
+    description:
+      "Window functions, recursive CTEs, analytics patterns, indexing & EXPLAIN, transactions & locking, and real interview problems — industry-level SQL in Tenglish, with every example runnable in your browser.",
+    duration: "40 hours",
+    level: "Intermediate to Advanced",
+    days: 20,
+    badge: "New",
+    modules: [
+      {
+        id: "sql-adv-m1",
+        title: "Advanced SQL — 20 Days",
+        lessons: [
+          {
+            id: "sql-adv-l1",
+            title: "Advanced SQL — 20 Days",
+            duration: "20 Days",
+            overview:
+              "Advanced SQL in Tenglish: query execution order, NULL logic, JOIN patterns, CTEs, window functions, gaps & islands, cohort and funnel analytics, recursive CTEs, data modeling, data cleaning, indexing, optimization, transactions & locking, production SQL and an interview masterclass.",
+            overviewUrl: "/courses/sql/advanced_sql_tenglish.md",
+            resources: [
+              { name: "LeetCode SQL 50", url: "https://leetcode.com/studyplan/top-sql-50/" },
+              { name: "MySQL 8.0 Reference: Window Functions", url: "https://dev.mysql.com/doc/refman/8.0/en/window-functions.html" },
+              { name: "Use The Index, Luke (indexing guide)", url: "https://use-the-index-luke.com/" }
             ]
           }
         ]

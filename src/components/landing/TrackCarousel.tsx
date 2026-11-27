@@ -42,6 +42,21 @@ const tracks: Track[] = [
     stack: ["SQL", "MySQL", "PG"],
   },
   {
+    title: "Advanced SQL",
+    kind: "Course",
+    badge: { label: "New", icon: Sparkles, tone: "live" },
+    categories: ["Popular", "Courses", "Data", "Career"],
+    href: "/courses/5",
+    meta: "20 days · Tenglish",
+    icon: Database,
+    art: {
+      from: "#d1fae5",
+      to: "#6ee7b7",
+      snippet: "RANK() OVER (\n  PARTITION BY dept\n  ORDER BY salary DESC\n) AS rnk",
+    },
+    stack: ["Window", "CTE", "Index"],
+  },
+  {
     title: "Engineerudu Portal",
     kind: "Project",
     badge: { label: "Planned", icon: Sparkles, tone: "soon" },

@@ -8,6 +8,7 @@ import {
   loadSql,
   onPracticeChange,
   practiceSchema,
+  registerBlock,
   resetPractice,
   runSql,
   type ResultSet,
@@ -30,6 +31,14 @@ export default function SqlPlayground({ code }: { code: string }) {
 
   useEffect(() => onPracticeChange(setChanged), []);
 
+  // Register in page order so a block can run its set-up block when a table is missing.
+  const blockId = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    const reg = registerBlock(code);
+    blockId.current = reg.id;
+    return reg.unregister;
+  }, [code]);
+
   const edited = value !== code;
 
   const run = async () => {
@@ -37,7 +46,7 @@ export default function SqlPlayground({ code }: { code: string }) {
     setRunning(true);
     setLoadError(null);
     try {
-      setResult(await runSql(value));
+      setResult(await runSql(value, blockId.current));
     } catch (e) {
       setLoadError(e instanceof Error ? e.message : String(e));
     } finally {

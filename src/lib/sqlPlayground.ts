@@ -91,7 +91,7 @@ INSERT INTO employees VALUES
  (5,'Naveen Kumar','ECE',2,55000,4,'2024-03-05','naveen@company.in','Vijayawada'),
  (6,'Harika Reddy','MECH',3,70000,1,'2019-11-11','harika@company.in','Visakhapatnam'),
  (7,'Srinivas M','MECH',3,35000,6,'2025-02-14',NULL,'Visakhapatnam'),
- (8,'Deepika S','IT',5,65000,2,'2020-07-01','deepika@company.in','Hyderabad'),
+ (8,'Deepika S','IT',5,98000,2,'2020-07-01','deepika@company.in','Hyderabad'),
  (9,'Ramesh Babu','IT',5,40000,8,'2025-01-08','ramesh@company.in','Tirupati'),
  (10,'Kavya N',NULL,NULL,20000,3,'2025-06-01',NULL,'Hyderabad');
 
@@ -209,6 +209,109 @@ INSERT INTO colors VALUES ('Red'),('Blue'),('Green');
 CREATE TABLE sizes (size VARCHAR(5));
 INSERT INTO sizes VALUES ('S'),('M'),('L');
 
+-- ---------- Advanced SQL course: analytics data ----------
+CREATE TABLE app_users (
+  user_id INTEGER PRIMARY KEY,
+  name VARCHAR(100),
+  city VARCHAR(50),
+  signup_date DATE
+);
+INSERT INTO app_users VALUES
+ (1,'Ravi','Hyderabad','2025-01-03'),(2,'Sita','Vijayawada','2025-01-10'),(3,'Arjun','Guntur','2025-01-21'),
+ (4,'Lakshmi','Hyderabad','2025-02-02'),(5,'Kiran','Warangal','2025-02-14'),(6,'Priya','Tirupati','2025-02-25'),
+ (7,'Mahesh','Hyderabad','2025-03-05'),(8,'Anjali','Visakhapatnam','2025-03-18');
+
+CREATE TABLE app_orders (
+  order_id INTEGER PRIMARY KEY,
+  user_id INT REFERENCES app_users(user_id),
+  order_date DATE,
+  amount DECIMAL(10,2),
+  status VARCHAR(20)
+);
+INSERT INTO app_orders VALUES
+ (1,1,'2025-01-05',1200,'Delivered'),(2,1,'2025-01-20',800,'Delivered'),(3,2,'2025-01-12',2500,'Delivered'),
+ (4,3,'2025-01-25',450,'Cancelled'),(5,1,'2025-02-08',1500,'Delivered'),(6,2,'2025-02-15',700,'Delivered'),
+ (7,4,'2025-02-05',3200,'Delivered'),(8,5,'2025-02-20',650,'Returned'),(9,3,'2025-02-27',900,'Delivered'),
+ (10,1,'2025-03-03',2100,'Delivered'),(11,4,'2025-03-09',1800,'Delivered'),(12,6,'2025-03-01',500,'Delivered'),
+ (13,7,'2025-03-08',4100,'Delivered'),(14,2,'2025-03-22',1300,'Delivered'),(15,5,'2025-03-25',750,'Delivered'),
+ (16,8,'2025-03-20',2900,'Delivered'),(17,1,'2025-04-02',600,'Delivered'),(18,4,'2025-04-11',2200,'Delivered'),
+ (19,7,'2025-04-15',1600,'Cancelled'),(20,6,'2025-04-18',950,'Delivered'),(21,8,'2025-04-28',1100,'Delivered'),
+ (22,2,'2025-05-06',3400,'Delivered'),(23,1,'2025-05-19',1250,'Delivered'),(24,7,'2025-05-21',800,'Delivered'),
+ (25,4,'2025-05-30',1900,'Delivered'),(26,8,'2025-06-04',2750,'Delivered'),(27,1,'2025-06-10',990,'Delivered'),
+ (28,3,'2025-06-14',1500,'Delivered');
+
+CREATE TABLE logins (
+  user_id INT,
+  login_date DATE,
+  PRIMARY KEY (user_id, login_date)
+);
+INSERT INTO logins VALUES
+ (1,'2025-01-01'),(1,'2025-01-02'),(1,'2025-01-03'),(1,'2025-01-05'),(1,'2025-01-06'),(1,'2025-01-10'),
+ (2,'2025-01-01'),(2,'2025-01-02'),(2,'2025-01-03'),(2,'2025-01-04'),(2,'2025-01-05'),(2,'2025-01-06'),(2,'2025-01-07'),
+ (3,'2025-01-02'),(3,'2025-01-04'),(3,'2025-01-06'),
+ (4,'2025-01-03'),(4,'2025-01-04'),(4,'2025-01-05'),(4,'2025-01-06'),(4,'2025-01-09'),(4,'2025-01-10'),(4,'2025-01-11');
+
+CREATE TABLE page_views (
+  view_id INTEGER PRIMARY KEY,
+  user_id INT,
+  view_time DATETIME,
+  page VARCHAR(50)
+);
+INSERT INTO page_views (user_id, view_time, page) VALUES
+ (1,'2025-03-01 10:00:00','home'),(1,'2025-03-01 10:05:00','product'),(1,'2025-03-01 10:20:00','cart'),
+ (1,'2025-03-01 11:30:00','home'),(1,'2025-03-01 11:32:00','product'),
+ (2,'2025-03-01 09:00:00','home'),(2,'2025-03-01 09:50:00','home'),(2,'2025-03-01 09:55:00','product'),
+ (2,'2025-03-01 10:10:00','checkout'),
+ (3,'2025-03-01 14:00:00','home'),(3,'2025-03-01 14:01:00','search'),(3,'2025-03-01 14:03:00','product');
+
+CREATE TABLE funnel_events (
+  user_id INT,
+  event VARCHAR(30),
+  event_time DATETIME
+);
+INSERT INTO funnel_events VALUES
+ (1,'visit','2025-03-01 10:00:00'),(1,'signup','2025-03-01 10:03:00'),(1,'add_to_cart','2025-03-01 10:10:00'),(1,'purchase','2025-03-01 10:15:00'),
+ (2,'visit','2025-03-01 11:00:00'),(2,'signup','2025-03-01 11:05:00'),(2,'add_to_cart','2025-03-01 11:20:00'),
+ (3,'visit','2025-03-02 09:00:00'),(3,'signup','2025-03-02 09:02:00'),
+ (4,'visit','2025-03-02 12:00:00'),
+ (5,'visit','2025-03-03 15:00:00'),(5,'signup','2025-03-03 15:04:00'),(5,'add_to_cart','2025-03-03 15:09:00'),(5,'purchase','2025-03-03 15:30:00'),
+ (6,'visit','2025-03-03 18:00:00'),(6,'signup','2025-03-03 18:01:00'),
+ (7,'visit','2025-03-04 08:00:00'),(7,'signup','2025-03-04 08:06:00'),(7,'add_to_cart','2025-03-04 08:12:00'),
+ (8,'visit','2025-03-04 20:00:00');
+
+CREATE TABLE bank_txns (
+  txn_id INTEGER PRIMARY KEY,
+  account_id INT,
+  txn_date DATE,
+  txn_type VARCHAR(10),
+  amount DECIMAL(12,2)
+);
+INSERT INTO bank_txns (account_id, txn_date, txn_type, amount) VALUES
+ (101,'2025-01-01','credit',50000),(101,'2025-01-05','debit',12000),(101,'2025-01-09','debit',3000),
+ (101,'2025-01-15','credit',8000),(101,'2025-01-20','debit',45000),
+ (102,'2025-01-02','credit',20000),(102,'2025-01-03','debit',2500),(102,'2025-01-03','debit',2500),
+ (102,'2025-01-18','credit',15000),
+ (103,'2025-01-04','credit',7500),(103,'2025-01-10','debit',7000),(103,'2025-01-11','debit',400);
+
+CREATE TABLE routes (
+  from_city VARCHAR(50),
+  to_city VARCHAR(50),
+  distance_km INT
+);
+INSERT INTO routes VALUES
+ ('Hyderabad','Vijayawada',275),('Hyderabad','Warangal',145),('Hyderabad','Kurnool',215),
+ ('Warangal','Vijayawada',240),('Vijayawada','Visakhapatnam',350),('Vijayawada','Guntur',35),
+ ('Guntur','Nellore',220),('Nellore','Tirupati',135),('Kurnool','Tirupati',330);
+
+CREATE TABLE category_tree (
+  id INTEGER PRIMARY KEY,
+  name VARCHAR(50),
+  parent_id INT
+);
+INSERT INTO category_tree VALUES
+ (1,'Electronics',NULL),(2,'Mobiles',1),(3,'Laptops',1),(4,'Android Phones',2),(5,'iPhones',2),
+ (6,'Gaming Laptops',3),(7,'Books',NULL),(8,'Engineering',7),(9,'Databases',8),(10,'Fiction',7);
+
 CREATE TABLE books (
   book_id INTEGER PRIMARY KEY,
   title VARCHAR(200) NOT NULL,
@@ -296,14 +399,71 @@ function registerFunctions(db: Database) {
     const utc = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
     return Math.round((utc(x) - utc(y)) / 86400000);
   });
-  db.create_function("TIMESTAMPDIFF_DAYS", (a: SqlValue, b: SqlValue) => {
+  // DATE_ADD / DATE_SUB(x, INTERVAL n UNIT) are rewritten to _DATE_ADD(x, n, 'UNIT').
+  db.create_function("_DATE_ADD", (v: SqlValue, n: SqlValue, unit: SqlValue) => {
+    const d = toDate(v);
+    if (!d || n === null) return null;
+    const k = Number(n);
+    const u = String(unit).toUpperCase();
+    if (u === "DAY") d.setDate(d.getDate() + k);
+    else if (u === "WEEK") d.setDate(d.getDate() + 7 * k);
+    else if (u === "MONTH") d.setMonth(d.getMonth() + k);
+    else if (u === "YEAR") d.setFullYear(d.getFullYear() + k);
+    else if (u === "HOUR") d.setHours(d.getHours() + k);
+    else if (u === "MINUTE") d.setMinutes(d.getMinutes() + k);
+    else if (u === "SECOND") d.setSeconds(d.getSeconds() + k);
+    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(String(v)) && ["DAY", "WEEK", "MONTH", "YEAR"].includes(u);
+    return dateOnly ? isoDate(d) : isoDateTime(d);
+  });
+  // TIMESTAMPDIFF(UNIT, a, b) is rewritten to _TIMESTAMPDIFF('UNIT', a, b).
+  db.create_function("_TIMESTAMPDIFF", (unit: SqlValue, a: SqlValue, b: SqlValue) => {
     const x = toDate(a), y = toDate(b);
-    return x && y ? Math.floor((y.getTime() - x.getTime()) / 86400000) : null;
+    if (!x || !y) return null;
+    const ms = y.getTime() - x.getTime();
+    const months = (y.getFullYear() - x.getFullYear()) * 12 + (y.getMonth() - x.getMonth()) - (y.getDate() < x.getDate() ? 1 : 0);
+    const per: Record<string, number> = { SECOND: 1e3, MINUTE: 6e4, HOUR: 36e5, DAY: 864e5, WEEK: 6048e5 };
+    const u = String(unit).toUpperCase();
+    if (u === "MONTH") return months;
+    if (u === "YEAR") return Math.trunc(months / 12);
+    return per[u] ? Math.trunc(ms / per[u]) : null;
+  });
+  db.create_function("LEFT", (s: SqlValue, n: SqlValue) => (s === null ? null : String(s).slice(0, Math.max(0, Number(n)))));
+  db.create_function("RIGHT", (s: SqlValue, n: SqlValue) =>
+    s === null ? null : Number(n) <= 0 ? "" : String(s).slice(-Number(n))
+  );
+  db.create_function("CHAR_LENGTH", (s: SqlValue) => (s === null ? null : [...String(s)].length));
+  db.create_function("SUBSTRING_INDEX", (s: SqlValue, delim: SqlValue, count: SqlValue) => {
+    if (s === null || delim === null) return null;
+    const parts = String(s).split(String(delim));
+    const c = Number(count);
+    return c >= 0 ? parts.slice(0, c).join(String(delim)) : parts.slice(c).join(String(delim));
+  });
+  // `x REGEXP 'pattern'` calls regexp(pattern, x) in SQLite.
+  db.create_function("REGEXP", (pattern: SqlValue, value: SqlValue) => {
+    if (pattern === null || value === null) return null;
+    try {
+      // MySQL un-escapes '\\' inside string literals before the regex sees it; SQLite doesn't.
+      return new RegExp(String(pattern).replace(/\\\\/g, "\\"), "i").test(String(value)) ? 1 : 0;
+    } catch {
+      return 0;
+    }
   });
   db.create_function("DATE_FORMAT", (v: SqlValue, f: SqlValue) => {
     const d = toDate(v);
     if (!d || typeof f !== "string") return null;
+    // MySQL %u (WEEK mode 1): Monday-first weeks, week 1 = first week with 4+ days in the year.
+    const isoWeek = (x: Date) => {
+      const t = new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()));
+      const day = t.getUTCDay() || 7;
+      t.setUTCDate(t.getUTCDate() + 4 - day);
+      const yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+      return { week: Math.ceil(((t.getTime() - yearStart.getTime()) / 864e5 + 1) / 7), year: t.getUTCFullYear() };
+    };
+    const iw = isoWeek(d);
+    const week1 =
+      iw.year < d.getFullYear() ? 0 : iw.year > d.getFullYear() ? isoWeek(new Date(d.getFullYear(), 11, 28)).week + 1 : iw.week;
     const map: Record<string, string> = {
+      u: pad(week1), v: pad(iw.week),
       Y: String(d.getFullYear()), y: String(d.getFullYear()).slice(2), m: pad(d.getMonth() + 1), c: String(d.getMonth() + 1),
       d: pad(d.getDate()), e: String(d.getDate()), M: MONTHS[d.getMonth()], b: MONTHS[d.getMonth()].slice(0, 3),
       W: DAYS[d.getDay()], a: DAYS[d.getDay()].slice(0, 3), H: pad(d.getHours()), i: pad(d.getMinutes()), s: pad(d.getSeconds()),
@@ -312,14 +472,31 @@ function registerFunctions(db: Database) {
     return f.replace(/%(.)/g, (m, k) => map[k] ?? m);
   });
   db.create_function("IF", (c: SqlValue, a: SqlValue, b: SqlValue) => (c && c !== "0" ? a : b));
-  db.create_function("CONCAT_WS", (sep: SqlValue, ...rest: SqlValue[]) =>
-    rest.filter((r) => r !== null).map(String).join(sep === null ? "" : String(sep))
-  );
   db.create_function("LPAD", (s: SqlValue, n: SqlValue, p: SqlValue) =>
     s === null ? null : String(s).padStart(Number(n), String(p ?? " ")).slice(0, Number(n))
   );
   db.create_function("RPAD", (s: SqlValue, n: SqlValue, p: SqlValue) =>
     s === null ? null : String(s).padEnd(Number(n), String(p ?? " ")).slice(0, Number(n))
+  );
+  // JSON_LENGTH(json[, '$.path']) — MySQL name; SQLite only has json_array_length.
+  const jsonLength = (doc: SqlValue, path: SqlValue) => {
+    if (doc === null) return null;
+    try {
+      let v: unknown = JSON.parse(String(doc));
+      if (path !== null && path !== undefined) {
+        for (const key of String(path).replace(/^\$\.?/, "").match(/[^.[\]]+/g) ?? []) {
+          v = (v as Record<string, unknown>)?.[key];
+        }
+      }
+      if (v === undefined) return null;
+      return Array.isArray(v) ? v.length : v !== null && typeof v === "object" ? Object.keys(v).length : 1;
+    } catch {
+      return null;
+    }
+  };
+  db.create_function("JSON_LENGTH", (doc: SqlValue, path: SqlValue) => jsonLength(doc, path));
+  db.create_function("REPEAT", (s: SqlValue, n: SqlValue) =>
+    s === null || n === null ? null : String(s).repeat(Math.max(0, Math.min(1000, Number(n))))
   );
   db.create_function("REVERSE", (s: SqlValue) => (s === null ? null : [...String(s)].reverse().join("")));
   db.create_function("LOCATE", (sub: SqlValue, s: SqlValue) => (s === null || sub === null ? null : String(s).indexOf(String(sub)) + 1));
@@ -344,12 +521,15 @@ export function isRunnable(code: string, lang: string) {
   if (!/\b(SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP|WITH|TRUNCATE|DESCRIBE|EXPLAIN)\b/i.test(code)) return false;
   if (/\.\.\.|…|<[a-z_ ]+>/i.test(code)) return false;
   if (/\bCREATE\s+TABLE\s+\w+\s*;/i.test(code)) return false; // syntax illustration, not a real statement
+  if (/(?:[<>=!]=?|<>)\s*(?:ALL|ANY|SOME)\s*\(/i.test(code)) return false; // SQLite has no ANY/ALL comparisons
+  if (/--\s*MySQL only/i.test(code)) return false; // authors can opt a block out explicitly
   return !NOT_RUNNABLE.test(code);
 }
 
 function translate(code: string): { sql: string; notes: string[] } {
   const notes: string[] = [];
-  let s = code;
+  // Drop -- comments first (keeping string literals intact) so rewrites never match comment text.
+  let s = code.replace(/('(?:[^']|'')*')|--[^\n]*/g, (m, str: string | undefined) => str ?? "");
   // SQLite can't change a column's type in place. Skip it, and say so, instead of failing the whole example.
   s = s.replace(/\bALTER\s+TABLE\s+(\w+)\s+(MODIFY|CHANGE)\b[^;]*;?/gi, (_m, table: string, kind: string) => {
     notes.push(`ALTER TABLE ${table} ${kind.toUpperCase()} skipped — the browser engine (SQLite) can't change a column in place. It works in MySQL.`);
@@ -367,11 +547,29 @@ function translate(code: string): { sql: string; notes: string[] } {
   s = s.replace(/\bCREATE\s+OR\s+REPLACE\s+VIEW\s+(\w+)/gi, "DROP VIEW IF EXISTS $1; CREATE VIEW $1");
   s = s.replace(/\bALTER\s+TABLE\s+(\w+)\s+RENAME\s+TO\s+/gi, "ALTER TABLE $1 RENAME TO ");
   s = s.replace(/\bALTER\s+TABLE\s+(\w+)\s+ADD\s+(?!COLUMN\b|CONSTRAINT\b|PRIMARY\b|FOREIGN\b|UNIQUE\b|CHECK\b|INDEX\b)/gi, "ALTER TABLE $1 ADD COLUMN ");
-  // DATE_ADD(x, INTERVAL n UNIT) / DATE_SUB(...)
+  // DATE_ADD(x, INTERVAL n UNIT) / DATE_SUB(...) — n may be any expression, even a window function.
   s = s.replace(
-    /\bDATE_(ADD|SUB)\s*\(\s*([^,()]+(?:\([^()]*\))?)\s*,\s*INTERVAL\s+(-?\d+)\s+(DAY|MONTH|YEAR)S?\s*\)/gi,
+    /\bDATE_(ADD|SUB)\s*\(\s*((?:[^,()]|\((?:[^()]|\([^()]*\))*\))+?)\s*,\s*INTERVAL\s+(.+?)\s+(SECOND|MINUTE|HOUR|DAY|WEEK|MONTH|YEAR)S?\s*\)/gi,
     (_, op: string, expr: string, n: string, unit: string) =>
-      `date(${expr.trim()}, '${op.toUpperCase() === "SUB" ? "-" : "+"}${n} ${unit.toLowerCase()}s')`
+      `_DATE_ADD(${expr.trim()}, ${op.toUpperCase() === "SUB" ? `-(${n})` : `(${n})`}, '${unit.toUpperCase()}')`
+  );
+  s = s.replace(/\bTIMESTAMPDIFF\s*\(\s*(SECOND|MINUTE|HOUR|DAY|WEEK|MONTH|YEAR)\s*,/gi, "_TIMESTAMPDIFF('$1',");
+  // GROUP_CONCAT(x [ORDER BY y] SEPARATOR ', ') -> group_concat(x, ', ' [ORDER BY y])
+  s = s.replace(
+    /\bGROUP_CONCAT\s*\(((?:[^()]|\([^()]*\))*?)\s+SEPARATOR\s+('[^']*')\s*\)/gi,
+    (_, inner: string, sep: string) => {
+      const m = inner.match(/^(.*?)\s+(ORDER\s+BY\s+.*)$/i);
+      return m ? `group_concat(${m[1]}, ${sep} ${m[2]})` : `group_concat(${inner}, ${sep})`;
+    }
+  );
+  s = s.replace(/\bLEAST\s*\(/gi, "min(").replace(/\bGREATEST\s*\(/gi, "max(");
+  s = s.replace(/\s*<=>\s*/g, " IS "); // MySQL NULL-safe equality
+  s = s.replace(/\bCHAR\s*\(\s*\d+\s*\)\s*CHARACTER\s+SET\s+\w+/gi, "TEXT");
+  s = s.replace(/\bINSERT\s+IGNORE\s+INTO\b/gi, "INSERT OR IGNORE INTO");
+  s = s.replace(/\bANALYZE\s+TABLE\b/gi, "ANALYZE");
+  // MySQL upsert -> SQLite upsert
+  s = s.replace(/\bON\s+DUPLICATE\s+KEY\s+UPDATE\b([^;]*)/gi, (_, rest: string) =>
+    ` ON CONFLICT DO UPDATE SET${rest.replace(/\bVALUES\s*\(\s*(\w+)\s*\)/gi, "excluded.$1")}`
   );
   // TIMESTAMPDIFF(DAY, a, b)
   // MySQL index names are per table; SQLite's are global — keep repeated names distinct.
@@ -383,18 +581,20 @@ function translate(code: string): { sql: string; notes: string[] } {
     return m;
   });
   s = s.replace(/\bDROP\s+INDEX\s+(\w+)\s+ON\s+\w+/gi, "DROP INDEX IF EXISTS $1");
-  s = s.replace(/\bTIMESTAMPDIFF\s*\(\s*DAY\s*,/gi, "TIMESTAMPDIFF_DAYS(");
-  s = s.replace(/\bTIMESTAMPDIFF\s*\(\s*YEAR\s*,\s*([^,]+),\s*([^)]+(?:\(\))?)\)/gi, "(CAST(strftime('%Y', $2) AS INT) - CAST(strftime('%Y', $1) AS INT))");
   return { sql: s, notes };
 }
 
 /** Objects the snippet creates are dropped first, so its CREATE statements always work. */
 function preDrops(sql: string) {
   const drops: string[] = [];
-  for (const m of sql.matchAll(/\bCREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)/gi)) drops.push(`DROP TABLE IF EXISTS ${m[1]};`);
+  for (const m of sql.matchAll(/\bCREATE\s+(?:TEMP(?:ORARY)?\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?(\w+)/gi))
+    drops.push(`DROP TABLE IF EXISTS ${m[1]};`);
   for (const m of sql.matchAll(/\bCREATE\s+VIEW\s+(\w+)/gi)) drops.push(`DROP VIEW IF EXISTS ${m[1]};`);
   for (const m of sql.matchAll(/\bCREATE\s+(?:UNIQUE\s+)?INDEX\s+(\w+)/gi)) drops.push(`DROP INDEX IF EXISTS ${m[1]};`);
-  for (const m of sql.matchAll(/\bALTER\s+TABLE\s+(\w+)\s+RENAME\s+TO\s+(\w+)/gi)) drops.push(`DROP TABLE IF EXISTS ${m[2]};`);
+  // A rename target is cleared first so re-running works — unless the snippet renames it back again.
+  const renames = [...sql.matchAll(/\bALTER\s+TABLE\s+(\w+)\s+RENAME\s+TO\s+(\w+)/gi)];
+  const renamedFrom = new Set(renames.map((m) => m[1].toLowerCase()));
+  for (const m of renames) if (!renamedFrom.has(m[2].toLowerCase())) drops.push(`DROP TABLE IF EXISTS ${m[2]};`);
   return [...new Set(drops)].join("\n");
 }
 
@@ -531,7 +731,7 @@ function execute(db: Database, code: string): Omit<RunResult, "ms"> & { modified
             const changed = db.getRowsModified();
             const zero =
               changed === 0 && !/^INSERT/i.test(words[0])
-                ? " — no row matched the WHERE condition (rows added by earlier INSERT examples exist only if you ran them)"
+                ? " — no row matched the WHERE condition"
                 : "";
             messages.push(`${words[0].toUpperCase()}: ${changed} row${changed === 1 ? "" : "s"} affected${zero}`);
           } else {
@@ -546,6 +746,14 @@ function execute(db: Database, code: string): Omit<RunResult, "ms"> & { modified
     }
   } catch (e) {
     const message = e instanceof Error ? e.message : String(e);
+    // A failure inside BEGIN … COMMIT would leave the transaction open and break later examples.
+    // Roll it back, the way an application would on error.
+    try {
+      db.exec("ROLLBACK");
+      messages.push("Error inside a transaction — changes in this transaction were rolled back.");
+    } catch {
+      /* no open transaction */
+    }
     // Failed while preparing: the offending statement is the next one in the remaining SQL.
     if (!current) {
       try {
@@ -574,16 +782,86 @@ function execute(db: Database, code: string): Omit<RunResult, "ms"> & { modified
 const SCHEMA_ERROR =
   /no such (table|column)|has \d+ columns but \d+ values|values were supplied|duplicate column|UNIQUE constraint|FOREIGN KEY constraint/i;
 
-export async function runSql(code: string): Promise<RunResult> {
+/*
+ * Code blocks on the current page, in document order. When a block fails because a table or
+ * view doesn't exist yet, the nearest earlier block that creates it is run first — so a student
+ * can jump straight to any example without hunting for its set-up block.
+ */
+const pageBlocks: { id: number; code: string }[] = [];
+let nextBlockId = 0;
+
+export function registerBlock(code: string) {
+  const entry = { id: nextBlockId++, code };
+  pageBlocks.push(entry);
+  return {
+    id: entry.id,
+    unregister: () => {
+      const i = pageBlocks.indexOf(entry);
+      if (i >= 0) pageBlocks.splice(i, 1);
+    },
+  };
+}
+
+/** Lessons mark blocks that should fail (to teach the error) with "-- ❌ Error". */
+const INTENDED_ERROR = /❌\s*Error/i;
+
+/** Which table an error says is missing or shaped differently than this block expects. */
+function missingObject(message: string, statement = "") {
+  const missing = message.match(/no such (?:table|view): (?:main\.)?(\w+)/i);
+  if (missing) return missing[1];
+  const shape = message.match(/table (\w+) has \d+ columns but \d+ values/i) ?? message.match(/UNIQUE constraint failed: (\w+)\./i);
+  if (shape) return shape[1];
+  if (/no such column/i.test(message)) {
+    return statement.match(/^\s*(?:ALTER\s+TABLE|INSERT\s+(?:OR\s+\w+\s+)?INTO|UPDATE|DELETE\s+FROM)\s+(\w+)/i)?.[1] ?? null;
+  }
+  return null;
+}
+
+function findSetupBlock(name: string, beforeIndex: number) {
+  const creates = new RegExp(
+    `\\bCREATE\\s+(?:TEMP(?:ORARY)?\\s+)?(?:TABLE|VIEW)\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?${name}\\b`,
+    "i"
+  );
+  for (let i = beforeIndex - 1; i >= 0; i--) if (creates.test(pageBlocks[i].code)) return i;
+  return -1;
+}
+
+/** Run `code`; if it needs a table an earlier block creates, run that block first (recursively). */
+function executeWithSetup(db: Database, code: string, index: number, created: string[], depth = 0) {
+  let out = execute(db, code);
+  if (INTENDED_ERROR.test(code)) return out; // intentional error demos stay as they are
+  const tried = new Set<string>();
+  while (out.error && depth < 4) {
+    const name = missingObject(out.error.message, out.error.statement ?? "");
+    if (!name || tried.has(name.toLowerCase())) break;
+    tried.add(name.toLowerCase());
+    const setup = findSetupBlock(name, index);
+    if (setup < 0) break;
+    const dep = executeWithSetup(db, pageBlocks[setup].code, setup, created, depth + 1);
+    if (dep.error) break;
+    created.push(name);
+    out = execute(db, code);
+    out.modified = true;
+  }
+  return out;
+}
+
+export async function runSql(code: string, blockId?: number): Promise<RunResult> {
   const t0 = performance.now();
   if (!session) session = await freshDatabase();
 
-  let out = execute(session, code);
-  let note: string | undefined;
+  const index = blockId === undefined ? -1 : pageBlocks.findIndex((b) => b.id === blockId);
+  const created: string[] = [];
+  let out = index >= 0 ? executeWithSetup(session, code, index, created) : execute(session, code);
+  let note: string | undefined =
+    created.length && !out.error
+      ? `Ran the set-up example above first (it creates ${[...new Set(created)].join(", ")}).`
+      : undefined;
 
   // An earlier block may have reshaped a table (e.g. re-created `students` with fewer columns).
   // If that's why this one failed, run it on a fresh copy of the practice data instead.
-  if (out.error && sessionChanged && SCHEMA_ERROR.test(out.error.message)) {
+  // Blocks marked ❌ demonstrate an error on purpose — never "rescue" them.
+  if (out.error && sessionChanged && SCHEMA_ERROR.test(out.error.message) && !INTENDED_ERROR.test(code)) {
     const fresh = await freshDatabase();
     const retry = execute(fresh, code);
     if (!retry.error) {

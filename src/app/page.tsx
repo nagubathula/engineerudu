@@ -14,8 +14,8 @@ const worldChips = [
 ];
 
 const stats = [
-  { value: "30", label: "days of SQL in Tenglish" },
-  { value: "116", label: "hands-on code examples" },
+  { value: "50", label: "days of SQL in Tenglish" },
+  { value: "270+", label: "runnable code examples" },
   { value: "100%", label: "free, no sign-up" },
 ];
 
@@ -96,7 +96,7 @@ export default function Home() {
           accent={["Built"]}
           className="px-5 text-[36px] sm:text-[48px] md:text-[56px] leading-[1.04] tracking-[-0.055em]"
         />
-        <p className="mt-5 px-5 text-[15px] text-mist">Start free. Stay free. Begin with 30 Days of SQL.</p>
+        <p className="mt-5 px-5 text-[15px] text-mist">Start free. Stay free. Begin with 30 Days of SQL, then go Advanced.</p>
 
         <div className="relative w-full h-[340px] md:h-[420px] mt-10 pointer-events-none" aria-hidden="true">
           <div className="world-plane !bottom-0 !h-full" />
