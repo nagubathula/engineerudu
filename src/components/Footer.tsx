@@ -21,6 +21,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-zinc-600">
           <Link href="/courses" className="hover:text-zinc-900">Courses</Link>
           <Link href="/projects" className="hover:text-zinc-900">Projects</Link>
+          <Link href="/blog" className="hover:text-zinc-900">Blog</Link>
           {site.githubUrl && (
             <a
               href={site.githubUrl}

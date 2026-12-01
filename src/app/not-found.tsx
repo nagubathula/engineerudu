@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, BookOpen, FolderGit2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, FileText, FolderGit2 } from "lucide-react";
 
 const routes = [
   { href: "/courses", label: "Courses", note: "Learn in Tenglish", icon: BookOpen },
   { href: "/projects", label: "Projects", note: "Build in the open", icon: FolderGit2 },
+  { href: "/blog", label: "Blog", note: "Guides & project picks", icon: FileText },
 ];
 
 export default function NotFound() {
@@ -25,7 +26,7 @@ export default function NotFound() {
           The link may be old or mistyped. Pick up where you left off from one of these.
         </p>
 
-        <div className="animate-fade-rise-delay-2 mt-10 grid w-full max-w-lg gap-3 sm:grid-cols-2">
+        <div className="animate-fade-rise-delay-2 mt-10 grid w-full max-w-2xl gap-3 sm:grid-cols-3">
           {routes.map((r) => (
             <Link
               key={r.href}

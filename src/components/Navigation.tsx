@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 const links = [
   { href: "/courses", label: "Courses" },
   { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
 ];
 
 /** Minimal top bar — primary navigation lives in the floating Dock. */

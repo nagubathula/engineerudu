@@ -10,6 +10,7 @@ const menu = [
   { href: "/", label: "Home" },
   { href: "/courses", label: "Courses" },
   { href: "/projects", label: "Projects" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const faq = [
