@@ -32,6 +32,7 @@ export interface Course {
   level: string;
   days: number;
   badge?: string;
+  icon?: "database" | "git";
   modules: CourseModule[];
 }
 
@@ -88,6 +89,38 @@ export const coursesData: Course[] = [
               { name: "LeetCode SQL 50", url: "https://leetcode.com/studyplan/top-sql-50/" },
               { name: "MySQL 8.0 Reference: Window Functions", url: "https://dev.mysql.com/doc/refman/8.0/en/window-functions.html" },
               { name: "Use The Index, Luke (indexing guide)", url: "https://use-the-index-luke.com/" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "Git & GitHub",
+    description:
+      "Learn Git and GitHub from zero in simple Tenglish — commits, branches, merge conflicts, undoing mistakes, pull requests, open-source contributions, and interview prep.",
+    duration: "15 hours",
+    level: "Beginner to Industry-Ready",
+    days: 15,
+    badge: "New",
+    icon: "git",
+    modules: [
+      {
+        id: "git-m1",
+        title: "15 Days of Git & GitHub",
+        lessons: [
+          {
+            id: "git-m1-l1",
+            title: "15 Days of Git & GitHub",
+            duration: "15 Days",
+            overview:
+              "Complete 15-day Git & GitHub course in simple Tenglish — from your first commit to branches, merge conflicts, pull requests, open source, and interview prep.",
+            overviewUrl: "/courses/git/15_days_git_tenglish.md",
+            resources: [
+              { name: "Learn Git Branching (Interactive)", url: "https://learngitbranching.js.org/" },
+              { name: "Pro Git Book (Free Official Guide)", url: "https://git-scm.com/book/en/v2" },
+              { name: "GitHub Skills (Hands-on Courses)", url: "https://skills.github.com/" }
             ]
           }
         ]

@@ -103,10 +103,10 @@ const tracks: Track[] = [
   {
     title: "Git & GitHub",
     kind: "Course",
-    badge: { label: "Coming soon", icon: Sparkles, tone: "soon" },
+    badge: { label: "New", icon: Sparkles, tone: "live" },
     categories: ["Popular", "Courses", "Career"],
-    href: "/courses",
-    meta: "Your first pull request",
+    href: "/courses/6",
+    meta: "15 days · Tenglish",
     icon: GitBranch,
     art: { from: "#ffe4e6", to: "#fecdd3", snippet: "git checkout -b fix\ngit commit -m \"docs\"\ngit push origin fix" },
     stack: ["Git", "GH"],

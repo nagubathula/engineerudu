@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Clock, Database, BarChart3, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Database, GitBranch, BarChart3, Layers, Sparkles } from "lucide-react";
 import { coursesData } from "@/lib/coursesData";
 
 export default function CoursesPage() {
@@ -34,7 +34,7 @@ export default function CoursesPage() {
                   </span>
                 )}
                 <span className="grid place-items-center w-14 h-14 rounded-2xl bg-white border border-border shadow-sm text-brand">
-                  <Database className="w-7 h-7" />
+                  {course.icon === "git" ? <GitBranch className="w-7 h-7" /> : <Database className="w-7 h-7" />}
                 </span>
               </div>
               <div className="p-6 flex flex-col flex-grow">
@@ -66,7 +66,7 @@ export default function CoursesPage() {
             </span>
             <h3 className="mt-4 font-semibold text-zinc-800">More courses coming soon</h3>
             <p className="mt-1.5 text-sm text-zinc-500 max-w-xs">
-              Python, Git &amp; GitHub, and Web Development tracks are in the works.
+              Python, Web Development, and DSA tracks are in the works.
             </p>
           </div>
         </div>

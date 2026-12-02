@@ -15,7 +15,7 @@ const menu = [
 
 const faq = [
   { q: "Is Engineerudu free?", a: "Yes. Every course is free — no sign-up needed." },
-  { q: "What's available right now?", a: "30 Days of SQL and the 20-day Advanced SQL course — with runnable examples. More courses are on the way." },
+  { q: "What's available right now?", a: "30 Days of SQL, 20-day Advanced SQL, and 15 Days of Git & GitHub — all free in simple Tenglish. More courses are on the way." },
   { q: "What language are courses in?", a: "Simple Tenglish — Telugu explanations with English technical terms." },
   { q: "Do I need experience?", a: "No. Courses start from zero and build up day by day." },
 ];
