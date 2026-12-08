@@ -100,6 +100,125 @@ const picoProjects: BlogProject[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "90-day-placement-survival-plan",
+    title: "The 90-Day Placement Survival Plan: From Zero to Interview-Ready by March",
+    excerpt:
+      "Wasted 4 years and placements are 3 months away? Stop panicking and follow this realistic 90-day plan — one coding language + SQL, two real projects on your resume, and daily interview prep.",
+    publishedAt: "2026-12-08",
+    readTime: "6 min read",
+    category: "Career & Placements",
+    tags: ["Placements", "90-Day Plan", "SQL", "Projects", "Resume", "Freshers"],
+    author: {
+      name: "Engineerudu Editorial",
+      role: "Career & Roadmaps",
+    },
+    content: `If you feel like you wasted most of your college years and placements are barely three months away, you are not alone. Every week, students message us with the exact same panic: *"Anna, March lo placements unnai, inka 90 days ae undi, ekkada nunchi start cheyyali?"*
+
+First, let's be honest with each other. If you spend the next two weeks regretting the last four years, you will lose the 90 days you actually have left. You cannot fix four years of missed topics in three months, and you do not need to. You only need enough **real skill, working project proof, and interview practice** to handle fresher hiring rounds cleanly.
+
+Cut the noise, drop the 10-tab tutorial playlists, and split your next 90 days into three focused blocks.
+
+## The 90-day overview
+
+| Phase | Timeline | Core Focus | Daily Goal | Proof at End of Month |
+| :--- | :--- | :--- | :--- | :--- |
+| **Month 1** | Days 1–30 | **1 Coding Language + SQL** | Core syntax, logic drills, and daily SQL queries | Solve basic array/string problems + write clean \`JOIN\` & \`GROUP BY\` queries without googling |
+| **Month 2** | Days 31–60 | **2 Real-Time Projects** | Build, test, document, and push code to GitHub | 2 live/working projects with clean READMEs and demo clips on your resume |
+| **Month 3** | Days 61–90 | **Interview Prep + Applications** | Online test practice, mock explanations, and daily applications | Clean 1-page resume + steady pipeline of company & startup applications |
+
+## Month 1: One coding language + SQL (Days 1–30)
+
+The biggest mistake panicked final-year students make is trying to learn Python, Java, React, Cloud, and AI at the same time. After 30 days, they know none of them. Pick **one** general-purpose language (**Python** if you want speed and versatility, or **Java** if your college drives focus heavily on OOP and enterprise roles) and pair it with **SQL**.
+
+Almost every fresher technical round — whether software, data, QA, or backend — tests basic problem-solving and database queries.
+
+### Weeks 1–2 (Days 1–14): Language fundamentals + basic SQL
+- **Coding language:** Variables, loops, functions, lists/arrays, dictionaries/hash maps, and string manipulation. Solve 2–3 small problems every day instead of watching 4-hour crash courses.
+- **SQL basics:** Start with \`SELECT\`, \`WHERE\`, \`ORDER BY\`, \`LIMIT\`, and aggregate functions (\`COUNT\`, \`SUM\`, \`AVG\`). Follow our free [30 Days of SQL in Tenglish](/courses/4) guide and run every query directly in the browser playground.
+
+### Weeks 3–4 (Days 15–30): Problem solving + real SQL queries
+- **Coding language:** Practice common fresher patterns — frequency counting, two pointers, basic recursion, sorting/searching, and clean OOP basics (classes, objects, inheritance).
+- **SQL depth:** Master \`GROUP BY\`, \`HAVING\`, \`INNER/LEFT JOIN\`, subqueries, \`CASE WHEN\`, and introductory window functions (\`ROW_NUMBER\`, \`RANK\`). Use [Advanced SQL](/courses/5) when you are ready to level up past basic \`SELECT\` queries.
+
+> **Warning:** Watching video playlists feels productive, but it is not practice. Follow the 30/70 rule: spend 30% of your study time reading or watching, and 70% writing code and queries with your own hands.
+
+## Month 2: Build 2 solid real-time projects (Days 31–60)
+
+Once you can write basic logic and query a database, stop collecting tutorials and start building. Interviewers do not expect enterprise architecture from a fresher, but they **do** expect you to own what is written on your resume.
+
+Two well-built, understood projects beat five copied clones every single time.
+
+### Days 31–45: Project 1 — Database-backed CRUD or API application
+Build a practical app that creates, reads, updates, and deletes real records in a relational database. Good examples:
+- **Placement Application Tracker:** Track companies, roles, status, follow-up dates, and interview notes with filtering and summary stats.
+- **Expense or Inventory Manager:** User authentication, category totals via SQL \`GROUP BY\`, and clean validation.
+
+### Days 46–60: Project 2 — Analytics, automation, or hardware + web build
+Make your second project show a different angle of your thinking:
+- **CSE / IT / Data track:** An analytics dashboard or a clean Python automation/utility tool (e.g., resume keyword checker, log analyzer, or mini REST service with unit tests).
+- **ECE / Hardware track:** A microcontroller + web/database IoT build (such as a sensor node sending real readings to an API and SQL table) so you bridge hardware and software cleanly.
+
+Push both projects to GitHub with clear commit history, setup steps, and screenshots. If you are new to version control, finish [15 Days of Git & GitHub](/courses/6) in the first few evenings of Month 2 so you do not upload raw zip files.
+
+\`\`\`text
+Project Name — Tech Stack (e.g., Python, SQL, REST API)
+- Built [what the project does] to solve [real problem], storing and querying records with normalized SQL tables.
+- Implemented [specific feature or validation], tested edge cases, and documented setup + demo on GitHub.
+\`\`\`
+
+> **Tip:** Before calling any project "done", record a 30-second screen demo and write down answers to three questions: *Why did you pick this stack? What was the hardest bug you fixed? What would you improve next?*
+
+## Month 3: Interview prep + daily applications (Days 61–90)
+
+In the final month, shift from pure building to **getting shortlisted and clearing rounds**.
+
+### Days 61–65: Fix your resume first
+Most freshers fail before the interview even starts because of cluttered, copy-paste resumes:
+- Switch to a **clean, single-column, 1-page format** (skip Canva graphics, photos, and fake skill progress bars).
+- Put **Skills** matched to the role near the top — list only what you can defend in live questioning.
+- Include working **GitHub links** and measurable details under each of your two projects.
+
+### Days 66–90: Split your daily effort 50/50
+- **First half (Prep):** Daily aptitude and online-test drills (many campus and off-campus drives filter here first), core CS fundamentals (DBMS normalization, OS basics, networking basics, OOP), and speaking your project explanations out loud.
+- **Second half (Applications):** Apply consistently on company career portals, college placement cells, and low-crowd startup boards like Wellfound instead of only clicking "Easy Apply" on crowded job feeds.
+
+When reaching out politely for referrals or startup internships, keep it short and specific:
+
+\`\`\`text
+Hi [Name], I'm a final-year [Branch] student skilled in [Language + SQL] and I recently built [Project Name] (GitHub link). I noticed [Company] is hiring for [Role] — if my profile fits, could you point me in the right direction or consider referring me? Thanks!
+\`\`\`
+
+> **Important:** Let's be completely clear — no 90-day plan can *guarantee* a job offer or an HR reply. Hiring depends on market openings, eligibility criteria, and online test cutoffs. What 90 days of focused work *does* give you is real code on GitHub, confidence in SQL and coding basics, and the ability to walk into March interviews without blanking out.
+
+## A realistic daily schedule (3–4 hours/day)
+
+You do not need 12-hour marathons that burn you out in four days. Three to four distraction-free hours every day for 90 days equals roughly **300+ hours** of real work:
+
+| Time Block | Duration | Focus |
+| :--- | :--- | :--- |
+| **Morning or Early Evening** | 90 mins | Core skill block (Coding problems in Month 1, Project coding in Month 2, Mock/Aptitude in Month 3) |
+| **Mid-Study Block** | 60 mins | SQL practice, Git/GitHub workflow, or CS core revision (DBMS/OOP/OS) |
+| **Final Block** | 45–60 mins | Documentation, README cleanup, resume tweaks, and targeted job applications |
+
+## Mistakes that ruin your last 90 days
+
+- **Chasing free certificate PDFs:** Companies test your skills in online rounds and interviews; nobody hires based on a folder of completion certificates.
+- **Switching tech stacks every two weeks:** Jumping from Python to Web3 to AI leaves you with zero finished projects by March.
+- **Waiting until you feel "100% ready" to apply:** Start applying by Day 65 even while you keep improving. Early rejections show you exactly what rounds test.
+- **Buying or copying a final-year project:** If an interviewer asks you to change one query or explain one function and you freeze, the interview ends right there.
+
+## 90-day survival checklist
+
+1. Pick **one** language (Python or Java) and commit to it for all 90 days.
+2. Finish core SQL queries and practice joins and aggregations without notes.
+3. Build **two** real projects you understand end-to-end and push them cleanly to GitHub.
+4. Format a clean, single-column 1-page resume with working links.
+5. Practice explaining both projects out loud in under two minutes each.
+6. Apply daily across company portals and startup boards while keeping up online-test practice.
+
+> **Next:** Start Day 1 right now — open [30 Days of SQL in Tenglish](/courses/4) for your database track and [15 Days of Git & GitHub](/courses/6) so every line you build over the next 90 days stays clean on GitHub.`,
+  },
+  {
     slug: "5-raspberry-pi-pico-github-projects-for-your-resume",
     title: "5 Raspberry Pi Pico & RP2040 GitHub Projects That Stand Out on a Resume",
     excerpt:
