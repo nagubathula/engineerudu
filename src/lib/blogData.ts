@@ -103,9 +103,9 @@ export const blogPosts: BlogPost[] = [
     slug: "90-day-placement-survival-plan",
     title: "The 90-Day Placement Survival Plan: From Zero to Interview-Ready by March",
     excerpt:
-      "Wasted 4 years and placements are 3 months away? Stop panicking and follow this realistic 90-day plan — one coding language + SQL, two real projects on your resume, and daily interview prep.",
+      "Wasted 4 years and placements are 3 months away? Stop panicking and follow this realistic 90-day plan — complete with free coding, SQL, Git, project, resume, and job-prep resources.",
     publishedAt: "2026-12-08",
-    readTime: "6 min read",
+    readTime: "8 min read",
     category: "Career & Placements",
     tags: ["Placements", "90-Day Plan", "SQL", "Projects", "Resume", "Freshers"],
     author: {
@@ -116,7 +116,7 @@ export const blogPosts: BlogPost[] = [
 
 First, let's be honest with each other. If you spend the next two weeks regretting the last four years, you will lose the 90 days you actually have left. You cannot fix four years of missed topics in three months, and you do not need to. You only need enough **real skill, working project proof, and interview practice** to handle fresher hiring rounds cleanly.
 
-Cut the noise, drop the 10-tab tutorial playlists, and split your next 90 days into three focused blocks.
+Cut the noise, drop the 10-tab tutorial playlists, and split your next 90 days into three focused blocks. Every free learning resource you need is linked right inside each phase — and summarized in one bookmarkable table near the end.
 
 ## The 90-day overview
 
@@ -138,7 +138,13 @@ Almost every fresher technical round — whether software, data, QA, or backend 
 
 ### Weeks 3–4 (Days 15–30): Problem solving + real SQL queries
 - **Coding language:** Practice common fresher patterns — frequency counting, two pointers, basic recursion, sorting/searching, and clean OOP basics (classes, objects, inheritance).
-- **SQL depth:** Master \`GROUP BY\`, \`HAVING\`, \`INNER/LEFT JOIN\`, subqueries, \`CASE WHEN\`, and introductory window functions (\`ROW_NUMBER\`, \`RANK\`). Use [Advanced SQL](/courses/5) when you are ready to level up past basic \`SELECT\` queries.
+- **SQL depth:** Master \`GROUP BY\`, \`HAVING\`, \`INNER/LEFT JOIN\`, subqueries, \`CASE WHEN\`, and introductory window functions (\`ROW_NUMBER\`, \`RANK\`). Use [Advanced SQL — 20 Days](/courses/5) when you are ready to level up past basic \`SELECT\` queries.
+
+### Free Month 1 resources
+- **Python:** [CS50P — Harvard Python Course](https://cs50.harvard.edu/python/), [LearnPython.org](https://www.learnpython.org/), and the [Official Python Tutorial](https://docs.python.org/3/tutorial/)
+- **Java:** [University of Helsinki Java MOOC](https://java-programming.mooc.fi/) and the [Dev.java Official Learn Track](https://dev.java/learn/)
+- **Coding practice:** [NeetCode Practice Roadmap](https://neetcode.io/practice), [LeetCode Problemset](https://leetcode.com/problemset/), and [HackerRank Python](https://www.hackerrank.com/domains/python)
+- **SQL:** [30 Days of SQL in Tenglish](/courses/4), [Advanced SQL — 20 Days](/courses/5), [SQLBolt](https://sqlbolt.com/), [LeetCode SQL 50](https://leetcode.com/studyplan/top-sql-50/), and [DB Fiddle](https://www.db-fiddle.com/)
 
 > **Warning:** Watching video playlists feels productive, but it is not practice. Follow the 30/70 rule: spend 30% of your study time reading or watching, and 70% writing code and queries with your own hands.
 
@@ -160,6 +166,11 @@ Make your second project show a different angle of your thinking:
 
 Push both projects to GitHub with clear commit history, setup steps, and screenshots. If you are new to version control, finish [15 Days of Git & GitHub](/courses/6) in the first few evenings of Month 2 so you do not upload raw zip files.
 
+### Free Month 2 resources
+- **Git & GitHub:** [15 Days of Git & GitHub](/courses/6), [Learn Git Branching](https://learngitbranching.js.org/), and [GitHub Skills](https://skills.github.com/)
+- **Backend, web & hardware docs:** [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/) for Python APIs, [Spring Guides](https://spring.io/guides) for Java APIs, [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn) for HTML/CSS/JS, and [5 Raspberry Pi Pico GitHub Projects](/blog/5-raspberry-pi-pico-github-projects-for-your-resume) for ECE/hardware builds
+- **Free hosting & student perks:** [Supabase](https://supabase.com/) or [Neon](https://neon.tech/) for free-tier Postgres, [Render](https://render.com/) / [Vercel](https://vercel.com/) for free-tier app hosting, and the [GitHub Student Developer Pack](https://education.github.com/pack) *(verify current student eligibility and free-tier limits before deploying)*
+
 \`\`\`text
 Project Name — Tech Stack (e.g., Python, SQL, REST API)
 - Built [what the project does] to solve [real problem], storing and querying records with normalized SQL tables.
@@ -180,7 +191,12 @@ Most freshers fail before the interview even starts because of cluttered, copy-p
 
 ### Days 66–90: Split your daily effort 50/50
 - **First half (Prep):** Daily aptitude and online-test drills (many campus and off-campus drives filter here first), core CS fundamentals (DBMS normalization, OS basics, networking basics, OOP), and speaking your project explanations out loud.
-- **Second half (Applications):** Apply consistently on company career portals, college placement cells, and low-crowd startup boards like Wellfound instead of only clicking "Easy Apply" on crowded job feeds.
+- **Second half (Applications):** Apply consistently on company career portals, college placement cells, and low-crowd startup boards instead of only clicking "Easy Apply" on crowded job feeds.
+
+### Free Month 3 resources
+- **Resume:** [Jake's Resume Template on Overleaf](https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs) and the [EngineeringResumes Wiki](https://old.reddit.com/r/EngineeringResumes/wiki/)
+- **Aptitude & Core CS:** [IndiaBIX](https://www.indiabix.com/) for aptitude/reasoning drills, [GeeksforGeeks](https://www.geeksforgeeks.org/) for DBMS/OS/CN/OOP revision, [Use The Index, Luke](https://use-the-index-luke.com/) for SQL indexing, and [CS50x](https://cs50.harvard.edu/x/) for CS fundamentals
+- **Job & internship portals:** [Wellfound](https://wellfound.com/) for startups, [Internshala](https://internshala.com/) for internships, [Unstop](https://unstop.com/) for hiring challenges and off-campus drives, and [Naukri](https://www.naukri.com/)
 
 When reaching out politely for referrals or startup internships, keep it short and specific:
 
@@ -206,6 +222,44 @@ You do not need 12-hour marathons that burn you out in four days. Three to four 
 - **Switching tech stacks every two weeks:** Jumping from Python to Web3 to AI leaves you with zero finished projects by March.
 - **Waiting until you feel "100% ready" to apply:** Start applying by Day 65 even while you keep improving. Early rejections show you exactly what rounds test.
 - **Buying or copying a final-year project:** If an interviewer asks you to change one query or explain one function and you freeze, the interview ends right there.
+
+## All free learning resources (bookmark this)
+
+| Category | Resource | Best Used For |
+| :--- | :--- | :--- |
+| **Python** | [CS50P — Harvard Python Course](https://cs50.harvard.edu/python/) | Structured Python basics and hands-on problem sets |
+| **Python** | [LearnPython.org](https://www.learnpython.org/) | Interactive browser lessons for quick syntax practice |
+| **Python** | [Official Python Tutorial](https://docs.python.org/3/tutorial/) | Clean reference for standard library and core concepts |
+| **Java** | [University of Helsinki Java MOOC](https://java-programming.mooc.fi/) | Deep, exercise-driven Java + OOP foundation |
+| **Java** | [Dev.java Official Learn Track](https://dev.java/learn/) | Official Java language fundamentals |
+| **Coding Practice** | [NeetCode Practice Roadmap](https://neetcode.io/practice) | Pattern-by-pattern DSA and coding prep |
+| **Coding Practice** | [LeetCode Problemset](https://leetcode.com/problemset/) | Daily easy/medium array, string, and hash map problems |
+| **Coding Practice** | [HackerRank Python](https://www.hackerrank.com/domains/python) | Quick beginner drills and online-test familiarity |
+| **SQL** | [30 Days of SQL in Tenglish](/courses/4) | Learning SQL from scratch with a live browser playground |
+| **SQL** | [Advanced SQL — 20 Days](/courses/5) | \`JOIN\` patterns, CTEs, window functions, and interview queries |
+| **SQL** | [SQLBolt](https://sqlbolt.com/) | Fast interactive SQL lessons |
+| **SQL** | [LeetCode SQL 50](https://leetcode.com/studyplan/top-sql-50/) | Real SQL interview question drills |
+| **SQL** | [DB Fiddle](https://www.db-fiddle.com/) | Testing schemas and queries in the browser |
+| **Git & GitHub** | [15 Days of Git & GitHub](/courses/6) | Commits, branches, pull requests, and clean repos in Tenglish |
+| **Git & GitHub** | [Learn Git Branching](https://learngitbranching.js.org/) | Visual interactive Git branching practice |
+| **Git & GitHub** | [GitHub Skills](https://skills.github.com/) | Short hands-on GitHub workflows |
+| **Projects & Docs** | [FastAPI Tutorial](https://fastapi.tiangolo.com/tutorial/) | Building clean Python REST APIs fast |
+| **Projects & Docs** | [Spring Guides](https://spring.io/guides) | Building Java REST services step by step |
+| **Projects & Docs** | [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Learn) | HTML, CSS, and JavaScript fundamentals |
+| **Projects & Docs** | [5 Raspberry Pi Pico GitHub Projects](/blog/5-raspberry-pi-pico-github-projects-for-your-resume) | Hardware, IoT, and security project ideas for ECE/embedded |
+| **Hosting & Student Perks** | [Supabase](https://supabase.com/) / [Neon](https://neon.tech/) | Free-tier cloud Postgres databases for live projects |
+| **Hosting & Student Perks** | [Render](https://render.com/) / [Vercel](https://vercel.com/) | Free-tier web and API hosting for resume demos |
+| **Hosting & Student Perks** | [GitHub Student Developer Pack](https://education.github.com/pack) | Free student developer tools and cloud offers — verify current terms |
+| **Resume** | [Jake's Resume Template on Overleaf](https://www.overleaf.com/latex/templates/jakes-resume/syzfjbzwjncs) | Clean, single-column 1-page ATS-friendly resume template |
+| **Resume** | [EngineeringResumes Wiki](https://old.reddit.com/r/EngineeringResumes/wiki/) | Bullet formatting and fresher resume rules |
+| **Aptitude & Core CS** | [IndiaBIX](https://www.indiabix.com/) | Aptitude, logical reasoning, and verbal round practice |
+| **Aptitude & Core CS** | [GeeksforGeeks](https://www.geeksforgeeks.org/) | Quick DBMS, OS, Computer Networks, and OOP revision |
+| **Aptitude & Core CS** | [Use The Index, Luke](https://use-the-index-luke.com/) | Understanding SQL indexes for backend/data interviews |
+| **Aptitude & Core CS** | [CS50x](https://cs50.harvard.edu/x/) | Solid computer science fundamentals |
+| **Jobs & Internships** | [Wellfound](https://wellfound.com/) | Startup internships and fresher engineering roles |
+| **Jobs & Internships** | [Internshala](https://internshala.com/) | Entry-level internships across India |
+| **Jobs & Internships** | [Unstop](https://unstop.com/) | Hiring challenges, hackathons, and off-campus drives |
+| **Jobs & Internships** | [Naukri](https://www.naukri.com/) | Fresher job listings across Indian companies |
 
 ## 90-day survival checklist
 
