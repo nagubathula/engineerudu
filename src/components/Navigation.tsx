@@ -7,9 +7,10 @@ import { GithubIcon } from "@/components/icons";
 import { site } from "@/lib/site";
 
 const links = [
-  { href: "/courses", label: "Courses" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
+  { href: "/courses", label: "Courses", match: "/courses" },
+  { href: "/resources/free/students", label: "Resources", match: "/resources" },
+  { href: "/projects", label: "Projects", match: "/projects" },
+  { href: "/blog", label: "Blog", match: "/blog" },
 ];
 
 /** Minimal top bar — primary navigation lives in the floating Dock. */
@@ -59,7 +60,7 @@ export default function Navigation() {
               key={l.href}
               href={l.href}
               className={`hidden sm:inline-flex px-3.5 py-2 rounded-full text-[14px] tracking-tight transition-colors ${
-                pathname.startsWith(l.href) ? "text-ink" : "text-mist hover:text-ink"
+                pathname.startsWith(l.match) ? "text-ink" : "text-mist hover:text-ink"
               }`}
             >
               {l.label}

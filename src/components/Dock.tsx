@@ -7,10 +7,11 @@ import { ArrowUpRight, Play } from "lucide-react";
 import { site } from "@/lib/site";
 
 const menu = [
-  { href: "/", label: "Home" },
-  { href: "/courses", label: "Courses" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
+  { href: "/", label: "Home", match: "/" },
+  { href: "/courses", label: "Courses", match: "/courses" },
+  { href: "/resources/free/students", label: "Resources", match: "/resources" },
+  { href: "/projects", label: "Projects", match: "/projects" },
+  { href: "/blog", label: "Blog", match: "/blog" },
 ];
 
 const faq = [
@@ -44,7 +45,8 @@ export default function Dock() {
   if (/^\/courses\/[^/]+/.test(pathname)) return null;
 
   const toggle = (p: "menu" | "help") => setPanel((cur) => (cur === p ? null : p));
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (item: (typeof menu)[number]) =>
+    item.match === "/" ? pathname === "/" : pathname.startsWith(item.match);
 
   return (
     <div ref={ref} className="fixed bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 print:hidden">
@@ -61,11 +63,11 @@ export default function Dock() {
                   href={m.href}
                   onClick={() => setPanel(null)}
                   className={`flex items-center justify-between rounded-[14px] px-4 py-3 text-[17px] tracking-tight transition-colors ${
-                    isActive(m.href) ? "bg-white text-ink shadow-sm" : "text-ink/70 hover:bg-white/70 hover:text-ink"
+                    isActive(m) ? "bg-white text-ink shadow-sm" : "text-ink/70 hover:bg-white/70 hover:text-ink"
                   }`}
                 >
                   {m.label}
-                  {isActive(m.href) && <span className="w-1.5 h-1.5 rounded-full bg-brand" />}
+                  {isActive(m) && <span className="w-1.5 h-1.5 rounded-full bg-brand" />}
                 </Link>
               ))}
               {site.githubUrl && (
