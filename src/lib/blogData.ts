@@ -100,6 +100,99 @@ const picoProjects: BlogProject[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "free-ai-coding-tools-smart-stack",
+    title: "Stop Paying for Every AI Coding Task: The Best Free AI Coding Tools & Smart Workflow",
+    excerpt:
+      "Claude is a great tool, but you do not need to burn money every month using it for everyday code. Here is the honest list of free AI coding tools — Antigravity, Grok, Cline, Copilot Free, and more — plus how to choose smartly.",
+    publishedAt: "2026-12-25",
+    readTime: "7 min read",
+    category: "AI & Developer Tools",
+    tags: ["AI Coding", "Free Tools", "Antigravity", "Grok", "Claude", "Student Stack"],
+    author: {
+      name: "Engineerudu Editorial",
+      role: "AI & Engineering Workflows",
+    },
+    content: `Let's be honest right from the start: **Claude is a super tool.** Nobody is denying that. *"Claude super tool anedhi nijame — kaani prathi paniki nelaku velu katti daanne vaadalsina avasaram ledhu."*
+
+Every week, students and early builders buy paid AI subscriptions simply because everyone on social media is hyping them up. Then they spend most of that paid quota fixing typos, generating basic CRUD routes, tweaking CSS margins, and explaining simple tracebacks — work that free tools already handle cleanly.
+
+The smarter move is simple: handle everyday coding with solid **free AI coding tools**, and **save Claude only for the genuinely tough problems**. Below is the honest, verified directory of free options — what each one actually does well, where the limits sit, and how to pick just two instead of hoarding ten.
+
+## Quick look at the best free AI coding tools
+
+| Tool | Category | Free Tier Structure | Best Used For |
+| :--- | :--- | :--- | :--- |
+| **[Google Antigravity](https://antigravity.google)** | Agent-first IDE & CLI | Free individual plan (\`$0/mo\`) with weekly model quota + unlimited Tab completions and Command requests | Everyday multi-file coding, debugging, and agentic builds |
+| **[Grok](https://grok.com)** | Web, App & Dev Coding | Free tier with daily usage limits on web & mobile | Fast brainstorming, quick explanations, and code generation |
+| **[GitHub Copilot Free](https://github.com/features/copilot)** | IDE Autocomplete & Chat | Free monthly allowance of inline completions and chat (plus [GitHub Student Developer Pack](https://education.github.com/pack) for verified students) | Smooth ghost-text autocomplete inside VS Code and JetBrains |
+| **[Cline](https://cline.bot) + [OpenRouter](https://openrouter.ai)** | Open-Source Agent + Router | Free VS Code extension paired with OpenRouter's rotating free model pool | Autonomous multi-file edits with zero monthly subscription |
+| **[Google AI Studio](https://aistudio.google.com) & [Gemini CLI](https://github.com/google-gemini/gemini-cli)** | Web Playground & Terminal | Free developer playground for long-context code review + open-source CLI | Reading large codebases, logs, and terminal workflows |
+| **[Cursor](https://www.cursor.com) / [Windsurf](https://www.windsurf.com)** | AI-First Editors | Free starter tiers with limited monthly completions and agent requests | Trying a standalone AI-native editor without paying upfront |
+| **[OpenCode](https://opencode.ai) / [Aider](https://aider.chat) + [Ollama](https://ollama.com)** | Terminal & Local Models | Free open-source CLIs + local open-weight models on your own laptop | Offline coding and Git-friendly terminal workflows |
+
+> **Important:** AI free tiers, weekly or daily rate limits, rotating free models, and student offers change frequently. Always verify current limits on each tool's official site before depending on it for a project deadline — and never buy a paid plan just because of hype.
+
+## Everyday tools vs. saving Claude for tough problems
+
+You do not need your heaviest paid tool for every single line of code. Match the tool to the difficulty of the task:
+
+| Work Type | Where to Run It | Typical Coding Tasks |
+| :--- | :--- | :--- |
+| **Everyday Coding (Most Daily Work)** | **Free Tools** (Antigravity, Grok, Cline, Copilot Free) | Fixing typos and small bugs, writing boilerplate CRUD routes, basic SQL queries, HTML/CSS tweaks, unit tests, README docs, and explaining error tracebacks |
+| **Tough Problems (High-Context Work)** | **Save Claude** | Designing multi-service architecture from scratch, untangling stubborn multi-file bugs, deep refactoring where context consistency matters, and high-stakes code reviews |
+
+## How to pick your zero-rupee stack (pick 2, not 10)
+
+Installing every trending editor wastes more time than it saves. Pick **one primary coding environment** and **one fast helper**:
+
+- **[Google Antigravity](https://antigravity.google):** Strong everyday default for students and solo builders who want an agent-first IDE with Tab completions, terminal control, and weekly free quota on a personal account. Great for building projects end-to-end before touching any paid plan.
+- **[Grok](https://grok.com):** Useful secondary tab on web and mobile for quick logic checks, explaining unfamiliar errors in plain English, and fast code drafts when you want an instant answer outside your IDE.
+- **[Cline](https://cline.bot) + [OpenRouter](https://openrouter.ai):** Best open-source VS Code setup if you want full control. Cline itself is free and open-source; connecting it to OpenRouter's free model pool lets you run multi-file edits and terminal commands without a recurring bill.
+- **[GitHub Copilot Free](https://github.com/features/copilot) & [GitHub Student Developer Pack](https://education.github.com/pack):** If you already live inside VS Code or JetBrains, Copilot Free handles quick inline autocomplete smoothly. If you have a valid college ID or email, check the Student Developer Pack to unlock verified student benefits.
+- **[OpenCode](https://opencode.ai) / [Aider](https://aider.chat) + [Ollama](https://ollama.com):** Ideal if you prefer working inside the terminal with Git diffs or want local models running offline on your laptop (just make sure your hardware has enough RAM/VRAM for smooth responses).
+
+## Why clarity beats any paid AI subscription
+
+Here is the real truth behind AI coding: **clarity unte ye AI agent thonaina best output theeskovachu.**
+
+Most students blame the model when they get messy code, but their prompt was just one vague line like *"build my project"*. Give any decent free model a sharp, structured brief and the output quality jumps immediately:
+
+\`\`\`text
+Goal: [One clear sentence describing the exact feature or bug fix]
+Stack & Files: [Framework, language, and exact files to touch]
+Constraints: [What NOT to change, edge cases, style rules, or performance limits]
+Verification: [How to test that it worked — command, input, or expected UI state]
+\`\`\`
+
+> **Tip:** A clear four-line brief on a free model consistently beats a vague one-line prompt on the most expensive plan. Write down what "done" looks like before you hit Enter.
+
+## Mistakes that drain both your budget and your skills
+
+- **Buying subscriptions out of FOMO:** Marketing demos show the best one-minute clip, not your day-to-day debugging. Test free tiers on real tasks first before spending money.
+- **Switching tools every week:** Chasing the newest AI launch leaves you with zero finished GitHub projects. Pick two tools, stick with them, and actually ship.
+- **Pasting code you cannot explain:** In technical interviews and project demos, you are judged on what you understand — not which AI wrote the file. Read the diff and trace the logic every single time.
+
+## All free AI coding links (bookmark this)
+
+| Category | Tool | Official Link |
+| :--- | :--- | :--- |
+| **Agent-First IDE & CLI** | Google Antigravity | [antigravity.google](https://antigravity.google) |
+| **Web & Mobile AI Coding** | Grok | [grok.com](https://grok.com) |
+| **IDE Autocomplete & Chat** | GitHub Copilot Free | [github.com/features/copilot](https://github.com/features/copilot) |
+| **Student Perks** | GitHub Student Developer Pack | [education.github.com/pack](https://education.github.com/pack) |
+| **Open-Source Agent** | Cline | [cline.bot](https://cline.bot) |
+| **Unified Model Router** | OpenRouter | [openrouter.ai](https://openrouter.ai) |
+| **Web Playground** | Google AI Studio | [aistudio.google.com](https://aistudio.google.com) |
+| **Terminal CLI** | Gemini CLI | [github.com/google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) |
+| **AI-First Editors** | Cursor | [cursor.com](https://www.cursor.com) |
+| **AI-First Editors** | Windsurf | [windsurf.com](https://www.windsurf.com) |
+| **Open-Source CLI** | OpenCode | [opencode.ai](https://opencode.ai) |
+| **Git-Integrated CLI** | Aider | [aider.chat](https://aider.chat) |
+| **Local Open Models** | Ollama | [ollama.com](https://ollama.com) |
+
+> **Next:** Once your free coding setup is ready, explore more [Free Student Tools](/resources/free/students) using your college ID, start [30 Days of SQL in Tenglish](/courses/4), learn clean repo workflows in [15 Days of Git & GitHub](/courses/6), or follow [The 90-Day Placement Survival Plan](/blog/90-day-placement-survival-plan).`,
+  },
+  {
     slug: "90-day-placement-survival-plan",
     title: "The 90-Day Placement Survival Plan: From Zero to Interview-Ready by March",
     excerpt:
