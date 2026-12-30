@@ -34,6 +34,33 @@
 > **Important:** Ee course tho Python basics strong avuthayi, 3 small projects ready avuthayi. Kani 30 days lo expert avvaru, idi okkate job teppinchadu. Idi first step matrame.
 
 
+### Mundu Mana Robo ni Kaluddam
+
+Ee course antha oka chinna robo tho nerchukuntam. Daani peru **Pai**.
+
+Pai ki 3 gunalu unnayi:
+
+1. **Cheppindi matrame chesthundi.** "Neellu teesukura" ante glass lekunda chethulatho testhundi. Glass gurinchi meeru cheppaledu kada!
+2. **Okkokka pani, line lo chesthundi.** Mundu first line, tarvatha second line.
+3. **Artham kakapothe aagipoyi chepthundi.** Kopam kaadu, "ee mukka naaku artham kaaledu" ani help adugutundi. Adhe error.
+
+Python lo code rayadam ante **Pai ki letter rayadam**. Anthe.
+
+**Kotha words, simple ga:**
+
+| Word | Chinna pilladiki cheppalante |
+|---|---|
+| Code | Robo ki rase letter |
+| Run | "Ippudu cheyyi" ani cheppadam |
+| Output | Robo ichina answer |
+| Variable | Peru rasina dabba |
+| Loop | Malli malli cheyyi |
+| Condition | "Vaana padithe godugu teesuko" |
+| Function | Robo ki nerpina kotha pani |
+| Error | Robo help adagadam |
+| Bug | Mana letter lo tappu |
+
+
 # PHASE 1 — Python Basics
 
 
@@ -42,6 +69,43 @@
 **Ivvala nerchukunedi:** Python install, first program, variables, comments, first error ni chadavadam.
 
 Ivvala Python install chesi, mana first program run cheddam.
+
+
+### Chinna Pilladiki Cheppinattu
+
+Mee amma vantinti lo dabbala meeda perlu rasi pettindi: **Sugar**, **Salt**, **Tea**. "Sugar dabba teesukura" ante meeru anni dabbalu open cheyaru, peru chusi testharu.
+
+**Variable ante aa dabba.** Peru bayata, vasthuvu lopala.
+
+```python
+chocolates = 5
+print(chocolates)
+```
+
+```output
+5
+```
+
+- `chocolates = 5` → "Pai, `chocolates` ani peru rasina dabba lo 5 pettu"
+- `print(chocolates)` → "Aa dabba lo em undo **naaku chupinchu**"
+
+Friend inko 2 ichadu anukondi:
+
+```python
+chocolates = 5
+chocolates = chocolates + 2
+print(chocolates)
+```
+
+```output
+7
+```
+
+Dabba lo 5 teesadu, 2 kalipadu, 7 malli ade dabba lo pettadu.
+
+**Quotes enduku?** `print(Ravi)` ante Pai "Ravi" ane **dabba** kosam vethukuthundi. `print("Ravi")` ante "idi dabba kaadu, **ide maata cheppu**" ani.
+
+> **Tip:** Okka line lo gurthupettuko: variable = peru unna dabba, print = chupinchu.
 
 
 ### 1. Python ante Emi?
@@ -159,6 +223,9 @@ NameError: name 'Ravi' is not defined
 ```
 
 **Error message lo last line mundu chadavandi.** `NameError` ante "ee peru naaku teliyadu" ani.
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 1 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Program Run Ayyetappudu Em Jaruguthundi?
@@ -346,6 +413,44 @@ python-is-easy
 Ninna values manam code lo pettam. Ivvala program run ayyetappudu **user ni adugudam**.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Shop lo rendu rakala vasthuvulu untayi: **lekka pettevi** (5 apples) and **chadivevi** (name board). Shop number board meeda "10" ani rasunte, daaniki 5 kalapagalama? Ledu, adi bomma laantidi.
+
+Python lo kuda anthe:
+
+- `10` → nijamaina number, lekka pettochu
+- `"10"` → 10 laaga kanipinche **bomma** (text)
+
+Rendu number bommalu pakka pakkana pedithe?
+
+```python
+print("10" + "20")
+print(10 + 20)
+```
+
+```output
+1020
+30
+```
+
+Bommalu athukkunnayi: 1020. Numbers kalisayi: 30.
+
+`input()` ante Pai mimmalni question adagadam. Kani Pai meeru cheppindi eppudu **bomma** gane raasukuntundi. Lekka pettali ante `int()` ane machine lo veyali. Bomma lopaliki velthundi, nijamaina number bayataki vasthundi.
+
+```python
+age = int(input("Nee age? "))
+print(age + 1)
+```
+
+```output
+Nee age? 10
+11
+```
+
+> **Tip:** `input()` eppudu bomma isthundi. Lekka kavala? `int()` machine lo vey.
+
+
 ### 1. 4 Main Data Types
 
 | Type | Emiti | Example |
@@ -467,6 +572,9 @@ TypeError: can only concatenate str (not "int") to str
 ```
 
 Fix: `print("Marks:", marks)` leda repu nerchukune f-string.
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 2 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 6. input() Line ni Step by Step Chuddam
@@ -663,6 +771,44 @@ Total: 2700.0
 Ivvala calculator laaga Python vadudam, tarvatha output ni neat ga chupiddam.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Mee daggara **17 chocolates**, 5 friends. Andariki samanam ga panchandi.
+
+- Prathi okkariki enni? **3** → `17 // 5`
+- Mee chethilo enni migilayi? **2** → `17 % 5`
+
+```python
+print(17 // 5)
+print(17 % 5)
+```
+
+```output
+3
+2
+```
+
+Anthe! `//` = **okkokkariki enni**, `%` = **enni migilayi**.
+
+Migilindi 0 ayithe andariki sarigga vachinatte. Anduke `number % 2` 0 ayithe even: iddariki panchithe em migalaledu.
+
+**f-string** ante khali chotu unna greeting card: "Hello ____, you got ____ chocolates". Pai aa khalilu nimputhundi.
+
+```python
+name = "Chintu"
+count = 3
+print(f"Hello {name}, you got {count} chocolates")
+```
+
+```output
+Hello Chintu, you got 3 chocolates
+```
+
+`{ }` = khali chotu. Mundu `f` = "Pai, khalilu nimpu" ani signal.
+
+> **Tip:** `//` panchadam, `%` migilindi.
+
+
 ### 1. Math Operators
 
 ```python
@@ -783,6 +929,9 @@ print("Hello {name}")
 ```output
 Hello {name}
 ```
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 3 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Shortcut Operators
@@ -985,6 +1134,48 @@ Chillara: 7
 Ippativaraku code prathi line run ayyindi. Ivvala **condition batti** konni lines matrame run chesela cheddam.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Amma chepthundi: **"Vaana padithe godugu teesuko, lekapothe cap pettuko."**
+
+Meeru kitiki nunchi chustharu. Vaana undi? Godugu. Ledu? Cap. Rendu okesari teesukoru.
+
+```python
+rain = True
+
+if rain:
+    print("Godugu")
+else:
+    print("Cap")
+```
+
+```output
+Godugu
+```
+
+- `if` = **okavela**
+- `else` = **lekapothe**
+- `elif` = "adi kaakapothe, **idi chudu**"
+
+Line mundu unna khali chotu (4 spaces) enduku? Adi "ee pani aa condition ki **sambandhinchindi**" ani cheppadaniki. Amma chethi kindha pillalu nilabaddattu: `if` amma, lopali lines pillalu.
+
+Oka roller coaster board: "Height 120 kanna ekkuva unte ekkochu".
+
+```python
+height = 110
+if height >= 120:
+    print("Ekku")
+else:
+    print("Next year ra")
+```
+
+```output
+Next year ra
+```
+
+> **Tip:** `if` ante question. Answer avunu ayithe lopali pani jaruguthundi, kaadu ayithe jaragadu.
+
+
 ### 1. if and else
 
 ```python
@@ -1104,6 +1295,9 @@ IndentationError: expected an indented block after 'if' statement on line 2
 ```
 
 Python eh line lo problem undo kuda cheppindi. **Error ni bayapadakunda chadavandi.**
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 4 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 6. Nested if — if Lopala if
@@ -1335,6 +1529,49 @@ Vowel
 **Loop** = oka pani ni repeat cheyadam. Placement coding questions lo chala varaku loops tho ne start avuthayi. Ivvala konchem slow ga, clear ga nerchukondi.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Teacher: "Ground chuttu **5 rounds** kottu." Meeru prathi round ki number cheppukuntaru: 1, 2, 3, 4, 5. Aipoyaka aaguthaaru.
+
+**`for` loop ante ade.** Pai ki enni rounds o cheppali, `i` lo ippudu eh round o untundi.
+
+```python
+for i in range(1, 6):
+    print("Round", i)
+```
+
+```output
+Round 1
+Round 2
+Round 3
+Round 4
+Round 5
+```
+
+`range(1, 6)` lo 6 daggara **gate** undi anukondi. Pai gate daaka velthundi, kani gate ni daatadu. Anduke 5 tho aaguthundi.
+
+Ippudu piggy bank. Roju konni coins vestham:
+
+```python
+bank = 0
+for coins in [2, 5, 3]:
+    bank = bank + coins
+    print("Bank lo:", bank)
+```
+
+```output
+Bank lo: 2
+Bank lo: 7
+Bank lo: 10
+```
+
+Mundu bank khali (`0`). Prathi round lo konni veyyi. Chivarlo motham.
+
+Khali bank ni loop **lopala** pedithe? Roju kotha khali bank techinattu, paatha coins poyinatte!
+
+> **Tip:** Loop = rounds. Piggy bank ni eppudu loop mundu pettu.
+
+
 ### 1. First Loop
 
 ```python
@@ -1469,6 +1706,9 @@ for row in range(1, 5):
 - `range(1, 5)` lo 5 vasthundi anukovadam. Raadu. 5 kavali ante `range(1, 6)`
 - `total = 0` ni loop **lopala** pettadam. Prathi round lo malli 0 ayipothundi
 - `print(total)` ni loop lopala pettadam. Prathi round lo print avuthundi
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 5 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 9. Mudu Patterns, Okate Skeleton
@@ -1678,6 +1918,38 @@ for i in range(1, n + 1):
 **Ivvala nerchukunedi:** condition batti repeat cheyadam, loop ni aapadam, number digits problems, first game.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Amma: "**Plate khali ayyevaraku** tinu." Enni muddalu? Evariki teliyadu. Plate chusthu tintaru.
+
+- `for` = "**5 rounds** kottu" (number telusu)
+- `while` = "**plate khali ayyevaraku** tinu" (number teliyadu)
+
+```python
+plate = 3
+while plate > 0:
+    print("Oka mudda, migilindi:", plate - 1)
+    plate = plate - 1
+print("Khali!")
+```
+
+```output
+Oka mudda, migilindi: 2
+Oka mudda, migilindi: 1
+Oka mudda, migilindi: 0
+Khali!
+```
+
+`plate = plate - 1` line marchipothe? Mudda teesukuntunnav kani plate thaggatledu. Eppatiki tintune untav! Adhe **infinite loop**. Appudu Ctrl + C.
+
+Rendu special words:
+
+- `break` = "**Aata aapeyyi**, intiki raa"
+- `continue` = "Ee **okka round vadiley**, next round aadu"
+
+> **Tip:** `while` rasina prathi sari adugu: "naa plate thagguthunda?"
+
+
 ### 1. while Loop
 
 `for` = enni sarlu telusu. `while` = **condition True unnanta varaku**.
@@ -1795,6 +2067,9 @@ Type chesi aadandi. Tarvatha **meere marchandi**: 7 tries matrame ivvandi, daati
 - `while` lo update line marchipovadam → infinite loop
 - `while guess != secret` ani raasi, `guess` ni mundu create cheyakapovadam → `NameError`
 - `break` ni `if` bayata pettadam → first round lone aagipothundi
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 6 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Okate Program, Rendu Loops
@@ -2021,6 +2296,25 @@ Sum: 35
 ## Day 7 — Revision & Self-Test 1
 
 Ivvala **kotha topic ledu**. Ee roju skip cheyakandi: revision lekapothe Week 2 kashtam avuthundi.
+
+
+### Chinna Pilladiki Cheppinattu
+
+Cycle nerchukunnappudu video chusi raadu kada? **Padi, lechi, malli thokkithe** vasthundi. Ivvala alanti roju.
+
+Ee week mana Pai ki nerpinavi:
+
+| Nerchukunnadi | Gurthuku |
+|---|---|
+| Variable | Peru unna dabba |
+| `input()` | Pai question adugutundi, bomma ga raasukuntundi |
+| `int()` | Bomma ni number chese machine |
+| `//` and `%` | Panchadam, migilindi |
+| `if` | Vaana padithe godugu |
+| `for` | 5 rounds |
+| `while` | Plate khali ayyevaraku |
+
+Ee table lo **right side matrame** chusi, left side enti ani cheppandi. Anni vasthe test start cheyandi. Edaina raakapothe aa day story malli chadavandi, 2 nimishalu chalu.
 
 
 ### 1. 50 Minutes Plan
@@ -2261,6 +2555,42 @@ Ee week topics anni indulo unnayi: input, conversion, conditions, loop, `break`,
 60 students marks store cheyali ante `marks1`, `marks2`... `marks60` ani rayala? Ledu. **Okka list chalu.**
 
 
+### Chinna Pilladiki Cheppinattu
+
+Ippativaraku okka dabba lo okka vasthuvu. Kani **egg tray** chusara? Okka tray, chala gunthalu, prathi guntha lo oka egg. Tray ki okkate peru.
+
+**List ante egg tray.**
+
+```python
+tray = ["red", "blue", "green"]
+print(tray[0])
+print(tray[2])
+```
+
+```output
+red
+green
+```
+
+Gunthala numbers **0 nunchi** start avuthayi. Enduku? Number ante "start nunchi **enni adugulu veyyali**" ani. First guntha daggare unnaru, so 0 adugulu. Third daaniki 2 adugulu.
+
+3 gunthalu unna tray lo `tray[3]` adigithe? 3 adugulu vesthe tray bayata padatharu! Pai "alanti guntha ledu" ani chepthundi: `IndexError`.
+
+Kotha guntha chivara add cheyadam:
+
+```python
+tray = ["red", "blue"]
+tray.append("yellow")
+print(tray)
+```
+
+```output
+['red', 'blue', 'yellow']
+```
+
+> **Tip:** Index = enni adugulu. Lekka 0 nunchi.
+
+
 ### 1. List ante Emi?
 
 **List** = values ni order lo pettukune container. Train lo coaches laaga: prathi coach ki number untundi.
@@ -2389,6 +2719,9 @@ print(marks[4])
 ```error
 IndexError: list index out of range
 ```
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 8 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Khali List tho Start Chesi Nimpadam
@@ -2633,6 +2966,50 @@ False
 **Ivvala nerchukunedi:** add / remove / sort, slicing, copy bug, sorting ela panichesthundi.
 
 
+### Chinna Pilladiki Cheppinattu
+
+**Slicing** ante cake cut cheyadam. "Ikkada nunchi ikkadiki mukka ivvu."
+
+```python
+cake = ["A", "B", "C", "D", "E"]
+print(cake[1:4])
+```
+
+```output
+['B', 'C', 'D']
+```
+
+1 daggara kathi pettu, 4 **mundu** kathi pettu. Madhyalo mukka meedi.
+
+Ippudu oka magic trick. Chintu ki inko peru "Bunny". Bunny ki cap pedithe Chintu ki kuda cap untunda? Avunu, **iddaru okkare**!
+
+```python
+chintu = ["shirt"]
+bunny = chintu
+bunny.append("cap")
+print(chintu)
+```
+
+```output
+['shirt', 'cap']
+```
+
+`bunny = chintu` kotha pillodini create cheyaledu, **inko peru** pettindi anthe. Nijamga inko pillodu kavali ante xerox teeyali: `.copy()`.
+
+```python
+chintu = ["shirt"]
+friend = chintu.copy()
+friend.append("cap")
+print(chintu, friend)
+```
+
+```output
+['shirt'] ['shirt', 'cap']
+```
+
+> **Tip:** `=` ante inko peru. `.copy()` ante xerox.
+
+
 ### 1. Important Methods
 
 ```python
@@ -2789,6 +3166,9 @@ print(odds)
 ```output
 [7]
 ```
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 9 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. append vs extend vs +
@@ -2977,6 +3357,47 @@ print(nums[:half], nums[half:])
 **Ivvala nerchukunedi:** string indexing, cleaning, split / join, interview string questions.
 
 
+### Chinna Pilladiki Cheppinattu
+
+**String ante poosala danda.** Prathi poosa oka letter. `"CAT"` = C, A, T ane 3 poosalu.
+
+```python
+beads = "CAT"
+print(beads[0])
+print(len(beads))
+print(beads[::-1])
+```
+
+```output
+C
+3
+TAC
+```
+
+Ee danda ki glue vesaru. Oka poosa matrame marchalemu, **kotha danda** cheyali. Anduke `beads[0] = "B"` ante error.
+
+Rendu useful panulu:
+
+- `split()` = danda ni **katthirinchadam**, mukkalu list lo vasthayi
+- `join()` = mukkalani malli **okka daaram lo** ekkinchadam
+
+```python
+line = "I love mango"
+pieces = line.split()
+print(pieces)
+print("-".join(pieces))
+```
+
+```output
+['I', 'love', 'mango']
+I-love-mango
+```
+
+`"-"` ante mukkala madhya pette mudi.
+
+> **Tip:** String marchalemu, kothadi cheyali. Result ni malli dabba lo pettadam marchipoku.
+
+
 ### 1. String Kuda List Laage
 
 ```python
@@ -3105,6 +3526,9 @@ ravi
 ```
 
 Result ni save cheyaledu. `name = name.upper()` kavali.
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 10 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. find, count, in
@@ -3318,6 +3742,46 @@ ravi
 **Ivvala nerchukunedi:** tuple, set, eppudu edi vadali, unpacking.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Moodu rakala dabbalu:
+
+- **List** = school bag. Pettochu, teeyochu, order untundi
+- **Tuple** = **seal vesina** gift box. Chudochu, marchalemu. Mee birthday laaga: adi maaradu kada
+- **Set** = sticker album. **Same sticker rendu sarlu** athikincharu
+
+```python
+stickers = ["lion", "tiger", "lion", "lion"]
+album = set(stickers)
+print(len(stickers), len(album))
+```
+
+```output
+4 2
+```
+
+4 stickers konnaru, kani album lo 2 rakale.
+
+Iddaru friends albums pakkana pedithe:
+
+```python
+me = {"lion", "tiger"}
+friend = {"tiger", "bear"}
+print(me & friend)
+print(me - friend)
+```
+
+```output
+{'tiger'}
+{'lion'}
+```
+
+- `&` = iddari daggara unnavi
+- `-` = naa daggara undi, friend daggara ledu
+
+> **Tip:** Maaredi list, maaranidi tuple, repeat vaddante set.
+
+
 ### 1. Tuple = Marchaleni List
 
 ```python
@@ -3436,6 +3900,9 @@ print(type(set()))
 ```
 
 Okka item tuple ki comma kavali: `(5,)`. `(5)` ante just number 5.
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 11 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Tuple Unpacking Prathi Chota
@@ -3617,6 +4084,50 @@ print(passed)
 Phone contacts lo number ni **peru tho** vethukutharu, "45th contact" ani kaadu. Dictionary kuda anthe.
 
 
+### Chinna Pilladiki Cheppinattu
+
+School lo shoes rack undi. Prathi arra meeda **peru** undi. Mee shoes kavali ante "7th arra" ani lekka pettaru, **"Chintu"** ani peru chustharu.
+
+**Dictionary ante perlu unna arralu.** Peru = key, lopala unnadi = value.
+
+```python
+rack = {"Chintu": "black shoes", "Sita": "white shoes"}
+print(rack["Sita"])
+```
+
+```output
+white shoes
+```
+
+Leni peru adigithe Pai kangaru padutundi: `KeyError`. Mariyada ga adagali: "Unte ivvu, lekapothe 'ledu' ani cheppu". Adhe `.get()`.
+
+```python
+rack = {"Chintu": "black shoes"}
+print(rack.get("Ravi", "ledu"))
+```
+
+```output
+ledu
+```
+
+Ippudu class monitor election. Board meeda prathi peru pakkana geethalu geesthunnam:
+
+```python
+votes = {}
+for name in ["Sita", "Ravi", "Sita"]:
+    votes[name] = votes.get(name, 0) + 1
+print(votes)
+```
+
+```output
+{'Sita': 2, 'Ravi': 1}
+```
+
+Middle line = "Ee peru ki ippudu enni geethalu? Lekapothe 0. Inko geetha gey."
+
+> **Tip:** List lo number tho vethukutham, dictionary lo peru tho vethukutham.
+
+
 ### 1. Key and Value
 
 ```python
@@ -3738,6 +4249,9 @@ Mana Week 4 projects renditlo data ila ne store chesthamu.
 - `student.name` ani rayadam. Dictionary ki `student["name"]`
 - Same key rendu sarlu pettadam. Last value matrame migulutundi
 - Quotes marchipovadam: `student[name]` ante `name` ane variable kosam vethukutundi
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 12 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Counting Line ni Slow Motion lo
@@ -3954,6 +4468,51 @@ print(groups)
 **Ivvala nerchukunedi:** functions create cheyadam, `return`, parameters, scope, oka problem ni functions ga split cheyadam.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Mixer ki pandu isthe juice isthundi. Prathi sari mixer ela panichesthundo alochincharu kada?
+
+**Function ante meeru tayaru chesina machine.** Peru pettu, em veyalo cheppu, em bayataki raavalo cheppu.
+
+```python
+def juice(fruit):
+    return fruit + " juice"
+
+print(juice("mango"))
+print(juice("apple"))
+```
+
+```output
+mango juice
+apple juice
+```
+
+- `def juice` = machine tayaru cheyadam
+- `(fruit)` = pandu vese chotu
+- `return` = juice bayataki vacche gottam
+
+Machine tayaru chesinantha matrana juice raadu. **Switch nokkali**: `juice("mango")`.
+
+**`print` vs `return`:** 
+- `print` = juice ni glass goda nunchi **chupinchadam**. Meeru taagaleru
+- `return` = glass **mee chethiki ivvadam**. Taagochu, friend ki ivvochu, ice veyochu
+
+```python
+def double(n):
+    return n * 2
+
+print(double(double(3)))
+```
+
+```output
+12
+```
+
+First machine 6 mana chethiki ichindi, anduke daanni malli machine lo veyagaligam.
+
+> **Tip:** `def` tayaru cheyyi, peru tho piluvu, `return` tho chethiki ivvu.
+
+
 ### 1. Enduku Functions?
 
 Mixer grinder laaga: lopala ela panichesthundo prathi sari alochincham. Items vestham, result vasthundi.
@@ -4084,6 +4643,9 @@ NameError: name 'secret' is not defined
 ```
 
 Function lopala create chesina variable function lone untundi. Bayata kavali ante `return` cheyandi.
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 13 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Function Call lo Em Jaruguthundi?
@@ -4337,6 +4899,25 @@ True
 Kotha topic ledu. Ivvala programs lo **lists + dictionaries + functions** kalipi vadatham.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Rendu weeks ayyayi! Mana daggara unna **toy box** chuddam:
+
+| Toy | Gurthuku |
+|---|---|
+| List | Egg tray, 0 nunchi lekka |
+| `=` vs `.copy()` | Inko peru vs xerox |
+| String | Glue vesina poosala danda |
+| Tuple | Seal vesina gift box |
+| Set | Sticker album, repeat undadu |
+| Dictionary | Perlu unna shoes rack |
+| Function | Juice machine |
+
+Ivvala ee toys ni **kalipi** aadatham. LEGO laaga: okkokka mukka chinnade, kalipithe illu avuthundi.
+
+Program chudagane bayam vesthe ila adugu: "**Ivvala naaku eh toy kavali?**" Lekka pettala? Dictionary. Malli malli cheyala? Loop. Mundu toy choose cheyyi, tarvatha code.
+
+
 ### 1. Quick Questions
 
 1. `[1, 2, 3][-1]` enti?
@@ -4560,6 +5141,34 @@ Total          170
 Errors ravadam ante meeru weak ani kaadu. Experienced developers ki kuda roju vasthayi. Difference okkate: vaallu message **chaduvutharu**.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Pai ki letter rasaru: "Fridge nunchi **eluka** teesukura". Pai vethiki, akkade nilabadi chepthundi: "Fridge lo eluka ledu. Line 3 lo cheppav." 
+
+**Error ante ade.** Pai mimmalni thittatledu. **Ekkada** aagindo, **enduku** aagindo chepthundi. Chala manchi robo!
+
+Ippudu `try` / `except`. Cycle thokketappudu helmet pettukuntaru. Padatharani kaadu, **okavela** padithe debba thagalakunda.
+
+```python
+try:
+    number = int("abc")
+    print("Number:", number)
+except ValueError:
+    print("Adi number kaadu, malli cheppu")
+```
+
+```output
+Adi number kaadu, malli cheppu
+```
+
+- `try` = "ee pani **try cheyyi**"
+- `except` = "padithe **ila cheyyi**, edavaku"
+
+Helmet lekapothe program akkade aagipoyedi.
+
+> **Tip:** Error vasthe last line chadivi, "Pai naaku em chepthundi?" ani adugu.
+
+
 ### 1. Traceback Ela Chadavali?
 
 ```python
@@ -4678,6 +5287,9 @@ debug: 30 30
 2. Values print chesi chudandi (5 min)
 3. Error last line ni search cheyandi (5 min)
 4. Appudu friend ni leda AI tool ni adagandi. "Fix chey" ani kaadu, **"idi enduku vachindi?"** ani adagandi
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 15 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 8. Nijamaina Traceback Chaduvudam
@@ -4895,6 +5507,35 @@ Skip: ''
 Variables lo data program aagipothe pothundi. File lo pedithe untundi.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Pai ki oka problem: **nidra pothe anni marchipothundi**. Program aipothe dabbalu anni khali.
+
+Kani meeru em chestharu? Marchipokunda **notebook lo raastharu**. File ante Pai notebook.
+
+```python
+with open("notebook.txt", "w", encoding="utf-8") as book:
+    book.write("Repu homework undi")
+
+with open("notebook.txt", encoding="utf-8") as book:
+    print(book.read())
+```
+
+```output
+Repu homework undi
+```
+
+Moodu letters gurthupettuko:
+
+- `"r"` = **read**, chaduvu
+- `"a"` = **add**, chivara raayi
+- `"w"` = **kotha page**. Paathavi anni **eraser tho cheripestundi!**
+
+`with` enduku? Notebook vadaka **muyyali** kada. `with` pedithe Pai thane moosesthundi.
+
+> **Tip:** `"w"` = eraser. Vade mundu rendu sarlu alochinchu.
+
+
 ### 1. File lo Rayadam
 
 ```python
@@ -4991,6 +5632,9 @@ Chudandi: loop, split, int, accumulator, f-string. Anni meeku mundu telisinave.
 
 - File vere folder lo undi, terminal inko folder lo undi → `FileNotFoundError`. Terminal ni mee project folder lo open cheyandi
 - `f.write(75)` → `TypeError`. `f.write(str(75))` kavali
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 16 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Chadavadaniki 3 Ways
@@ -5196,6 +5840,39 @@ print(Path("c.txt").read_text(encoding="utf-8").split())
 **Ivvala nerchukunedi:** ready-made modules, mee own module, `pip`, virtual environment.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Meeku cake kavali. Rendu ways: anni meere tayaru cheyadam, leda **bakery nunchi** techukovadam.
+
+**Module ante bakery.** Vere vaallu already chesi pettaru. Meeru `import` ani cheppi vadukovadame.
+
+```python
+import math
+print(math.sqrt(25))
+```
+
+```output
+5.0
+```
+
+- `import math` = "math shop open cheyyi"
+- `math.sqrt` = "math shop lo `sqrt` ane item"
+
+Konni shops:
+
+| Shop | Em dorukutundi |
+|---|---|
+| `random` | Dice, chits teeyadam |
+| `datetime` | Calendar |
+| `math` | Pedda lekkalu |
+
+`random.choice(["Ravi", "Sita"])` = kallu moosukuni chit teeyadam.
+
+`pip` ante? Mee ooru shop lo lenidi **online order** pettadam. Vachaka mee intlone untundi, `import` chesi vadochu.
+
+> **Tip:** Mee file ki shop peru (`random.py`) pettaku. Pai mee file ni shop anukuntundi!
+
+
 ### 1. Module ante Emi?
 
 **Module** = already raasi pettina functions unna Python file. Python tho paate chala modules vasthayi, install avasaram ledu.
@@ -5303,6 +5980,9 @@ Ee course ki extra libraries avasaram ledu. Tarvatha meeru choose chese directio
 ### 6. Common Mistake: File Peru `random.py`
 
 Mee file ki `random.py` leda `math.py` ani peru pettakandi. `import random` chesthe Python mee file ne teesukuntundi, `AttributeError` vasthundi. Idi beginners ki hours waste chese bug.
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 17 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Module lo Em Undo Telusukovadam
@@ -5490,6 +6170,49 @@ print(gap // 7, "weeks", gap % 7, "days")
 **Ivvala nerchukunedi:** comprehensions, `lambda`, sorting rules, `any` / `all`.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Amma: "Ee basket lo **paaki poyinavi teesesi**, manchi apples matrame ivvu."
+
+Peddaga cheppalante: khali basket teesuko, okkokka apple chudu, manchidi ayithe basket lo vey. Chinnaga cheppalante: "**manchi apples ivvu**."
+
+Rendu okate pani. Comprehension ante chinnaga cheppadam:
+
+```python
+sizes = [3, 8, 2, 9]
+
+big = []
+for s in sizes:
+    if s > 5:
+        big.append(s)
+print(big)
+
+print([s for s in sizes if s > 5])
+```
+
+```output
+[8, 9]
+[8, 9]
+```
+
+`[s for s in sizes if s > 5]` ila chaduvu: "**s ivvu**, sizes lo prathi s ki, **5 kanna pedda** ayithe."
+
+`sorted(..., key=...)` ante line lo nilabettadam. Teacher adugutundi: "**Dene batti** nilabettali? Height aa, age aa?" Aa answer ye `key`.
+
+```python
+kids = ["Ravi", "Bo", "Chintu"]
+print(sorted(kids, key=len))
+```
+
+```output
+['Bo', 'Ravi', 'Chintu']
+```
+
+Ikkada peru **length** batti nilabettam.
+
+> **Tip:** Mundu pedda loop rayi, adi vachaka chinnaga marchu.
+
+
 ### 1. 4 Lines → 1 Line
 
 Meeku telisina way:
@@ -5608,6 +6331,9 @@ Kiran 36
 ### 7. Eppudu Vadakudadu?
 
 Okka line lo rendu loops, rendu conditions unte chadavadam kashtam. Appudu normal loop ye better. **Short code kanna clear code goppadi.**
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 18 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 8. Loop ni Comprehension ga Marche 3 Steps
@@ -5765,6 +6491,41 @@ print(sorted(dates, key=lambda d: (d[3:], d[:2])))
 **Ivvala nerchukunedi:** class, object, `self`, methods, inheritance, interview OOP basics.
 
 
+### Chinna Pilladiki Cheppinattu
+
+**Class ante biscuit mould.** Mould tinalemu kada? Daanitho **biscuits** chestham. Biscuit = object.
+
+Okka mould, enni biscuits kavalante anni. Prathi biscuit meeda veru cream veyochu.
+
+```python
+class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def bark(self):
+        print(self.name, "says Bow!")
+
+a = Dog("Tommy")
+b = Dog("Tiger")
+a.bark()
+b.bark()
+```
+
+```output
+Tommy says Bow!
+Tiger says Bow!
+```
+
+- `class Dog` = kukka mould
+- `Dog("Tommy")` = mould nunchi oka kukka tayaru
+- `__init__` = puttagane **peru pettadam**
+- `self` = "**nenu**"
+
+`self` chala mandiki confuse. Class lo teacher "nee peru cheppu" ante prathi pillodu "**naa** peru..." ani thana pere chepthadu. "Naa" ane word okkate, kani evaru cheppithe vaalla peru. `self.name` = "**naa** peru". Tommy ki Tommy, Tiger ki Tiger.
+
+> **Tip:** Class = mould, object = biscuit, `self` = "nenu".
+
+
 ### 1. Class vs Object
 
 **Class** = blueprint. **Object** = aa blueprint tho kattina illu. Okka plan tho chala illu kattochu, prathi illu ki veru address.
@@ -5898,6 +6659,9 @@ TypeError: Student.hello() takes 0 positional arguments but 1 was given
 ```
 
 Ee message chusthe mundu `self` undo ledo check cheyandi.
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 19 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 7. Asalu Class Enduku? Mundu, Tarvatha
@@ -6142,6 +6906,38 @@ Ikkada `Book` class lekunda dictionary tho chesam. Rendu correct. Data simple un
 **Ivvala nerchukunedi:** CSV read / write, JSON, nested JSON, real data clean cheyadam.
 
 
+### Chinna Pilladiki Cheppinattu
+
+**CSV** = teacher **attendance register**. Prathi line oka student, commas tho gadulu.
+
+```text
+name,marks
+Ravi,78
+Sita,91
+```
+
+**JSON** = **school bag lopala pouch, pouch lopala pencil**. Okadaani lopala okati pettochu.
+
+```python
+import json
+
+bag = json.loads('{"owner": "Chintu", "pouch": ["pen", "eraser"]}')
+print(bag["owner"])
+print(bag["pouch"][1])
+```
+
+```output
+Chintu
+eraser
+```
+
+`bag["pouch"][1]` = "bag teruvu → pouch teruvu → rendo vasthuvu (0, **1**)". Okko sari okko zip!
+
+Register lo rasina `78` Pai ki malli **bomma** (Day 2). Lekka pettali ante `int()` machine lo veyali.
+
+> **Tip:** Table ayithe CSV, okadaani lopala okati ayithe JSON.
+
+
 ### 1. CSV — Excel laanti Data
 
 **CSV** = Comma Separated Values. Excel, Google Sheets nunchi export cheyochu.
@@ -6243,6 +7039,9 @@ Mana expense tracker CSV, quiz app JSON vadathayi.
 
 - `json.dump` ki file ivvakunda string kavali anukovadam. Appudu `dumps`
 - JSON file ni chetho edit chesi single quotes pettadam. JSON lo **double quotes** matrame
+
+
+> **Note:** Ikkadi nunchi **konchem deep**. First time kashtam ga unte skip chesi direct ga **Day 20 Practice** ki vellandi. Tarvatha malli randi.
 
 
 ### 6. Comma Data lone Unte?
@@ -6466,6 +7265,24 @@ print(json.loads(file.read_text(encoding="utf-8")))
 ## Day 21 — Revision & Self-Test 3
 
 
+### Chinna Pilladiki Cheppinattu
+
+Moodu weeks! Mana Pai ippudu chala nerchukundi:
+
+| Nerchukunnadi | Gurthuku |
+|---|---|
+| Error | Pai help adagadam |
+| `try` / `except` | Helmet |
+| File | Pai notebook, `"w"` eraser |
+| Module | Bakery |
+| Comprehension | "Manchi apples ivvu" |
+| Class | Biscuit mould |
+| `self` | "Nenu" |
+| CSV / JSON | Register / bag lopala pouch |
+
+Ee week test taruvatha **project** start. Ippativaraku mukkalu nerchukunnam, next week illu kadatham.
+
+
 ### 1. Quick Questions
 
 1. Traceback lo mundu eh line chadavali?
@@ -6639,6 +7456,41 @@ sql      0h 30m
 3 days lo **Expense Tracker** build cheddam: roju kharchu add cheyadam, chudadam, category-wise total, file lo save.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Mee daggara **piggy bank diary** undi anukondi. Kharchu petti prathi sari raastharu:
+
+- Chocolate: 10
+- Bus: 25
+- Chocolate: 5
+
+Nela chivarlo "**chocolates ki entha poyindi?**" ani adigithe diary chusi lekka pedatharu: 15.
+
+Mana project ade diary, kani lekka **Pai pedutundi**.
+
+Prathi kharchu = oka **chinna card** (dictionary). Anni cards = oka **box** (list).
+
+```python
+box = [
+    {"item": "chocolate", "money": 10},
+    {"item": "bus", "money": 25},
+    {"item": "chocolate", "money": 5},
+]
+
+total = 0
+for card in box:
+    if card["item"] == "chocolate":
+        total = total + card["money"]
+print(total)
+```
+
+```output
+15
+```
+
+Box nunchi okkokka card theesi, chocolate ayithe piggy bank lo (Day 5) kaluputhunnam. Ivvala ide idea ni 3 machines (functions) ga chestham: **card veyyi, cards chupinchu, lekka pettu**.
+
+
 ### 1. Plan
 
 | User em cheyali | Function |
@@ -6806,6 +7658,18 @@ print(total_spent([{"amount": 60.0}, {"amount": 25.0}]))
 ## Day 23 — Project 1: File lo Save & Load
 
 
+### Chinna Pilladiki Cheppinattu
+
+Gurthunda? Pai nidra pothe anni marchipothundi (Day 16). Ivvala Pai ki rendu panulu nerputham:
+
+- **save** = nidra mundu cards anni **notebook lo raayi**
+- **load** = nidra lechaka notebook **chaduvu**
+
+First day notebook ye undadu kada? Appudu Pai edavakudadu. "Notebook ledu? Sare, **khali box tho start** cheddam" ani anali. Anduke `load()` lo `except FileNotFoundError: return []` undi.
+
+**Correct ga panichesthunda ela telusukovali?** Rasi, malli chadivi, **same** unda ani chudu. Friend ki secret cheppi "naaku malli cheppu" ani adiginattu.
+
+
 ### 1. storage.py
 
 Data save/load code ni veru file lo pedadam. `expense_tracker/storage.py`:
@@ -6949,6 +7813,29 @@ Mee `tracker.py` lo unna 3 functions unchi, kindha unna test code (`my = []` nun
 
 
 ## Day 24 — Project 1: Menu & Finish
+
+
+### Chinna Pilladiki Cheppinattu
+
+Diary ready, notebook ready. Ippudu **menu card** kavali. Hotel lo server vachi: "Idli, dosa, bill?" ani adugutadu. Meeru cheppindi testhadu, malli vasthadu. "**Bill**" ane varaku.
+
+```python
+while True:
+    order = input("idli / dosa / bill: ")
+    if order == "bill":
+        print("Bye!")
+        break
+    print("Idigo mee", order)
+```
+
+```output
+idli / dosa / bill: idli
+Idigo mee idli
+idli / dosa / bill: bill
+Bye!
+```
+
+Mana project lo ade: `1` Add, `2` Show, `3` Summary, `4` Exit. Kindha program pedda ga kanipisthundi, kani **anni meeku telisina chinna machines ye**. Okko function vidiga chadavandi, motham okesari kaadu.
 
 
 ### 1. Complete Program
@@ -7156,6 +8043,35 @@ Date ni `YYYY-MM-DD` lo pettam kabatti `startswith` panichesindi. Text sort ches
 Mee subject questions tho quiz app. Friends tho kuda aadinchochu.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Friends tho **quiz aata** aadara? Quiz master daggara cards untayi. Prathi card meeda: question, options, venaka correct answer.
+
+Mana aata lo:
+
+- Cards = `questions.json` file
+- Quiz master = Pai
+
+Ivvala **cards tayaru** chesi, Pai ki chadavadam nerputham. Card ila:
+
+```python
+card = {
+    "question": "Aavu enni kaallu?",
+    "options": ["2", "4", "6"],
+    "answer": 2,
+}
+print(card["question"])
+print(card["options"][1])
+```
+
+```output
+Aavu enni kaallu?
+4
+```
+
+Question lu veru file lo enduku? Kotha cards add cheyali ante quiz master ni marchakkarledu, **cards matrame** marchithe chalu.
+
+
 ### 1. Mundu Meere Plan Cheyandi
 
 Day 21 lo 4 questions ki answers paper meeda rayandi. Tarvatha kindha compare cheyandi.
@@ -7288,6 +8204,31 @@ Mee semester subject nunchi **10 questions** raasi JSON lo pettandi. Idi cheseta
 ## Day 26 — Project 2: Ask, Check & Score
 
 
+### Chinna Pilladiki Cheppinattu
+
+Quiz master pani okka card tho chuddam:
+
+1. Question chaduvu
+2. Options chupinchu
+3. Answer adugu
+4. Pichi answer cheppithe ("99"), "**option number cheppu**" ani malli adugu
+5. Correct aa kaada cheppu
+
+Anthe. `ask()` function lo ee 5 lines ye unnayi, code lo.
+
+Chinna magic: manam options **1, 2, 3** ani lekka pedatham, Pai **0, 1, 2** ani (egg tray gurthunda?). Anduke okati thaggisthunnam: `answer - 1`.
+
+```python
+options = ["2", "4", "6"]
+answer = 2
+print(options[answer - 1])
+```
+
+```output
+4
+```
+
+
 ### 1. Okka Question Adige Function
 
 ```python
@@ -7412,6 +8353,39 @@ print(options[new_answer - 1])
 
 
 ## Day 27 — Project 2: Finish the Quiz App
+
+
+### Chinna Pilladiki Cheppinattu
+
+Ippudu full aata! Quiz master:
+
+1. Cards ni **kaluputhadu** (shuffle), order gurthupettukokunda
+2. Okkokka card adugutadu
+3. Correct ayithe board meeda oka **star**
+4. Tappu ayithe aa card ni **pakkana pedatadu**
+5. Chivarlo: "Nee stars 7. **Ee 3 cards malli chaduvu**"
+
+```python
+stars = 0
+again = []
+results = {"Q1": True, "Q2": False, "Q3": True}
+
+for card, correct in results.items():
+    if correct:
+        stars += 1
+    else:
+        again.append(card)
+
+print("Stars:", stars)
+print("Malli chaduvu:", again)
+```
+
+```output
+Stars: 2
+Malli chaduvu: ['Q2']
+```
+
+`main()` function lo unnadi ide. Piggy bank (stars) + basket (`again`).
 
 
 ### 1. Complete Program
@@ -7573,6 +8547,24 @@ JSON tappu: line 3
 Ee project ki nenu code ivvanu. **Idi course lo most important part.** Tutorial lekunda build cheyadame asalu skill.
 
 
+### Chinna Pilladiki Cheppinattu
+
+Ippativaraku LEGO box meeda **bomma chusi** kattam. Ivvala **bomma ledu**. Mee illu, mee design.
+
+Bayam vesthunda? Andariki vesthundi. Trick: **chala chinna illu** kattu. Oka gadi, oka thalupu. Tarvatha pedda cheyochu.
+
+Mundu ee sentence nimpu:
+
+> **Naa program ki** ______ isthe, adi ______ chepthundi.
+
+Examples:
+
+- Naa program ki **marks** isthe, adi **grade** chepthundi
+- Naa program ki **attend ayina classes** isthe, adi **inka enni vellalo** chepthundi
+
+Rendu khalilu nimpagaligithe project ready. Nimpalekapothe idea inka chinnadi cheyyi.
+
+
 ### 1. Idea Ela Choose Cheyali?
 
 Mee life lo chinna problem okati teesukondi. Ideas:
@@ -7676,6 +8668,19 @@ Ivvala V1 panicheyali. V3 gurinchi ippudu alochinchakandi.
 
 
 ## Day 29 — Project 3: Finish, Test & Clean
+
+
+### Chinna Pilladiki Cheppinattu
+
+Drawing vesaru. Ippudu teacher ki iche mundu em chestharu?
+
+1. **Geethalu cherapadam** → debug prints teeseyadam
+2. **Peru rayadam** → variables ki clear perlu
+3. **Friend ki chupinchadam** → vaallu artham chesukunnara chudadam
+
+Friend ki isthe pichi panulu chesthadu: number adigithe "banana" ani type chesthadu. Adi manchide! **Mee program eduste, ekkada helmet (`try`) kavalo telusthundi.**
+
+Peru enduku important? Dabba meeda `x` ani rasthe, nela tarvatha lopala sugar aa salt aa evariki telusu? `sugar` ani rayandi.
 
 
 ### 1. Finish
@@ -7813,6 +8818,22 @@ Mee nijamaina bug cheppandi. Kalpinchi cheppithe follow-up question lo telisipot
 
 
 ## Day 30 — GitHub ki Upload & Next Steps
+
+
+### Chinna Pilladiki Cheppinattu
+
+Drawing ni meere daachukunte evaru chustharu? **Fridge meeda athikisthe** andaru chustharu.
+
+**GitHub ante coders ki fridge.** Mee projects akkada athikistharu.
+
+- **README** = drawing kindha rase chinna note: "Idi naa illu, idi thalupu"
+- **git add** = athikinchadaniki drawing chethiloki teesukovadam
+- **git commit** = photo teesi, date rayadam
+- **git push** = fridge meeda athikinchadam
+
+30 days mundu Pai ki okka maata cheppadam kuda raadu. Ippudu meeru Pai tho **diary, quiz aata, mee own project** cheyinchaaru.
+
+Cycle nerchukunnattu: ippudu balance vachindi. Kani roju thokkakapothe malli marchipotharu. **Roju konchem code rayandi.**
 
 
 ### 1. README Rayandi
