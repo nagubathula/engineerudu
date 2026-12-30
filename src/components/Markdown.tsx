@@ -5,6 +5,7 @@ import { Check, Copy, Info, Lightbulb, AlertTriangle, ArrowRightCircle } from "l
 import type { Block, ListItem } from "@/lib/markdown";
 import { isRunnable } from "@/lib/sqlPlayground";
 import { highlightSql } from "@/components/sqlHighlight";
+import { highlightPython } from "@/components/pythonHighlight";
 import SqlPlayground from "@/components/SqlPlayground";
 
 // Inline formatting: **bold**, *italic*, `code`, [link](url)
@@ -73,7 +74,7 @@ function CodeBlock({ code, lang }: { code: string; lang: string }) {
         </button>
       </div>
       <pre className="overflow-x-auto p-4 font-mono text-[13.5px] leading-[1.7] text-zinc-200 print:text-zinc-900">
-        <code>{highlightSql(code, lang)}</code>
+        <code>{lang === "python" ? highlightPython(code) : highlightSql(code, lang)}</code>
       </pre>
     </div>
   );
@@ -140,7 +141,7 @@ export function MarkdownBlocks({
           case "heading": {
             if (b.level === 1)
               return (
-                <div key={i} id={b.id} className="scroll-mt-24 mt-16 first:mt-0 mb-6">
+                <div key={i} id={b.id} className="mt-16 first:mt-0 mb-6">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Section</p>
                   <h1 className="mt-1 text-3xl md:text-4xl font-semibold tracking-tight text-zinc-900">
                     <Inline text={b.text} />
@@ -149,7 +150,7 @@ export function MarkdownBlocks({
               );
             if (b.level === 2)
               return (
-                <div key={i} id={b.id} className="scroll-mt-24 mt-14 mb-4 pt-8 border-t border-zinc-200 first:border-0 first:pt-0">
+                <div key={i} id={b.id} className="mt-14 mb-4 pt-8 border-t border-zinc-200 first:border-0 first:pt-0">
                   <h2 className="text-2xl md:text-[1.7rem] font-semibold tracking-tight text-zinc-900">
                     <Inline text={b.text} />
                   </h2>
@@ -158,12 +159,12 @@ export function MarkdownBlocks({
               );
             if (b.level === 3)
               return (
-                <h3 key={i} id={b.id} className="scroll-mt-24 mt-10 mb-3 text-xl font-semibold text-zinc-900">
+                <h3 key={i} id={b.id} className="mt-10 mb-3 text-xl font-semibold text-zinc-900">
                   <Inline text={b.text} />
                 </h3>
               );
             return (
-              <h4 key={i} id={b.id} className="scroll-mt-24 mt-8 mb-2 text-lg font-semibold text-zinc-900">
+              <h4 key={i} id={b.id} className="mt-8 mb-2 text-lg font-semibold text-zinc-900">
                 <Inline text={b.text} />
               </h4>
             );

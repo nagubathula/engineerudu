@@ -164,7 +164,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div>
               <h2 className="text-xl font-semibold text-ink">Want to keep learning?</h2>
               <p className="mt-1.5 text-sm text-zinc-600">
-                Read more posts or try our free interactive SQL courses in Tenglish.
+                Read more posts or try our free Python, SQL and Git courses in Tenglish.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">

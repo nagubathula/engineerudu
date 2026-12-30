@@ -103,151 +103,163 @@ export const blogPosts: BlogPost[] = [
     slug: "python-50-minute-daily-plan",
     title: "The 50-Minute Python Plan: Learn the Basics in 30 Days",
     excerpt:
-      "You do not need 6 hours a day or ten saved playlists. Here is a simple day-by-day plan to build strong Python basics in 30 days, with 50 minutes of practice a day and three small projects.",
+      "A day-by-day Python plan for beginners: one lesson, one task and one test for each of 30 days, linked to our free Tenglish course. Includes where to start, what to do when stuck, and how to recover missed days.",
     publishedAt: "2026-12-30",
-    readTime: "5 min read",
+    readTime: "8 min read",
     category: "Python & Study Plans",
     tags: ["Python", "Study Plan", "Beginners", "30 Days", "Projects", "Placements"],
     author: {
       name: "Engineerudu Editorial",
       role: "Study Plans & Career Guidance",
     },
-    content: `You saved ten Python playlists. You watch a new video every day. But when you open an empty file, you cannot write one line on your own. **That is not a talent problem, and it is not your college's fault. It is a planning problem.**
+    content: `You saved ten Python playlists. You watch a new video every day. But when you open an empty file, you cannot write one line on your own. **You do not need more videos. You need to know exactly what to do today, and how to check that you learned it.**
 
-You do not need 6 hours a day to fix it. You need **50 minutes, every day, for 30 days**, and most of that time has to go into typing code, not watching it.
+That is what this page gives you: 30 days, 50 minutes a day, with one lesson, one task and one test for each day. Every lesson is free in our [30 Days of Python course in Tenglish](/courses/7).
 
-> **Important:** This plan gives you strong Python basics and a few small projects. It does not make you an expert in a month, and it does not get you a job by itself. It is the first step. What you build after Day 30 matters more.
+> **Important:** This gives you strong Python basics and three small projects. It does not make you an expert in a month, and it does not get you a job by itself. What you keep building after Day 30 matters more.
 
-## How to use your 50 minutes
+## Start here
 
-| Time | What to do | Why |
-| :--- | :--- | :--- |
-| **10 min** | Rewrite yesterday's code from memory | If you cannot recall it, you have not learned it yet |
-| **15 min** | Learn one new topic from one source | One topic a day is enough |
-| **20 min** | Solve problems by typing code yourself | This is where the real learning happens |
-| **5 min** | Save your file and note one thing you got wrong | Your mistakes become your revision list |
+1. **Find your starting day** in the table below. Not everyone needs Day 1.
+2. **Set up Python once** using [Day 1](/courses/7#day-1). It covers Windows, Mac and using only a phone browser.
+3. **Fix one time slot** for 50 minutes, such as right after dinner. Same time every day.
 
-Three rules keep the plan working:
-
-- **One source only.** Pick one playlist or the [official Python tutorial](https://docs.python.org/3/tutorial/). Do not switch in the middle.
-- **No copy-paste.** Type every line, even the simple ones.
-- **Missed a day?** Continue from the same day tomorrow. Do not restart from Day 1.
-
-## Before Day 1: set up once
-
-1. Install Python from [python.org](https://www.python.org/downloads/). On Windows, turn on the option that adds Python to PATH.
-2. Install [VS Code](https://code.visualstudio.com/) and its Python extension.
-3. Create a folder called \`python-30-days\` and save one file per day: \`day01.py\`, \`day02.py\` and so on.
-
-No laptop right now? Use [Google Colab](https://colab.research.google.com/) in a browser until you get access to one.
-
-## Week 1: the basics (Days 1-7)
-
-| Day | Learn | Practise |
-| :--- | :--- | :--- |
-| 1 | \`print()\`, variables, comments | Print your name, branch and year |
-| 2 | Numbers, strings, \`input()\`, type conversion | Add two numbers typed by the user |
-| 3 | Operators and f-strings | Simple interest and percentage calculator |
-| 4 | \`if\`, \`elif\`, \`else\` | Marks to grade |
-| 5 | \`for\` loops and \`range()\` | Multiplication table, sum of 1 to N |
-| 6 | \`while\`, \`break\`, \`continue\` | Number guessing game |
-| 7 | **No new topic** | Rewrite Days 1-6 without looking |
-
-By Day 7 you should be able to write this without help:
-
-\`\`\`python
-marks = int(input("Enter your marks: "))
-
-if marks >= 75:
-    print("Distinction")
-elif marks >= 40:
-    print("Pass")
-else:
-    print("Try again")
-\`\`\`
-
-## Week 2: collections and functions (Days 8-14)
-
-| Day | Learn | Practise |
-| :--- | :--- | :--- |
-| 8 | Lists and indexing | Largest and smallest number in a list |
-| 9 | List methods and slicing | Reverse a list, remove duplicates |
-| 10 | Strings in depth | Palindrome check, count vowels |
-| 11 | Tuples and sets | Common items in two lists |
-| 12 | Dictionaries | Count how often each word appears |
-| 13 | Functions, parameters, \`return\` | Turn your old programs into functions |
-| 14 | **No new topic** | Solve 5 old problems again from memory |
-
-The word counter is a good test, because it uses strings, loops, dictionaries and functions together:
-
-\`\`\`python
-def count_words(text):
-    counts = {}
-    for word in text.lower().split():
-        counts[word] = counts.get(word, 0) + 1
-    return counts
-
-print(count_words("code daily and code small"))
-# {'code': 2, 'daily': 1, 'and': 1, 'small': 1}
-\`\`\`
-
-## Week 3: writing real programs (Days 15-21)
-
-| Day | Learn | Practise |
-| :--- | :--- | :--- |
-| 15 | Reading error messages, \`try\` and \`except\` | Handle wrong input without crashing |
-| 16 | Reading and writing files | Save notes to a text file |
-| 17 | Modules: \`random\`, \`datetime\`, \`math\` | Dice roller, days left until your exam |
-| 18 | List comprehensions | Rewrite three old loops |
-| 19 | Classes and objects | A \`Student\` class with name and marks |
-| 20 | CSV and JSON files | Read a marks file and find the average |
-| 21 | **No new topic** | Rebuild any two programs from this week |
-
-> **Tip:** Read the last line of an error message first. It names the error. The lines above it show where it happened.
-
-## Week 4: build and publish (Days 22-30)
-
-| Day | Build |
+| Your situation | Start from |
 | :--- | :--- |
-| 22-24 | **Expense tracker:** add, view and total your expenses, saved in a file |
-| 25-27 | **Quiz app:** questions stored in JSON, with a score at the end |
-| 28-29 | **Your own idea:** solve one small problem from your college life |
-| 30 | Upload all three to GitHub, each with a short README |
+| Never written code | [Day 1](/courses/7#day-1) |
+| Studied C in first year, but forgot most of it | [Day 1](/courses/7#day-1), and do two days in one sitting if it feels easy |
+| Comfortable with \`if\` and loops in any language | Take the [Day 7 test](/courses/7#day-7). If you can write 3 of the 4 programs, start at [Day 8](/courses/7#day-8) |
+| Know lists, dictionaries and functions in Python | Take the [Day 14 test](/courses/7#day-14). If you pass, start at [Day 15](/courses/7#day-15) |
 
-Before you open a tutorial for a project, write the steps in plain English first. Then turn each step into code. Search only for the step where you are stuck.
+## What to do in your 50 minutes
 
-## Is Python really that small?
+| Time | What to do | How |
+| :--- | :--- | :--- |
+| **10 min** | Recall | Open an empty file. Rewrite yesterday's main program without looking |
+| **15 min** | Learn | Read today's lesson and type every example. Your output must match the one shown |
+| **20 min** | Practise | Do the practice questions. Try each one for at least 5 minutes before you see the answer |
+| **5 min** | Review | Write down one mistake you made today and what fixed it |
 
-The core language is small. Python has 35 reserved keywords, and as a beginner you will use only some of them every day. You can check the list yourself:
+Here is what that looks like on a real day, [Day 12: Dictionaries](/courses/7#day-12):
+
+- **0–10:** Rewrite yesterday's "first repeated number" program from memory. You forget \`set()\`, check it, and write it again.
+- **10–25:** Type the student dictionary, the \`.get()\` example and the letter counter. Change \`"banana"\` to your own name and guess the output before running it.
+- **25–45:** Write the word counter yourself. You get a \`KeyError\`. You read the last line, realise the key does not exist yet, and use \`.get(word, 0)\`.
+- **45–50:** Note: "New key needs a default value. Use \`.get()\`."
+
+That one \`KeyError\` taught you more than another video would have.
+
+## Week 1: Make the computer follow you (Days 1–7)
+
+**Goal:** write a small program that takes input, makes a decision and repeats something.
+
+| Day | Lesson | Build today | Done when you can |
+| :--- | :--- | :--- | :--- |
+| 1 | [Setup, print and variables](/courses/7#day-1) | Your introduction in one line | Swap two variables |
+| 2 | [Input and data types](/courses/7#day-2) | Age calculator | Explain why \`input()\` needs \`int()\` |
+| 3 | [Operators and f-strings](/courses/7#day-3) | Simple interest calculator | Say what \`17 % 5\` gives and why |
+| 4 | [Conditions](/courses/7#day-4) | Marks to grade | Explain why the order of conditions matters |
+| 5 | [for loops](/courses/7#day-5) | Sum, factorial, prime check | Draw the dry-run table for a sum |
+| 6 | [while loops](/courses/7#day-6) | Number guessing game | Choose between \`for\` and \`while\` |
+| 7 | [Test 1](/courses/7#day-7) | 4 programs without notes | Finish at least 3 of the 4 |
+
+**Where students get stuck: Day 5.** Loops look easy on screen and confusing in your own file. Do the dry run on paper. For every round, write the value of \`i\` and \`total\`. Almost all loop confusion ends there.
+
+## Week 2: Handle real data (Days 8–14)
+
+**Goal:** store many values, search them, and put your code into functions.
+
+| Day | Lesson | Build today | Done when you can |
+| :--- | :--- | :--- | :--- |
+| 8 | [Lists](/courses/7#day-8) | Largest and second largest | Find the largest without \`max()\` |
+| 9 | [Slicing and list methods](/courses/7#day-9) | Remove duplicates | Explain why \`b = a\` is not a copy |
+| 10 | [Strings](/courses/7#day-10) | Palindrome, vowels, anagram | Use \`split()\` and \`join()\` |
+| 11 | [Tuples and sets](/courses/7#day-11) | Common items in two lists | Choose between list, tuple and set |
+| 12 | [Dictionaries](/courses/7#day-12) | Word counter | Write the counting pattern from memory |
+| 13 | [Functions](/courses/7#day-13) | Grade and average functions | Show the difference between \`print\` and \`return\` |
+| 14 | [Test 2](/courses/7#day-14) | Class report, Two Sum | Finish at least 2 of the 3 programs |
+
+**Where students get stuck: Day 13.** If a function shows \`None\`, you printed inside it and did not return anything:
 
 \`\`\`python
-import keyword
-print(len(keyword.kwlist))
+def add(a, b):
+    print(a + b)      # shows the answer, but gives nothing back
+
+result = add(10, 20)
+print(result)         # None
 \`\`\`
 
-But keywords are not the whole language. Built-in functions, libraries and problem solving take longer, and they come only with practice. **The syntax is easy. Using it on your own is the actual skill.**
+Change \`print\` to \`return\` inside the function and it works. Calculate inside, print outside.
 
-## Check yourself on Day 30
+## Week 3: Write programs that do not break (Days 15–21)
 
-You are ready to move on if you can do these without a tutorial:
+**Goal:** read errors calmly, save data in files, and handle wrong input.
 
-- Write a function that takes a list and returns a result
-- Read data from a file and process it
-- Fix an error by reading its message
-- Explain every line of your three projects
+| Day | Lesson | Build today | Done when you can |
+| :--- | :--- | :--- | :--- |
+| 15 | [Errors and debugging](/courses/7#day-15) | Division that never crashes | Explain an error from its last line |
+| 16 | [Files](/courses/7#day-16) | Diary program | Say what \`"w"\` does to an old file |
+| 17 | [Modules](/courses/7#day-17) | Dice, exam countdown | Import a module and use it |
+| 18 | [Comprehensions and sorting](/courses/7#day-18) | Rank students by marks | Rewrite 3 old loops in one line |
+| 19 | [Classes and objects](/courses/7#day-19) | Bank account class | Explain \`self\` in one sentence |
+| 20 | [CSV and JSON](/courses/7#day-20) | Branch-wise average | Read a CSV and calculate from it |
+| 21 | [Test 3](/courses/7#day-21) | Log analyzer, safe report | Handle bad data without a crash |
 
-If one of them is hard, spend a few more days on it. Finishing late is fine. Skipping it is not.
+**Where students get stuck: Day 19.** Classes may not be fully clear on the first day. That is normal. Learn the basic example, move on, and come back after your projects.
 
-## What to do after 30 days
+## Week 4: Build things that are yours (Days 22–30)
 
-Pick **one** direction, not all of them:
+**Goal:** three working projects that you can explain line by line.
 
-- **Placements:** practise problem solving in Python and learn SQL
-- **Data:** learn SQL, then pandas
-- **Web development:** learn Flask or Django and build one full project
-- **ECE and IoT:** try MicroPython on a [Raspberry Pi Pico](/blog/5-raspberry-pi-pico-github-projects-for-your-resume)
+| Days | Project | What it proves |
+| :--- | :--- | :--- |
+| [22](/courses/7#day-22), [23](/courses/7#day-23), [24](/courses/7#day-24) | **Expense tracker:** add, view and total expenses | You can use functions and save data in CSV |
+| [25](/courses/7#day-25), [26](/courses/7#day-26), [27](/courses/7#day-27) | **Quiz app:** questions from your own semester subject | You can use JSON and check user input |
+| [28](/courses/7#day-28), [29](/courses/7#day-29) | **Your own idea:** no code is given for this one | You can build without a tutorial |
+| [30](/courses/7#day-30) | Upload to GitHub with a README for each | Others can see and run your work |
 
-> **Next:** Learn to publish your projects with [15 Days of Git & GitHub](/courses/6), start [30 Days of SQL in Tenglish](/courses/4), or follow [The 90-Day Placement Survival Plan](/blog/90-day-placement-survival-plan).`,
+The course gives you full code for the first two. **Add at least one feature of your own to each.** Without that, it is our project, not yours.
+
+Not sure what to build on Day 28? Try an attendance calculator that tells you how many more classes you need for 75%. Every college student understands that problem.
+
+## When you are stuck, follow this order
+
+1. **Read the last line of the error.** It names the problem. (2 minutes)
+2. **Print your variables** just before the line that fails. One of them is not what you think. (5 minutes)
+3. **Search the exact error line.** (5 minutes)
+4. **Then ask** a friend or an AI tool. Do not ask "fix this". Ask **"why did this happen?"**, then close the chat and fix it yourself.
+
+If AI writes the program, you finish the day but learn nothing. Our guide to [free AI coding tools](/blog/free-ai-coding-tools-smart-stack) lists good options for when you do need help.
+
+## When life breaks the plan
+
+- **Missed one day:** continue from the same lesson tomorrow. Do not do two days to catch up.
+- **Missed a week:** redo the last test (Day 7, 14 or 21), then continue.
+- **Internal exams:** do only the 10-minute recall every day. It keeps the habit alive.
+- **Failed a test:** repeat only the days you could not do. Finishing in 40 days with clear basics is better than 30 days with gaps.
+
+## Common questions
+
+**I only have a phone. Can I start?** Yes. Use [Google Colab](https://colab.research.google.com/) in the browser for Weeks 1 to 3. For the Week 4 projects, use a lab or library computer if you can.
+
+**Do I need to be good at maths?** No. School-level arithmetic is enough for this plan.
+
+**Should I learn C or Java first?** If your college is teaching one now, keep it for exams. You can still do this plan alongside it.
+
+**Will I get a certificate?** No. You will have three projects on GitHub that you can explain, which is what an interviewer can actually ask you about.
+
+## After Day 30
+
+Pick **one** direction and stay with it:
+
+- **Placements:** solve 2 problems a day in Python and start [30 Days of SQL in Tenglish](/courses/4). Then follow [The 90-Day Placement Survival Plan](/blog/90-day-placement-survival-plan).
+- **Data:** learn SQL first, then pandas.
+- **Web development:** learn Flask or Django and build one complete project.
+- **ECE and IoT:** try MicroPython with these [Raspberry Pi Pico projects](/blog/5-raspberry-pi-pico-github-projects-for-your-resume).
+
+New to GitHub? Do [15 Days of Git & GitHub](/courses/6) next.
+
+> **Next:** Do not save this for later. Open [Day 1 of the Python course](/courses/7#day-1), set a 50-minute timer and write your first program today.`,
   },
   {
     slug: "free-ai-coding-tools-smart-stack",
@@ -340,7 +352,7 @@ Verification: [How to test that it worked — command, input, or expected UI sta
 | **Git-Integrated CLI** | Aider | [aider.chat](https://aider.chat) |
 | **Local Open Models** | Ollama | [ollama.com](https://ollama.com) |
 
-> **Next:** Once your free coding setup is ready, explore more [Free Student Tools](/resources/free/students) using your college ID, start [30 Days of SQL in Tenglish](/courses/4), learn clean repo workflows in [15 Days of Git & GitHub](/courses/6), or follow [The 90-Day Placement Survival Plan](/blog/90-day-placement-survival-plan).`,
+> **Next:** Once your free coding setup is ready, explore more [Free Student Tools](/resources/free/students) using your college ID, start [30 Days of Python](/courses/7) or [30 Days of SQL in Tenglish](/courses/4), learn clean repo workflows in [15 Days of Git & GitHub](/courses/6), or follow [The 90-Day Placement Survival Plan](/blog/90-day-placement-survival-plan).`,
   },
   {
     slug: "90-day-placement-survival-plan",
@@ -376,7 +388,7 @@ The biggest mistake panicked final-year students make is trying to learn Python,
 Almost every fresher technical round — whether software, data, QA, or backend — tests basic problem-solving and database queries.
 
 ### Weeks 1–2 (Days 1–14): Language fundamentals + basic SQL
-- **Coding language:** Variables, loops, functions, lists/arrays, dictionaries/hash maps, and string manipulation. Solve 2–3 small problems every day instead of watching 4-hour crash courses.
+- **Coding language:** Variables, loops, functions, lists/arrays, dictionaries/hash maps, and string manipulation. Solve 2–3 small problems every day instead of watching 4-hour crash courses. For Python, follow our free [30 Days of Python in Tenglish](/courses/7) with the [50-minute daily plan](/blog/python-50-minute-daily-plan).
 - **SQL basics:** Start with \`SELECT\`, \`WHERE\`, \`ORDER BY\`, \`LIMIT\`, and aggregate functions (\`COUNT\`, \`SUM\`, \`AVG\`). Follow our free [30 Days of SQL in Tenglish](/courses/4) guide and run every query directly in the browser playground.
 
 ### Weeks 3–4 (Days 15–30): Problem solving + real SQL queries
@@ -384,7 +396,7 @@ Almost every fresher technical round — whether software, data, QA, or backend 
 - **SQL depth:** Master \`GROUP BY\`, \`HAVING\`, \`INNER/LEFT JOIN\`, subqueries, \`CASE WHEN\`, and introductory window functions (\`ROW_NUMBER\`, \`RANK\`). Use [Advanced SQL — 20 Days](/courses/5) when you are ready to level up past basic \`SELECT\` queries.
 
 ### Free Month 1 resources
-- **Python:** [CS50P — Harvard Python Course](https://cs50.harvard.edu/python/), [LearnPython.org](https://www.learnpython.org/), and the [Official Python Tutorial](https://docs.python.org/3/tutorial/)
+- **Python:** [30 Days of Python in Tenglish](/courses/7), [CS50P — Harvard Python Course](https://cs50.harvard.edu/python/), [LearnPython.org](https://www.learnpython.org/), and the [Official Python Tutorial](https://docs.python.org/3/tutorial/)
 - **Java:** [University of Helsinki Java MOOC](https://java-programming.mooc.fi/) and the [Dev.java Official Learn Track](https://dev.java/learn/)
 - **Coding practice:** [NeetCode Practice Roadmap](https://neetcode.io/practice), [LeetCode Problemset](https://leetcode.com/problemset/), and [HackerRank Python](https://www.hackerrank.com/domains/python)
 - **SQL:** [30 Days of SQL in Tenglish](/courses/4), [Advanced SQL — 20 Days](/courses/5), [SQLBolt](https://sqlbolt.com/), [LeetCode SQL 50](https://leetcode.com/studyplan/top-sql-50/), and [DB Fiddle](https://www.db-fiddle.com/)
@@ -470,6 +482,7 @@ You do not need 12-hour marathons that burn you out in four days. Three to four 
 
 | Category | Resource | Best Used For |
 | :--- | :--- | :--- |
+| **Python** | [30 Days of Python in Tenglish](/courses/7) | Learning Python from zero with daily practice and 3 projects |
 | **Python** | [CS50P — Harvard Python Course](https://cs50.harvard.edu/python/) | Structured Python basics and hands-on problem sets |
 | **Python** | [LearnPython.org](https://www.learnpython.org/) | Interactive browser lessons for quick syntax practice |
 | **Python** | [Official Python Tutorial](https://docs.python.org/3/tutorial/) | Clean reference for standard library and core concepts |

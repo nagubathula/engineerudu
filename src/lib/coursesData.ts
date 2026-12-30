@@ -32,11 +32,43 @@ export interface Course {
   level: string;
   days: number;
   badge?: string;
-  icon?: "database" | "git";
+  icon?: "database" | "git" | "python";
   modules: CourseModule[];
 }
 
 export const coursesData: Course[] = [
+  {
+    id: 7,
+    title: "Python",
+    description:
+      "Learn Python from zero in simple Tenglish, 50 minutes a day. Every lesson has examples with output, common mistakes and practice with answers, and you finish with 3 projects on GitHub.",
+    duration: "25 hours",
+    level: "Beginner",
+    days: 30,
+    badge: "New",
+    icon: "python",
+    modules: [
+      {
+        id: "python-m1",
+        title: "30 Days of Python",
+        lessons: [
+          {
+            id: "python-m1-l1",
+            title: "30 Days of Python",
+            duration: "30 Days",
+            overview:
+              "Complete 30-day Python course in simple Tenglish: variables, conditions, loops, lists, dictionaries, functions, files, classes, CSV and JSON, and 3 projects.",
+            overviewUrl: "/courses/python/30_days_python_tenglish.md",
+            resources: [
+              { name: "50-Minute Daily Plan (Blog)", url: "/blog/python-50-minute-daily-plan" },
+              { name: "Google Colab (Run code in browser)", url: "https://colab.research.google.com/" },
+              { name: "Official Python Tutorial", url: "https://docs.python.org/3/tutorial/" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
   {
     id: 4,
     title: "SQL & Relational Databases",

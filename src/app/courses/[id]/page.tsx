@@ -155,6 +155,21 @@ export default function CoursePlayerPage({ params }: { params: Promise<{ id: str
     };
   }, [blocks, headings]);
 
+  // Open links like /courses/7#day-12 (or any heading id) at the right place once content has loaded
+  useEffect(() => {
+    if (!blocks.length) return;
+    const jump = () => {
+      const hash = window.location.hash.slice(1);
+      if (!hash) return;
+      const num = hash.match(/^day-(\d+)$/)?.[1];
+      const target = num ? headings.find((h) => dayMap.get(h.id)?.num === num)?.id : hash;
+      if (target) document.getElementById(target)?.scrollIntoView({ block: "start" });
+    };
+    jump();
+    window.addEventListener("hashchange", jump);
+    return () => window.removeEventListener("hashchange", jump);
+  }, [blocks, headings, dayMap]);
+
   // Which day (H2) is the reader currently in, and its sub-sections (H3)
   const { currentDay, subHeadings } = useMemo(() => {
     const idx = headings.findIndex((h) => h.id === activeId);
