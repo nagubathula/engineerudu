@@ -42,7 +42,7 @@ export const coursesData: Course[] = [
     title: "Python",
     description:
       "Learn Python from zero in simple Tenglish, 50 minutes a day. Every lesson has examples with output, common mistakes and practice with answers, and you finish with 3 projects on GitHub.",
-    duration: "25 hours",
+    duration: "25-35 hours",
     level: "Beginner",
     days: 30,
     badge: "New",
