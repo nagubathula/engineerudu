@@ -100,6 +100,156 @@ const picoProjects: BlogProject[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "python-50-minute-daily-plan",
+    title: "The 50-Minute Python Plan: Learn the Basics in 30 Days",
+    excerpt:
+      "You do not need 6 hours a day or ten saved playlists. Here is a simple day-by-day plan to build strong Python basics in 30 days, with 50 minutes of practice a day and three small projects.",
+    publishedAt: "2026-12-30",
+    readTime: "5 min read",
+    category: "Python & Study Plans",
+    tags: ["Python", "Study Plan", "Beginners", "30 Days", "Projects", "Placements"],
+    author: {
+      name: "Engineerudu Editorial",
+      role: "Study Plans & Career Guidance",
+    },
+    content: `You saved ten Python playlists. You watch a new video every day. But when you open an empty file, you cannot write one line on your own. **That is not a talent problem, and it is not your college's fault. It is a planning problem.**
+
+You do not need 6 hours a day to fix it. You need **50 minutes, every day, for 30 days**, and most of that time has to go into typing code, not watching it.
+
+> **Important:** This plan gives you strong Python basics and a few small projects. It does not make you an expert in a month, and it does not get you a job by itself. It is the first step. What you build after Day 30 matters more.
+
+## How to use your 50 minutes
+
+| Time | What to do | Why |
+| :--- | :--- | :--- |
+| **10 min** | Rewrite yesterday's code from memory | If you cannot recall it, you have not learned it yet |
+| **15 min** | Learn one new topic from one source | One topic a day is enough |
+| **20 min** | Solve problems by typing code yourself | This is where the real learning happens |
+| **5 min** | Save your file and note one thing you got wrong | Your mistakes become your revision list |
+
+Three rules keep the plan working:
+
+- **One source only.** Pick one playlist or the [official Python tutorial](https://docs.python.org/3/tutorial/). Do not switch in the middle.
+- **No copy-paste.** Type every line, even the simple ones.
+- **Missed a day?** Continue from the same day tomorrow. Do not restart from Day 1.
+
+## Before Day 1: set up once
+
+1. Install Python from [python.org](https://www.python.org/downloads/). On Windows, turn on the option that adds Python to PATH.
+2. Install [VS Code](https://code.visualstudio.com/) and its Python extension.
+3. Create a folder called \`python-30-days\` and save one file per day: \`day01.py\`, \`day02.py\` and so on.
+
+No laptop right now? Use [Google Colab](https://colab.research.google.com/) in a browser until you get access to one.
+
+## Week 1: the basics (Days 1-7)
+
+| Day | Learn | Practise |
+| :--- | :--- | :--- |
+| 1 | \`print()\`, variables, comments | Print your name, branch and year |
+| 2 | Numbers, strings, \`input()\`, type conversion | Add two numbers typed by the user |
+| 3 | Operators and f-strings | Simple interest and percentage calculator |
+| 4 | \`if\`, \`elif\`, \`else\` | Marks to grade |
+| 5 | \`for\` loops and \`range()\` | Multiplication table, sum of 1 to N |
+| 6 | \`while\`, \`break\`, \`continue\` | Number guessing game |
+| 7 | **No new topic** | Rewrite Days 1-6 without looking |
+
+By Day 7 you should be able to write this without help:
+
+\`\`\`python
+marks = int(input("Enter your marks: "))
+
+if marks >= 75:
+    print("Distinction")
+elif marks >= 40:
+    print("Pass")
+else:
+    print("Try again")
+\`\`\`
+
+## Week 2: collections and functions (Days 8-14)
+
+| Day | Learn | Practise |
+| :--- | :--- | :--- |
+| 8 | Lists and indexing | Largest and smallest number in a list |
+| 9 | List methods and slicing | Reverse a list, remove duplicates |
+| 10 | Strings in depth | Palindrome check, count vowels |
+| 11 | Tuples and sets | Common items in two lists |
+| 12 | Dictionaries | Count how often each word appears |
+| 13 | Functions, parameters, \`return\` | Turn your old programs into functions |
+| 14 | **No new topic** | Solve 5 old problems again from memory |
+
+The word counter is a good test, because it uses strings, loops, dictionaries and functions together:
+
+\`\`\`python
+def count_words(text):
+    counts = {}
+    for word in text.lower().split():
+        counts[word] = counts.get(word, 0) + 1
+    return counts
+
+print(count_words("code daily and code small"))
+# {'code': 2, 'daily': 1, 'and': 1, 'small': 1}
+\`\`\`
+
+## Week 3: writing real programs (Days 15-21)
+
+| Day | Learn | Practise |
+| :--- | :--- | :--- |
+| 15 | Reading error messages, \`try\` and \`except\` | Handle wrong input without crashing |
+| 16 | Reading and writing files | Save notes to a text file |
+| 17 | Modules: \`random\`, \`datetime\`, \`math\` | Dice roller, days left until your exam |
+| 18 | List comprehensions | Rewrite three old loops |
+| 19 | Classes and objects | A \`Student\` class with name and marks |
+| 20 | CSV and JSON files | Read a marks file and find the average |
+| 21 | **No new topic** | Rebuild any two programs from this week |
+
+> **Tip:** Read the last line of an error message first. It names the error. The lines above it show where it happened.
+
+## Week 4: build and publish (Days 22-30)
+
+| Day | Build |
+| :--- | :--- |
+| 22-24 | **Expense tracker:** add, view and total your expenses, saved in a file |
+| 25-27 | **Quiz app:** questions stored in JSON, with a score at the end |
+| 28-29 | **Your own idea:** solve one small problem from your college life |
+| 30 | Upload all three to GitHub, each with a short README |
+
+Before you open a tutorial for a project, write the steps in plain English first. Then turn each step into code. Search only for the step where you are stuck.
+
+## Is Python really that small?
+
+The core language is small. Python has 35 reserved keywords, and as a beginner you will use only some of them every day. You can check the list yourself:
+
+\`\`\`python
+import keyword
+print(len(keyword.kwlist))
+\`\`\`
+
+But keywords are not the whole language. Built-in functions, libraries and problem solving take longer, and they come only with practice. **The syntax is easy. Using it on your own is the actual skill.**
+
+## Check yourself on Day 30
+
+You are ready to move on if you can do these without a tutorial:
+
+- Write a function that takes a list and returns a result
+- Read data from a file and process it
+- Fix an error by reading its message
+- Explain every line of your three projects
+
+If one of them is hard, spend a few more days on it. Finishing late is fine. Skipping it is not.
+
+## What to do after 30 days
+
+Pick **one** direction, not all of them:
+
+- **Placements:** practise problem solving in Python and learn SQL
+- **Data:** learn SQL, then pandas
+- **Web development:** learn Flask or Django and build one full project
+- **ECE and IoT:** try MicroPython on a [Raspberry Pi Pico](/blog/5-raspberry-pi-pico-github-projects-for-your-resume)
+
+> **Next:** Learn to publish your projects with [15 Days of Git & GitHub](/courses/6), start [30 Days of SQL in Tenglish](/courses/4), or follow [The 90-Day Placement Survival Plan](/blog/90-day-placement-survival-plan).`,
+  },
+  {
     slug: "free-ai-coding-tools-smart-stack",
     title: "Stop Paying for Every AI Coding Task: The Best Free AI Coding Tools & Smart Workflow",
     excerpt:
