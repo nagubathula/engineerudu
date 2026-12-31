@@ -121,15 +121,15 @@ That is what this page gives you: 30 days, 50 minutes a day, with one lesson, on
 ## Start here
 
 1. **Find your starting day** in the table below. Not everyone needs Day 1.
-2. **Set up Python once** using [Day 1](/courses/7#day-1). It covers Windows, Mac and using only a phone browser.
+2. **Set up Python once** using [Day 1](/courses/7/day-1). It covers Windows, Mac and using only a phone browser.
 3. **Fix one time slot** for 50 minutes, such as right after dinner. Same time every day.
 
 | Your situation | Start from |
 | :--- | :--- |
-| Never written code | [Day 1](/courses/7#day-1) |
-| Studied C in first year, but forgot most of it | [Day 1](/courses/7#day-1), and do two days in one sitting if it feels easy |
-| Comfortable with \`if\` and loops in any language | Take the [Day 7 test](/courses/7#day-7). If you can write 3 of the 4 programs, start at [Day 8](/courses/7#day-8) |
-| Know lists, dictionaries and functions in Python | Take the [Day 14 test](/courses/7#day-14). If you pass, start at [Day 15](/courses/7#day-15) |
+| Never written code | [Day 1](/courses/7/day-1) |
+| Studied C in first year, but forgot most of it | [Day 1](/courses/7/day-1), and do two days in one sitting if it feels easy |
+| Comfortable with \`if\` and loops in any language | Take the [Day 7 test](/courses/7/day-7). If you can write 3 of the 4 programs, start at [Day 8](/courses/7/day-8) |
+| Know lists, dictionaries and functions in Python | Take the [Day 14 test](/courses/7/day-14). If you pass, start at [Day 15](/courses/7/day-15) |
 
 ## What to do in your 50 minutes
 
@@ -140,7 +140,7 @@ That is what this page gives you: 30 days, 50 minutes a day, with one lesson, on
 | **20 min** | Practise | Do the practice questions. Try each one for at least 5 minutes before you see the answer |
 | **5 min** | Review | Write down one mistake you made today and what fixed it |
 
-Here is what that looks like on a real day, [Day 12: Dictionaries](/courses/7#day-12):
+Here is what that looks like on a real day, [Day 12: Dictionaries](/courses/7/day-12):
 
 - **0–10:** Rewrite yesterday's "first repeated number" program from memory. You forget \`set()\`, check it, and write it again.
 - **10–25:** Type the student dictionary, the \`.get()\` example and the letter counter. Change \`"banana"\` to your own name and guess the output before running it.
@@ -155,23 +155,23 @@ That one \`KeyError\` taught you more than another video would have.
 
 | Day | Lesson | Build today | Done when you can |
 | :--- | :--- | :--- | :--- |
-| 1 | [Setup, print and variables](/courses/7#day-1) | Your introduction in one line | Swap two variables |
-| 2 | [Input and data types](/courses/7#day-2) | Age calculator | Explain why \`input()\` needs \`int()\` |
-| 3 | [Operators and f-strings](/courses/7#day-3) | Simple interest calculator | Say what \`17 % 5\` gives and why |
-| 4 | [Conditions](/courses/7#day-4) | Marks to grade | Explain why the order of conditions matters |
-| 5 | [for loops](/courses/7#day-5) | Sum, factorial, prime check | Draw the dry-run table for a sum |
-| 6 | [while loops](/courses/7#day-6) | Number guessing game | Choose between \`for\` and \`while\` |
-| 7 | [Test 1](/courses/7#day-7) | 4 programs without notes | Finish at least 3 of the 4 |
+| 1 | [Setup, print and variables](/courses/7/day-1) | Your introduction in one line | Swap two variables |
+| 2 | [Input and data types](/courses/7/day-2) | Age calculator | Explain why \`input()\` needs \`int()\` |
+| 3 | [Operators and f-strings](/courses/7/day-3) | Simple interest calculator | Say what \`17 % 5\` gives and why |
+| 4 | [Conditions](/courses/7/day-4) | Marks to grade | Explain why the order of conditions matters |
+| 5 | [for loops](/courses/7/day-5) | Sum, factorial, prime check | Draw the dry-run table for a sum |
+| 6 | [while loops](/courses/7/day-6) | Number guessing game | Choose between \`for\` and \`while\` |
+| 7 | [Test 1](/courses/7/day-7) | 4 programs without notes | Finish at least 3 of the 4 |
 
 ### Week 1, day by day
 
-- [Day 1](/courses/7#day-1): **Setup, print, variables.** Learn: install Python, run one file, store your name in a variable. Practise: swap two variables, then print three lines with one \`print()\`. Watch out: a \`NameError\` usually means missing quotes or a spelling mistake.
-- [Day 2](/courses/7#day-2): **Input and types.** Learn: \`int\`, \`float\`, \`str\` and why \`input()\` always gives text. Practise: age calculator, average of two decimals, marks percentage. Watch out: \`"10" + "20"\` gives \`1020\`, not 30.
-- [Day 3](/courses/7#day-3): **Operators and f-strings.** Learn: \`//\`, \`%\` and \`:.2f\`. Practise: simple interest, seconds to minutes, how many ₹500 and ₹100 notes make an amount. Watch out: \`=\` stores a value, \`==\` compares two values.
-- [Day 4](/courses/7#day-4): **Conditions.** Learn: \`if\`, \`elif\`, \`else\`, \`and\`, \`or\`. Practise: largest of three numbers, leap year, ticket price by age. Watch out: \`if answer == "yes" or "y"\` is always true. The lesson shows why.
-- [Day 5](/courses/7#day-5): **for loops.** Learn: \`range()\` and the sum pattern. Practise: factorial, prime check, one star pattern. Watch out: \`range(1, 5)\` stops at 4. Draw at least one dry-run table today.
-- [Day 6](/courses/7#day-6): **while loops.** Learn: \`while\`, \`break\`, \`continue\`. Practise: reverse a number, count its digits, build the guessing game. Watch out: if nothing changes inside the loop, it never stops. Press Ctrl + C.
-- [Day 7](/courses/7#day-7): **Test 1.** 10 minutes of quick questions, 30 minutes for four programs, 10 minutes to fix your weakest topic. Bonus: the calculator that uses everything from this week.
+- [Day 1](/courses/7/day-1): **Setup, print, variables.** Learn: install Python, run one file, store your name in a variable. Practise: swap two variables, then print three lines with one \`print()\`. Watch out: a \`NameError\` usually means missing quotes or a spelling mistake.
+- [Day 2](/courses/7/day-2): **Input and types.** Learn: \`int\`, \`float\`, \`str\` and why \`input()\` always gives text. Practise: age calculator, average of two decimals, marks percentage. Watch out: \`"10" + "20"\` gives \`1020\`, not 30.
+- [Day 3](/courses/7/day-3): **Operators and f-strings.** Learn: \`//\`, \`%\` and \`:.2f\`. Practise: simple interest, seconds to minutes, how many ₹500 and ₹100 notes make an amount. Watch out: \`=\` stores a value, \`==\` compares two values.
+- [Day 4](/courses/7/day-4): **Conditions.** Learn: \`if\`, \`elif\`, \`else\`, \`and\`, \`or\`. Practise: largest of three numbers, leap year, ticket price by age. Watch out: \`if answer == "yes" or "y"\` is always true. The lesson shows why.
+- [Day 5](/courses/7/day-5): **for loops.** Learn: \`range()\` and the sum pattern. Practise: factorial, prime check, one star pattern. Watch out: \`range(1, 5)\` stops at 4. Draw at least one dry-run table today.
+- [Day 6](/courses/7/day-6): **while loops.** Learn: \`while\`, \`break\`, \`continue\`. Practise: reverse a number, count its digits, build the guessing game. Watch out: if nothing changes inside the loop, it never stops. Press Ctrl + C.
+- [Day 7](/courses/7/day-7): **Test 1.** 10 minutes of quick questions, 30 minutes for four programs, 10 minutes to fix your weakest topic. Bonus: the calculator that uses everything from this week.
 
 **Where students get stuck: Day 5.** Loops look easy on screen and confusing in your own file. Do the dry run on paper. For every round, write the value of \`i\` and \`total\`. Almost all loop confusion ends there.
 
@@ -181,23 +181,23 @@ That one \`KeyError\` taught you more than another video would have.
 
 | Day | Lesson | Build today | Done when you can |
 | :--- | :--- | :--- | :--- |
-| 8 | [Lists](/courses/7#day-8) | Largest and second largest | Find the largest without \`max()\` |
-| 9 | [Slicing and list methods](/courses/7#day-9) | Remove duplicates | Explain why \`b = a\` is not a copy |
-| 10 | [Strings](/courses/7#day-10) | Palindrome, vowels, anagram | Use \`split()\` and \`join()\` |
-| 11 | [Tuples and sets](/courses/7#day-11) | Common items in two lists | Choose between list, tuple and set |
-| 12 | [Dictionaries](/courses/7#day-12) | Word counter | Write the counting pattern from memory |
-| 13 | [Functions](/courses/7#day-13) | Grade and average functions | Show the difference between \`print\` and \`return\` |
-| 14 | [Test 2](/courses/7#day-14) | Class report, Two Sum | Finish at least 2 of the 3 programs |
+| 8 | [Lists](/courses/7/day-8) | Largest and second largest | Find the largest without \`max()\` |
+| 9 | [Slicing and list methods](/courses/7/day-9) | Remove duplicates | Explain why \`b = a\` is not a copy |
+| 10 | [Strings](/courses/7/day-10) | Palindrome, vowels, anagram | Use \`split()\` and \`join()\` |
+| 11 | [Tuples and sets](/courses/7/day-11) | Common items in two lists | Choose between list, tuple and set |
+| 12 | [Dictionaries](/courses/7/day-12) | Word counter | Write the counting pattern from memory |
+| 13 | [Functions](/courses/7/day-13) | Grade and average functions | Show the difference between \`print\` and \`return\` |
+| 14 | [Test 2](/courses/7/day-14) | Class report, Two Sum | Finish at least 2 of the 3 programs |
 
 ### Week 2, day by day
 
-- [Day 8](/courses/7#day-8): **Lists.** Learn: index, \`append\`, looping over a list. Practise: largest without \`max()\`, second largest, split even and odd numbers. Watch out: a list of 4 items ends at index 3.
-- [Day 9](/courses/7#day-9): **Slicing and sorting.** Learn: \`[1:4]\`, \`[::-1]\`, \`sorted()\` and how bubble sort works inside. Practise: top 3 marks, rotate a list, move zeros to the end. Watch out: never remove items from a list while looping over it.
-- [Day 10](/courses/7#day-10): **Strings.** Learn: \`strip\`, \`lower\`, \`split\`, \`join\`. Practise: count vowels, longest word, anagram check, password checker. Watch out: string methods return a new string, so save the result.
-- [Day 11](/courses/7#day-11): **Tuples and sets.** Learn: when data should not change, and how sets remove duplicates. Practise: common items, first repeated number, attendance across two days. Watch out: \`{}\` is an empty dictionary, not an empty set.
-- [Day 12](/courses/7#day-12): **Dictionaries.** Learn: keys, \`.get()\`, \`.items()\`. Practise: word counter, top scorer, group students by branch. Watch out: a missing key gives \`KeyError\`. This is the most useful day of the week, so take a second day if you need it.
-- [Day 13](/courses/7#day-13): **Functions.** Learn: \`def\`, parameters, \`return\`. Practise: grade, vowel count and average functions, then split one old program into functions. Watch out: \`print\` shows a value, \`return\` gives it back.
-- [Day 14](/courses/7#day-14): **Test 2.** Guess the output of five short programs, then write the class report, Two Sum and first unique letter. Bonus: the shopping bill mini project.
+- [Day 8](/courses/7/day-8): **Lists.** Learn: index, \`append\`, looping over a list. Practise: largest without \`max()\`, second largest, split even and odd numbers. Watch out: a list of 4 items ends at index 3.
+- [Day 9](/courses/7/day-9): **Slicing and sorting.** Learn: \`[1:4]\`, \`[::-1]\`, \`sorted()\` and how bubble sort works inside. Practise: top 3 marks, rotate a list, move zeros to the end. Watch out: never remove items from a list while looping over it.
+- [Day 10](/courses/7/day-10): **Strings.** Learn: \`strip\`, \`lower\`, \`split\`, \`join\`. Practise: count vowels, longest word, anagram check, password checker. Watch out: string methods return a new string, so save the result.
+- [Day 11](/courses/7/day-11): **Tuples and sets.** Learn: when data should not change, and how sets remove duplicates. Practise: common items, first repeated number, attendance across two days. Watch out: \`{}\` is an empty dictionary, not an empty set.
+- [Day 12](/courses/7/day-12): **Dictionaries.** Learn: keys, \`.get()\`, \`.items()\`. Practise: word counter, top scorer, group students by branch. Watch out: a missing key gives \`KeyError\`. This is the most useful day of the week, so take a second day if you need it.
+- [Day 13](/courses/7/day-13): **Functions.** Learn: \`def\`, parameters, \`return\`. Practise: grade, vowel count and average functions, then split one old program into functions. Watch out: \`print\` shows a value, \`return\` gives it back.
+- [Day 14](/courses/7/day-14): **Test 2.** Guess the output of five short programs, then write the class report, Two Sum and first unique letter. Bonus: the shopping bill mini project.
 
 **Where students get stuck: Day 13.** If a function shows \`None\`, you printed inside it and did not return anything:
 
@@ -217,23 +217,23 @@ Change \`print\` to \`return\` inside the function and it works. Calculate insid
 
 | Day | Lesson | Build today | Done when you can |
 | :--- | :--- | :--- | :--- |
-| 15 | [Errors and debugging](/courses/7#day-15) | Division that never crashes | Explain an error from its last line |
-| 16 | [Files](/courses/7#day-16) | Diary program | Say what \`"w"\` does to an old file |
-| 17 | [Modules](/courses/7#day-17) | Dice, exam countdown | Import a module and use it |
-| 18 | [Comprehensions and sorting](/courses/7#day-18) | Rank students by marks | Rewrite 3 old loops in one line |
-| 19 | [Classes and objects](/courses/7#day-19) | Bank account class | Explain \`self\` in one sentence |
-| 20 | [CSV and JSON](/courses/7#day-20) | Branch-wise average | Read a CSV and calculate from it |
-| 21 | [Test 3](/courses/7#day-21) | Log analyzer, safe report | Handle bad data without a crash |
+| 15 | [Errors and debugging](/courses/7/day-15) | Division that never crashes | Explain an error from its last line |
+| 16 | [Files](/courses/7/day-16) | Diary program | Say what \`"w"\` does to an old file |
+| 17 | [Modules](/courses/7/day-17) | Dice, exam countdown | Import a module and use it |
+| 18 | [Comprehensions and sorting](/courses/7/day-18) | Rank students by marks | Rewrite 3 old loops in one line |
+| 19 | [Classes and objects](/courses/7/day-19) | Bank account class | Explain \`self\` in one sentence |
+| 20 | [CSV and JSON](/courses/7/day-20) | Branch-wise average | Read a CSV and calculate from it |
+| 21 | [Test 3](/courses/7/day-21) | Log analyzer, safe report | Handle bad data without a crash |
 
 ### Week 3, day by day
 
-- [Day 15](/courses/7#day-15): **Errors and debugging.** Learn: read a traceback from the bottom, \`try\` and \`except\`, and quick tests with \`assert\`. Practise: safe division, find a planted bug, skip bad values in a list. Watch out: an empty \`except:\` hides your own mistakes.
-- [Day 16](/courses/7#day-16): **Files.** Learn: \`open()\` with \`"r"\`, \`"w"\`, \`"a"\`. Practise: diary, count lines and words, write failed students to a new file. Watch out: \`"w"\` clears an old file the moment you open it.
-- [Day 17](/courses/7#day-17): **Modules.** Learn: \`random\`, \`datetime\`, \`Counter\`, \`pip\` and virtual environments. Practise: dice, days until your exam, a password maker. Watch out: do not name your own file \`random.py\`.
-- [Day 18](/courses/7#day-18): **Comprehensions and sorting.** Learn: \`[n * n for n in nums]\` and \`sorted(key=...)\`. Practise: filter marks, rank students with a tie-break. Watch out: if one line is hard to read, use a normal loop.
-- [Day 19](/courses/7#day-19): **Classes.** Learn: \`__init__\`, \`self\`, methods, inheritance. Practise: \`BankAccount\`, then the small library system. Watch out: "takes 0 positional arguments but 1 was given" usually means you forgot \`self\`.
-- [Day 20](/courses/7#day-20): **CSV and JSON.** Learn: \`csv.DictReader\`, \`json.load\`. Practise: branch-wise average, clean a file with missing marks, convert CSV to JSON. Watch out: every CSV value is text until you convert it.
-- [Day 21](/courses/7#day-21): **Test 3.** Log analyzer and safe marks report, then the study log mini project. Before you close the laptop, write the plan for tomorrow's expense tracker on paper.
+- [Day 15](/courses/7/day-15): **Errors and debugging.** Learn: read a traceback from the bottom, \`try\` and \`except\`, and quick tests with \`assert\`. Practise: safe division, find a planted bug, skip bad values in a list. Watch out: an empty \`except:\` hides your own mistakes.
+- [Day 16](/courses/7/day-16): **Files.** Learn: \`open()\` with \`"r"\`, \`"w"\`, \`"a"\`. Practise: diary, count lines and words, write failed students to a new file. Watch out: \`"w"\` clears an old file the moment you open it.
+- [Day 17](/courses/7/day-17): **Modules.** Learn: \`random\`, \`datetime\`, \`Counter\`, \`pip\` and virtual environments. Practise: dice, days until your exam, a password maker. Watch out: do not name your own file \`random.py\`.
+- [Day 18](/courses/7/day-18): **Comprehensions and sorting.** Learn: \`[n * n for n in nums]\` and \`sorted(key=...)\`. Practise: filter marks, rank students with a tie-break. Watch out: if one line is hard to read, use a normal loop.
+- [Day 19](/courses/7/day-19): **Classes.** Learn: \`__init__\`, \`self\`, methods, inheritance. Practise: \`BankAccount\`, then the small library system. Watch out: "takes 0 positional arguments but 1 was given" usually means you forgot \`self\`.
+- [Day 20](/courses/7/day-20): **CSV and JSON.** Learn: \`csv.DictReader\`, \`json.load\`. Practise: branch-wise average, clean a file with missing marks, convert CSV to JSON. Watch out: every CSV value is text until you convert it.
+- [Day 21](/courses/7/day-21): **Test 3.** Log analyzer and safe marks report, then the study log mini project. Before you close the laptop, write the plan for tomorrow's expense tracker on paper.
 
 **Where students get stuck: Day 19.** Classes may not be fully clear on the first day. That is normal. Learn the basic example, move on, and come back after your projects.
 
@@ -243,22 +243,22 @@ Change \`print\` to \`return\` inside the function and it works. Calculate insid
 
 | Days | Project | What it proves |
 | :--- | :--- | :--- |
-| [22](/courses/7#day-22), [23](/courses/7#day-23), [24](/courses/7#day-24) | **Expense tracker:** add, view and total expenses | You can use functions and save data in CSV |
-| [25](/courses/7#day-25), [26](/courses/7#day-26), [27](/courses/7#day-27) | **Quiz app:** questions from your own semester subject | You can use JSON and check user input |
-| [28](/courses/7#day-28), [29](/courses/7#day-29) | **Your own idea:** no code is given for this one | You can build without a tutorial |
-| [30](/courses/7#day-30) | Upload to GitHub with a README for each | Others can see and run your work |
+| [22](/courses/7/day-22), [23](/courses/7/day-23), [24](/courses/7/day-24) | **Expense tracker:** add, view and total expenses | You can use functions and save data in CSV |
+| [25](/courses/7/day-25), [26](/courses/7/day-26), [27](/courses/7/day-27) | **Quiz app:** questions from your own semester subject | You can use JSON and check user input |
+| [28](/courses/7/day-28), [29](/courses/7/day-29) | **Your own idea:** no code is given for this one | You can build without a tutorial |
+| [30](/courses/7/day-30) | Upload to GitHub with a README for each | Others can see and run your work |
 
 ### Week 4, day by day
 
-- [Day 22](/courses/7#day-22): **Expense tracker, part 1.** Build add, show and category totals using only a list. Test each function with an empty list, one item and repeated items.
-- [Day 23](/courses/7#day-23): **Expense tracker, part 2.** Save to CSV and load it back. Test: save, load, and check that the data is exactly the same.
-- [Day 24](/courses/7#day-24): **Expense tracker, part 3.** Add the menu and input checks. Type \`abc\` and \`-5\` as an amount. Then add one feature of your own, such as delete or a monthly view.
-- [Day 25](/courses/7#day-25): **Quiz app, part 1.** Write 10 questions from your own semester subject in JSON. This is also exam revision. Run the checker to catch wrong answer numbers.
-- [Day 26](/courses/7#day-26): **Quiz app, part 2.** Ask a question, reject invalid choices, return correct or wrong. Keep the checking logic in its own small function so you can test it.
-- [Day 27](/courses/7#day-27): **Quiz app, part 3.** Shuffle, show the score and list what to revise. Add one feature: best score, timer or topics. Give it to a friend and only watch.
-- [Day 28](/courses/7#day-28): **Your own project, plan and first version.** Write the idea in one sentence and work out one example on paper. Build only the main calculation today: no menu, no files.
-- [Day 29](/courses/7#day-29): **Your own project, finish.** Handle wrong input, use clear names, remove debug prints. Then explain the project aloud in one minute: problem, solution, how it works, hardest bug.
-- [Day 30](/courses/7#day-30): **Publish and review.** Write a README for each project and push all three to GitHub. Then answer the 12 interview questions in the lesson without looking.
+- [Day 22](/courses/7/day-22): **Expense tracker, part 1.** Build add, show and category totals using only a list. Test each function with an empty list, one item and repeated items.
+- [Day 23](/courses/7/day-23): **Expense tracker, part 2.** Save to CSV and load it back. Test: save, load, and check that the data is exactly the same.
+- [Day 24](/courses/7/day-24): **Expense tracker, part 3.** Add the menu and input checks. Type \`abc\` and \`-5\` as an amount. Then add one feature of your own, such as delete or a monthly view.
+- [Day 25](/courses/7/day-25): **Quiz app, part 1.** Write 10 questions from your own semester subject in JSON. This is also exam revision. Run the checker to catch wrong answer numbers.
+- [Day 26](/courses/7/day-26): **Quiz app, part 2.** Ask a question, reject invalid choices, return correct or wrong. Keep the checking logic in its own small function so you can test it.
+- [Day 27](/courses/7/day-27): **Quiz app, part 3.** Shuffle, show the score and list what to revise. Add one feature: best score, timer or topics. Give it to a friend and only watch.
+- [Day 28](/courses/7/day-28): **Your own project, plan and first version.** Write the idea in one sentence and work out one example on paper. Build only the main calculation today: no menu, no files.
+- [Day 29](/courses/7/day-29): **Your own project, finish.** Handle wrong input, use clear names, remove debug prints. Then explain the project aloud in one minute: problem, solution, how it works, hardest bug.
+- [Day 30](/courses/7/day-30): **Publish and review.** Write a README for each project and push all three to GitHub. Then answer the 12 interview questions in the lesson without looking.
 
 The course gives you full code for the first two. **Add at least one feature of your own to each.** Without that, it is our project, not yours.
 
@@ -302,7 +302,7 @@ Pick **one** direction and stay with it:
 
 New to GitHub? Do [15 Days of Git & GitHub](/courses/6) next.
 
-> **Next:** Do not save this for later. Open [Day 1 of the Python course](/courses/7#day-1), set a 50-minute timer and write your first program today.`,
+> **Next:** Do not save this for later. Open [Day 1 of the Python course](/courses/7/day-1), set a 50-minute timer and write your first program today.`,
   },
   {
     slug: "free-ai-coding-tools-smart-stack",

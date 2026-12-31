@@ -855,7 +855,7 @@ export async function runSql(code: string, blockId?: number): Promise<RunResult>
   let out = index >= 0 ? executeWithSetup(session, code, index, created) : execute(session, code);
   let note: string | undefined =
     created.length && !out.error
-      ? `Ran the set-up example above first (it creates ${[...new Set(created)].join(", ")}).`
+      ? `Ran an earlier set-up example first (it creates ${[...new Set(created)].join(", ")}).`
       : undefined;
 
   // An earlier block may have reshaped a table (e.g. re-created `students` with fewer columns).

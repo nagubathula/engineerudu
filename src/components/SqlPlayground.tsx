@@ -196,7 +196,7 @@ export default function SqlPlayground({ code }: { code: string }) {
                     resetPractice();
                     setResult(null);
                   }}
-                  title="Undo every change made to the practice data on this page"
+                  title="Undo every change made to the practice data in these lessons"
                   className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-zinc-200/70 hover:text-zinc-900"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Reset data

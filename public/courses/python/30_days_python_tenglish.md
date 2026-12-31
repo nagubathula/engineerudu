@@ -34,6 +34,16 @@
 > **Important:** Ee course tho Python basics strong avuthayi, 3 small projects ready avuthayi. Kani 30 days lo expert avvaru, idi okkate job teppinchadu. Idi first step matrame.
 
 
+# PHASE 1 — Python Basics
+
+
+## Day 1 — Setup, print() & Variables
+
+**Ivvala nerchukunedi:** Python install, first program, variables, comments, first error ni chadavadam.
+
+Ivvala Python install chesi, mana first program run cheddam.
+
+
 ### Mundu Mana Robo ni Kaluddam
 
 Ee course antha oka chinna robo tho nerchukuntam. Daani peru **Pai**.
@@ -59,16 +69,6 @@ Python lo code rayadam ante **Pai ki letter rayadam**. Anthe.
 | Function | Robo ki nerpina kotha pani |
 | Error | Robo help adagadam |
 | Bug | Mana letter lo tappu |
-
-
-# PHASE 1 — Python Basics
-
-
-## Day 1 — Setup, print() & Variables
-
-**Ivvala nerchukunedi:** Python install, first program, variables, comments, first error ni chadavadam.
-
-Ivvala Python install chesi, mana first program run cheddam.
 
 
 ### Chinna Pilladiki Cheppinattu
