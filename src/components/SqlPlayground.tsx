@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Check, CheckCircle2, Copy, Database, Loader2, Play, RotateCcw, Table2, Undo2 } from "lucide-react";
 import { highlightSql } from "@/components/sqlHighlight";
+import { Inline } from "@/components/Inline";
 import {
+  differenceFrom,
   isPracticeChanged,
   loadSql,
   onPracticeChange,
@@ -18,7 +20,17 @@ import {
 type Schema = Awaited<ReturnType<typeof practiceSchema>>;
 
 /** An editable, runnable SQL example. Runs on SQLite in the browser against the shared practice database. */
-export default function SqlPlayground({ code }: { code: string }) {
+export default function SqlPlayground({
+  code,
+  solution,
+  onSolved,
+}: {
+  code: string;
+  /** Homework answer. Adds a button that compares the student's result with it. */
+  solution?: string;
+  onSolved?: () => void;
+}) {
+  const [verdict, setVerdict] = useState<{ ok: boolean; text: string } | null>(null);
   const [value, setValue] = useState(code);
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<RunResult | null>(null);
@@ -41,12 +53,20 @@ export default function SqlPlayground({ code }: { code: string }) {
 
   const edited = value !== code;
 
-  const run = async () => {
+  const run = async (check = false) => {
     if (running) return;
     setRunning(true);
     setLoadError(null);
+    setVerdict(null);
     try {
-      setResult(await runSql(value, blockId.current));
+      const answer = check && solution ? await runSql(solution, blockId.current) : null;
+      const mine = await runSql(value, blockId.current);
+      setResult(mine);
+      if (answer) {
+        const problem = differenceFrom(answer, mine);
+        setVerdict({ ok: !problem, text: problem ?? "Correct! Mee result answer tho match ayyindi." });
+        if (!problem) onSolved?.();
+      }
     } catch (e) {
       setLoadError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -120,7 +140,7 @@ export default function SqlPlayground({ code }: { code: string }) {
             <span className="hidden sm:inline">{copied ? "Copied" : "Copy"}</span>
           </button>
           <button
-            onClick={run}
+            onClick={() => run()}
             onPointerEnter={() => void loadSql().catch(() => {})}
             disabled={running}
             title="Run (Ctrl + Enter)"
@@ -129,6 +149,15 @@ export default function SqlPlayground({ code }: { code: string }) {
             {running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-current" />}
             Run
           </button>
+          {solution && (
+            <button
+              onClick={() => run(true)}
+              disabled={running}
+              className="inline-flex items-center rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-zinc-900 hover:bg-zinc-200 disabled:opacity-70 transition-colors"
+            >
+              Check<span className="hidden sm:inline">&nbsp;my answer</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -171,6 +200,18 @@ export default function SqlPlayground({ code }: { code: string }) {
             </p>
           )}
           {result && <Output result={result} />}
+          {verdict && (
+            <p
+              className={`flex items-start gap-2 border-t px-4 py-3 text-[14px] font-medium ${
+                verdict.ok ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-amber-200 bg-amber-50 text-amber-900"
+              }`}
+            >
+              {verdict.ok ? <CheckCircle2 className="mt-[3px] w-4 h-4 shrink-0" /> : <AlertTriangle className="mt-[3px] w-4 h-4 shrink-0" />}
+              <span className="min-w-0">
+                <Inline text={verdict.text} />
+              </span>
+            </p>
+          )}
         </div>
       )}
 

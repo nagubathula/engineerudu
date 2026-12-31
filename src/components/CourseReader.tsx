@@ -5,9 +5,11 @@ import Link from "next/link";
 import { ArrowLeft, Check, ChevronDown, ChevronLeft, ChevronRight, ExternalLink, ListTree, Minus, Plus, Printer, X } from "lucide-react";
 import type { Day, DayLink, Phase } from "@/lib/courseContent";
 import type { Block } from "@/lib/markdown";
-import { useCourseProgress, useTextSize } from "@/lib/courseProgress";
+import { useCourseProgress, useSolved, useTextSize } from "@/lib/courseProgress";
+import { LessonContext } from "@/lib/lessonContext";
 import { registerBlock } from "@/lib/sqlPlayground";
 import { MarkdownBlocks } from "@/components/Markdown";
+import Quiz from "@/components/Quiz";
 import { ReadingProgressBar } from "@/components/BlogReaderExtras";
 
 type Heading = Extract<Block, { type: "heading" }>;
@@ -37,6 +39,7 @@ export default function CourseReader({
   day: Day;
 }) {
   const { done, toggle } = useCourseProgress(courseId);
+  const { solved } = useSolved(courseId);
   const { size, change } = useTextSize();
   const [activeId, setActiveId] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -58,6 +61,18 @@ export default function CourseReader({
     const top = Math.min(...hs.map((h) => h.level));
     return hs.filter((h) => h.level === top);
   }, [day]);
+
+  const lesson = useMemo(() => ({ courseId, makers: day.makers }), [courseId, day]);
+  const questionIds = useMemo(
+    () =>
+      day.blocks.flatMap((b) => {
+        if (b.type === "practice") return b.items.map((t) => t.id);
+        return b.type === "sqlPractice" ? b.items.filter((t) => t.solution).map((t) => t.id) : [];
+      }),
+    [day]
+  );
+  const answered = questionIds.filter((id) => solved[id]).length;
+  const quizScore = solved[`${day.slug}:quiz`] ?? 0;
 
   useEffect(() => {
     let raf = 0;
@@ -270,11 +285,28 @@ export default function CourseReader({
               <h1 className="mt-1.5 text-[28px] md:text-4xl font-semibold tracking-tight leading-tight text-zinc-900">
                 Day {day.num}: {day.title}
               </h1>
-              <div className="mt-4">{markButton}</div>
+              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+                {markButton}
+                <p className="flex flex-wrap gap-x-4 text-[14px] text-zinc-600 print:hidden">
+                  {questionIds.length > 0 && (
+                    <span>
+                      Practice: <strong className="font-semibold text-zinc-900">{answered}/{questionIds.length}</strong>
+                    </span>
+                  )}
+                  {day.quiz.length > 0 && (
+                    <a href="#quick-quiz" className="underline decoration-zinc-300 underline-offset-4 hover:decoration-brand">
+                      Quiz: <strong className="font-semibold text-zinc-900">{quizScore}/{day.quiz.length}</strong>
+                    </a>
+                  )}
+                </p>
+              </div>
             </header>
 
             <EarlierSql codes={day.setupSql} />
-            <MarkdownBlocks blocks={day.blocks} />
+            <LessonContext.Provider value={lesson}>
+              <MarkdownBlocks blocks={day.blocks} />
+            </LessonContext.Provider>
+            {day.quiz.length > 0 && <Quiz courseId={courseId} id={`${day.slug}:quiz`} questions={day.quiz} isPython={courseId === 7} />}
 
             <div className="mt-14 border-t border-zinc-200 pt-8 print:hidden">
               {markButton}

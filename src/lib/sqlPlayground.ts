@@ -900,3 +900,33 @@ export async function practiceSchema(): Promise<{ table: string; columns: string
     db.close();
   }
 }
+
+const cell = (v: unknown) => (typeof v === "number" ? String(Math.round(v * 100) / 100) : String(v ?? "NULL"));
+
+/**
+ * Compares a student's query with the homework answer. Column names, column order, row order and extra
+ * columns don't matter. Returns null when they match, or what is different in Tenglish.
+ */
+export function differenceFrom(answer: RunResult, mine: RunResult): string | null {
+  const want = answer.results.at(-1);
+  const got = mine.results.at(-1);
+  if (!want) return "Ee answer ni ippudu check cheyalekapoyam. Reset data nokki malli try cheyandi.";
+  if (mine.error) return "Query lo error undi. Paina message chadavandi.";
+  if (!got) return "Query result em ivvaledu. `SELECT` tho rayandi.";
+  if (got.rows.length !== want.rows.length) return `Answer lo ${want.rows.length} rows unnayi, meeku ${got.rows.length} vachayi. Condition inko sari chudandi.`;
+  const left = got.rows.map((r) => r.map(cell));
+  for (const row of want.rows) {
+    const need = row.map(cell);
+    const i = left.findIndex((r) => {
+      const rest = [...r];
+      return need.every((v) => {
+        const k = rest.indexOf(v);
+        if (k >= 0) rest.splice(k, 1);
+        return k >= 0;
+      });
+    });
+    if (i < 0) return `Rows count correct, kani values veru ga unnayi. Ee columns unnaya chudandi: ${want.columns.join(", ")}.`;
+    left.splice(i, 1);
+  }
+  return null;
+}

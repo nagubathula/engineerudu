@@ -4,6 +4,10 @@ import { cache } from "react";
 import { coursesData, type Course } from "@/lib/coursesData";
 import { parseMarkdown, type Block } from "@/lib/markdown";
 import { isRunnable } from "@/lib/sqlPlayground";
+import { activities } from "@/lib/activities";
+import type { QuizQuestion } from "@/lib/activities/types";
+import { fileMakers, interactive } from "@/lib/courseInteractive";
+import type { FileMaker } from "@/lib/pythonRunner";
 
 /** One day of a course, as shown in menus. */
 export type DayLink = {
@@ -14,7 +18,7 @@ export type DayLink = {
   doneId: string;
 };
 export type Phase = { title: string; days: DayLink[] };
-export type Day = DayLink & { phase: string; blocks: Block[]; setupSql: string[] };
+export type Day = DayLink & { phase: string; blocks: Block[]; setupSql: string[]; makers: FileMaker[]; quiz: QuizQuestion[] };
 export type CourseContent = { course: Course; intro: Block[]; phases: Phase[]; days: Day[] };
 
 const DAY_RE = /^day\s*(\d+)\s*[—–:-]?\s*(.*)$/i;
@@ -52,7 +56,7 @@ export const getCourseContent = cache(async (id: string): Promise<CourseContent 
       }
       const found = finalDay ? { num: finalDay[2], title: finalDay[3] } : m ? { num: m[1], title: m[2] } : null;
       if (found) {
-        day = { slug: `day-${found.num}`, num: found.num, title: found.title || text, doneId: b.id, phase, blocks: [], setupSql: [] };
+        day = { slug: `day-${found.num}`, num: found.num, title: found.title || text, doneId: b.id, phase, blocks: [], setupSql: [], makers: [], quiz: [] };
         days.push(day);
         needsKey = !!finalDay;
       }
@@ -82,6 +86,19 @@ export const getCourseContent = cache(async (id: string): Promise<CourseContent 
     d.setupSql = [...setup];
     for (const b of d.blocks)
       if (b.type === "code" && CREATES_RE.test(b.code) && isRunnable(b.code, b.lang)) setup.push(b.code);
+  }
+
+  // Last, because everything above reads the plain lesson
+  const extra = activities[id];
+  const makers: FileMaker[] = [];
+  for (const d of days) {
+    const made = makers.length;
+    makers.push(...fileMakers(d.blocks));
+    // Only send a day the files its own code mentions
+    const text = d.blocks.map((b) => (b.type === "code" ? b.code : "")).join("\n");
+    d.makers = makers.map((m) => (m.files.some((f) => text.includes(f.replace(/\.py$/, ""))) ? m : { code: "", files: [] }));
+    d.quiz = extra?.quiz[d.num] ?? [];
+    d.blocks = interactive(d.blocks, d.slug, made, extra?.tasks?.[d.num]);
   }
 
   return { course, intro, phases, days };

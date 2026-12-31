@@ -2,6 +2,8 @@
 // Supports: headings, paragraphs, ordered/unordered (nested) lists,
 // fenced code, tables, blockquotes and horizontal rules.
 
+import type { PracticeItem, SqlTask } from "@/lib/activities/types";
+
 export type ListItem = { text: string; children: ListItem[] };
 
 export type Block =
@@ -11,7 +13,12 @@ export type Block =
   | { type: "code"; lang: string; code: string }
   | { type: "table"; headers: string[]; rows: string[][] }
   | { type: "quote"; lines: string[] }
-  | { type: "hr" };
+  | { type: "hr" }
+  // Added by courseContent.ts, not by the parser
+  | { type: "python"; code: string; made: number; expected?: string; failed?: boolean }
+  | { type: "fold"; label: string; blocks: Block[] }
+  | { type: "practice"; items: PracticeItem[] }
+  | { type: "sqlPractice"; items: SqlTask[] };
 
 export type OutlineItem = { id: string; title: string; level: number };
 

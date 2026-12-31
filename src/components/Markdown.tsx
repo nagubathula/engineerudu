@@ -1,54 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Info, Lightbulb, AlertTriangle, ArrowRightCircle } from "lucide-react";
+import { Check, ChevronDown, Copy, Info, Lightbulb, AlertTriangle, ArrowRightCircle } from "lucide-react";
 import type { Block, ListItem } from "@/lib/markdown";
 import { isRunnable } from "@/lib/sqlPlayground";
 import { highlightSql } from "@/components/sqlHighlight";
 import { highlightPython } from "@/components/pythonHighlight";
 import SqlPlayground from "@/components/SqlPlayground";
-
-// Inline formatting: **bold**, *italic*, `code`, [link](url)
-export function Inline({ text }: { text: string }) {
-  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\)|\*[^*\s][^*]*\*)/g);
-  return (
-    <>
-      {parts.map((p, i) => {
-        if (!p) return null;
-        if (p.startsWith("**") && p.endsWith("**"))
-          return (
-            <strong key={i} className="font-semibold text-zinc-900">
-              <Inline text={p.slice(2, -2)} />
-            </strong>
-          );
-        if (p.startsWith("`") && p.endsWith("`"))
-          return (
-            <code
-              key={i}
-              className="rounded-md border border-zinc-200 bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.86em] text-emerald-700"
-            >
-              {p.slice(1, -1)}
-            </code>
-          );
-        const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (link)
-          return (
-            <a
-              key={i}
-              href={link[2]}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-brand-dark underline decoration-brand/30 underline-offset-[3px] hover:decoration-brand"
-            >
-              {link[1]}
-            </a>
-          );
-        if (p.length > 2 && p.startsWith("*") && p.endsWith("*")) return <em key={i}>{p.slice(1, -1)}</em>;
-        return <React.Fragment key={i}>{p}</React.Fragment>;
-      })}
-    </>
-  );
-}
+import { Inline } from "@/components/Inline";
+import PythonPlayground from "@/components/PythonPlayground";
+import { PythonPractice, SqlPractice } from "@/components/Practice";
 
 function CodeBlock({ code, lang }: { code: string; lang: string }) {
   const [copied, setCopied] = useState(false);
@@ -127,6 +88,21 @@ function Callout({ lines }: { lines: string[] }) {
   );
 }
 
+/** Something to try before looking: an answer, or an interview question's reply. */
+function Fold({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <details className="group/fold my-4 rounded-xl border border-zinc-200 bg-white">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 font-semibold text-zinc-900 hover:bg-zinc-50 [&::-webkit-details-marker]:hidden">
+        <span>
+          <Inline text={label} />
+        </span>
+        <ChevronDown className="w-4 h-4 flex-shrink-0 text-zinc-400 transition-transform group-open/fold:rotate-180" />
+      </summary>
+      <div className="border-t border-zinc-200 px-4 pb-2">{children}</div>
+    </details>
+  );
+}
+
 export function MarkdownBlocks({
   blocks,
   renderHeadingExtra,
@@ -182,6 +158,18 @@ export function MarkdownBlocks({
               <SqlPlayground key={i} code={b.code} />
             ) : (
               <CodeBlock key={i} code={b.code} lang={b.lang} />
+            );
+          case "python":
+            return <PythonPlayground key={i} code={b.code} made={b.made} expected={b.expected} failed={b.failed} />;
+          case "practice":
+            return <PythonPractice key={i} items={b.items} />;
+          case "sqlPractice":
+            return <SqlPractice key={i} items={b.items} />;
+          case "fold":
+            return (
+              <Fold key={i} label={b.label}>
+                <MarkdownBlocks blocks={b.blocks} />
+              </Fold>
             );
           case "quote":
             return <Callout key={i} lines={b.lines} />;

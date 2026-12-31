@@ -178,3 +178,8 @@
 .thin-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(15, 23, 42, 0.15) transparent; }
 .thin-scrollbar::-webkit-scrollbar { width: 6px; }
 .thin-scrollbar::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.15); border-radius: 6px; }
+
+/* Printed lessons show the answers that are folded away on screen */
+@media print {
+  details::details-content { content-visibility: visible; display: block; }
+}
